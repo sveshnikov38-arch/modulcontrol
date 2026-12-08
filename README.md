@@ -22,75 +22,17 @@ Architecture in depth: [docs/architecture.md](docs/architecture.md) (components,
 - Rate limiting (10×401 → 429), SSE realtime tickets, RBAC (~165 permissions), org tenant guard — all verified
 - Fix milestone: commit `64c7f6c` **E2E-AUDIT-FIXES** — 8 UX/policy refinements, zero behavior removed, all gates/FSM semantics preserved
 
-## What this repository contains now (hub content)
+## Repository contents — full mirror (12.2026)
 
-The GitHub plugin channel is size-limited, so this repo currently holds the documentation & configuration hub. The **full source tree (915 files / ~28 MB)** is pushed from the downloaded project archive — see below. `MANIFEST.md` lists every file of that clean tree plus the exclusion table.
+This repository is now a **complete mirror of the project's clean tree**. Commit `810e88f` — fast-forwarded on top of the preserved hub commits — carries **917 files**: every file of the 915-file working tree enumerated in [`MANIFEST.md`](MANIFEST.md), plus this README and the manifest itself. All 915 mirrored files were verified byte-for-byte against the source working tree (git blob SHA comparison: **0 mismatches**).
 
-Present in this repo already:
+Excluded by design (see the MANIFEST exclusion table): runtime databases, archives, PDFs, `tool-results/`, `diagnostics/` — reproducible or local-only artifacts. The governed runtime contour (:3010) and its data were never touched.
 
-- `README.md`, `MANIFEST.md`
-- root configs: `package.json`, `tsconfig.json`, `next.config.ts`, `tailwind.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `components.json`, `prisma/schema.prisma`
-- backend metadata: `mini-services/modulcontrol-backend/requirements.txt` (pinned versions), `mini-services/modulcontrol-backend/package.json`
-- core docs: [`docs/architecture.md`](docs/architecture.md), [`docs/api.md`](docs/api.md), [`docs/database.md`](docs/database.md), [`docs/modules.md`](docs/modules.md), [`docs/security.md`](docs/security.md), [`docs/workflows.md`](docs/workflows.md)
+Highlights of what is now on `main`:
 
-## Pushing the full source code
-
-**Important:** the sandbox-side git *history* contains blobs over GitHub's 100 MB hard limit (a ~404 MB demo DB snapshot and legacy backups). A plain full-history push **will be rejected** (`GH001: file exceeds 100 MB`). Push a **fresh single-commit history of the clean tree** instead (Option A). The sandbox repo itself is never rewritten.
-
-### Option A — fresh single-commit history (recommended)
-
-Run locally in the extracted `MODULCONTROL_FULL_PROJECT` project root:
-
-```bash
-cd <project-root>
-
-# 1. Fresh history (works whether or not the archive carries .git)
-if [ -d .git ]; then
-  git checkout --orphan gh-clean
-  git rm -r --cached . -q
-else
-  git init -b gh-clean
-fi
-
-# 2. Exclude heavy / runtime artifacts (matches MANIFEST.md exclusions)
-cat >> .git/info/exclude <<'EOF'
-mini-services/modulcontrol-backend/data-w12/
-*.db
-*.db-wal
-*.db-shm
-*.sqlite
-*.dump
-*.pdf
-tool-results/
-diagnostics/
-*.tar
-*.tar.gz
-*.zip
-*.gz
-EOF
-
-# 3. Stage the clean tree, then restore the hub files from GitHub
-git add -A
-git remote add origin https://github.com/sveshnikov38-arch/modulcontrol.git
-git fetch origin
-git checkout origin/main -- README.md MANIFEST.md
-git add README.md MANIFEST.md
-git commit -m "MODULCONTROL: full clean-tree snapshot (915 files, ~28 MB)"
-git push origin gh-clean:main --force
-```
-
-(`--force` is expected: the fresh history intentionally replaces the hub-only commit on `main`.)
-
-### Option B — keep milestone history, strip heavy blobs (optional)
-
-```bash
-git clone --no-local <path-to-downloaded-project> modulcontrol-history
-cd modulcontrol-history
-pip install git-filter-repo
-git filter-repo --strip-blobs-bigger-than 90M
-git remote add origin https://github.com/sveshnikov38-arch/modulcontrol.git
-git push origin HEAD:main --force
-```
+- full frontend: `src/` (Next.js 16 App Router, all views and components), root configs, `prisma/schema.prisma`
+- full backend: `mini-services/modulcontrol-backend/app/` (34 API routers, core, events, schemas), Alembic `migrations/versions/`, operational `scripts/` (DEMO-GATE, backup/restore, security tooling), backend tests
+- complete docs corpus: `docs/` (architecture, api, database, modules, security, workflows + wave/audit/pilot reports), ADRs, acceptance registries
 
 ## Core documentation index
 
