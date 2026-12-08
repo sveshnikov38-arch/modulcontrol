@@ -1,0 +1,2 @@
+download/ (recovery tarballs, presentation, slides — git-tracked) moved to /home/sync/moved-from-root/download on 2026-11-12 (rootfs disk pressure; symlinks not permitted).
+Included in MODULCONTROL_FULL_PROJECT archive under backups/download/.

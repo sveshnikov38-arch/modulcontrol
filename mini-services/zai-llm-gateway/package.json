@@ -1,0 +1,17 @@
+{
+  "name": "zai-llm-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MODULCONTROL local LLM gateway: OpenAI-compatible /v1/chat/completions over z-ai-web-dev-sdk (R-07-083)",
+  "scripts": {
+    "dev": "bun --hot index.ts",
+    "start": "bun index.ts"
+  },
+  "dependencies": {
+    "z-ai-web-dev-sdk": "^0.0.18"
+  },
+  "engines": {
+    "bun": ">=1.3.0"
+  }
+}

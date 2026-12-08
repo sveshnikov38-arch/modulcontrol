@@ -1,0 +1,80 @@
+REQ_ID	STATUS	FUNCTION
+R-01-026	PARTIAL	Workflow должен быть настраиваемым (разные компании — разные процессы)
+R-01-043	PARTIAL	Масштабируемость: добавление отраслей (строительство, промышленность, медицина и др.); ядро не связано с отраслью; отраслевые правила — конфигурация (Industry→Rules→Document Types→Equipment Types→Workflows→Validation Rules)
+R-02-061	PARTIAL	Multi-Company: Holding→Company A/B/C с разграничением данных
+R-03-008	PARTIAL	Основная БД PostgreSQL — главный источник структурированных данных
+R-03-043	EXTERNAL_BLOCKED	Антивирусная проверка, sandbox processing, безопасная генерация preview
+R-03-048	PARTIAL	AI Evaluation: набор эталонных кейсов (пример ТЗ: 100 RFQ/100 спецификаций/…), метрики extraction accuracy/precision/recall/FN/FP/calibration
+R-03-049	PARTIAL	Golden Dataset — эталон для проверки новых версий AI; регресс качества виден до выпуска
+R-03-050	PARTIAL	Regression protection перед release: unit+integration+E2E+AI evaluation+security; упавший критический тест блокирует release
+R-03-061	PARTIAL	Настраиваемые политики data retention: документы, логи, AI history, audit, удалённые записи
+R-03-072	PARTIAL	Billing architecture: Organization/Plan/Subscription/Usage/Limit/Invoice — даже если платежи позже
+R-04-002	EXTERNAL_BLOCKED	PostgreSQL — основной источник истины (бизнес-сущности, финансы, workflow, аудит)
+R-04-030	EXTERNAL_BLOCKED	pgvector embedding + индекс HNSW/IVFFlat
+R-04-063	EXTERNAL_BLOCKED	GIN/FTS для поиска + pgvector HNSW
+R-04-070	EXTERNAL_BLOCKED	Row Level Security в PostgreSQL (рекомендация ТЗ): policy organization_id = current_organization_id()
+R-05-005	PARTIAL	Стандартные HTTP-коды; 202 Accepted + {job_id,status:QUEUED} для долгих операций (OCR/AI/импорт/отчёты)
+R-05-026	PARTIAL	Документы: upload, обработка (process), статус обработки
+R-05-063	PARTIAL	Контрактное тестирование: request/response/error schema + auth rules + tests для каждого эндпоинта; OpenAPI как база
+R-05-068	PARTIAL	Repository Layer: доступ к БД/запросы/транзакции отделён от решений
+R-05-077	PARTIAL	Контракт фичи: 12 обязательных вопросов (сущность/таблица/endpoint/service/permissions/event/audit/evidence/AI/approval/truth/tests) перед признанием фичи завершённой
+R-05-078	PARTIAL	Запреты разработки: логика во frontend, прямой SQL из AI, скрытые breaking changes, разные форматы ошибок, мутации без аудита и т.п.
+R-05-079	PARTIAL	Definition of Done backend-фичи: модель/миграция/schemas/repository/service/endpoint/permissions/validation/audit/event/errors/OpenAPI/тесты (+AI: prompt версии/tools/structured output/evidence/evaluation/approval)
+R-06-015	PARTIAL	Project Workspace: 17 вкладок (Overview…AI Analysis)
+R-06-041	PARTIAL	Commercial Analytics: win rate с current/previous period, sample, by segment
+R-06-044	PARTIAL	Notification Preferences: каналы Email/Telegram/In-app/Webhook + категории
+R-06-045	PARTIAL	Responsive: desktop-first, мобильные приоритеты, таблицы→карточки
+R-06-048	PARTIAL	Tables: sorting/filtering/column selection/pagination/search/bulk actions/export/saved views
+R-06-049	PARTIAL	Saved Views: MY/TEAM/COMPANY виды (напр. «Закупки→Просроченные»)
+R-06-058	PARTIAL	Deep Linking: URL на каждый объект (/projects/{id}, /rfqs/{id}, /quotes/{id}, /issues/{id}, /documents/{id}, /purchase-orders/{id})
+R-06-060	PARTIAL	Comments: комментарии/Mentions/Attachments/Activity для проектов, issues, RFQ, quotes, changes
+R-06-062	PARTIAL	Global Create Menu «+ Создать»: 11 сущностей + контекстные действия внутри проекта
+R-07-020	PARTIAL	Contract Analyst: payment terms/scope/penalties/warranty → Contract Risk с evidence
+R-07-045	PARTIAL	AI Evaluation: golden dataset → run → compare; метрики accuracy/precision/recall/FP/FN/schema validity/evidence accuracy
+R-07-083	EXTERNAL_BLOCKED	Живые LLM-вызовы через провайдеров Gemini/OpenAI
+R-08-019	PARTIAL	Email Integration: Mailbox → Connector → Normalizer → Attachment Extractor → Pipeline; коннекторы IMAP/SMTP/Graph/Gmail; единая модель InboundMessage (id/external_id/sender/recipients/subject/body/received_at/thread_id/attachments/source)
+R-08-029	PARTIAL	Supplier Integrations: API/CSV/Excel/XML/EDI/Email/Webhook → SupplierProduct/Offer/Availability/Price/LeadTime
+R-08-036	PARTIAL	Dead Letter Queue: недоступный внешний сервис → retry → retry → DLQ; администратор может повторить отправку
+R-08-043	PARTIAL	File Upload Security: MIME/extension/size/malware scan/hash/metadata; не доверять filename/Content-Type/extension
+R-08-052	PARTIAL	Rate Limiting по User/Organization/API Key/Integration/IP; особые лимиты для AI/Search/Exports/Imports/Webhooks
+R-08-064	EXTERNAL_BLOCKED	Живой email-обмен: реальный забор IMAP и отправка SMTP через аккаунты организации
+R-08-065	EXTERNAL_BLOCKED	Живой обмен с CRM/ERP/склад инстансами: Bitrix24/amoCRM/МойСклад/1C в реальном контуре заказчика
+R-09-002	EXTERNAL_BLOCKED	Стек: PostgreSQL + pgvector + FTS + Redis + Object Storage
+R-09-006	PARTIAL	Общие поля: id/org/created_at/updated_at/created_by/updated_by/deleted_at (soft delete)
+R-09-033	PARTIAL	Причины health — отдельные findings
+R-09-072	EXTERNAL_BLOCKED	Эмбеддинги знаний для semantic retrieval
+R-09-093	EXTERNAL_BLOCKED	Поисковые индексы: GIN для FTS (project/equipment/article/document text/names) и HNSW для pgvector
+R-09-108	PARTIAL	Repository layer (ProjectRepository, RFQRepository, ...)
+R-10-005	PARTIAL	Scope правила: GLOBAL/ORGANIZATION/PROJECT/RFQ/QUOTE/PROCUREMENT/DELIVERY/EXECUTION/FINANCE/HANDOVER
+R-10-006	PARTIAL	Приоритет правил SYSTEM > ORGANIZATION > PROJECT > ENTITY-SPECIFIC (специфичное переопределяет общее по политике)
+R-10-034	PARTIAL	Procurement Rules: net_need>0 → create_purchase_request; supplier_quote.expired → request_new_quote; price > historical_avg + threshold → warning
+R-10-038	PARTIAL	Delivery Inspection проверяет: quantity/equipment/article/manufacturer/serial number/condition/documentation/substitution
+R-10-039	PARTIAL	Delivery Discrepancy (Model Y вместо Model X): CREATE ISSUE WRONG_ITEM + TRIGGER AI COMPATIBILITY CHECK + STATUS: BLOCKED / ACCEPTED_WITH_APPROVAL
+R-10-041	PARTIAL	Execution Readiness перед началом работ: Equipment available/Documents available/WP approved/Prerequisites/Permits; нет → READY=false
+R-10-051	PARTIAL	Risk Escalation (пример): deadline risk<3 days AND critical equipment not delivered → CREATE CRITICAL RISK + NOTIFY PM + CREATE TASK
+R-10-071	PARTIAL	Financial Risk Rules: Forecast Cost > Budget → FINANCIAL RISK; Margin Forecast < Minimum Margin → MARGIN RISK
+R-10-072	PARTIAL	Supplier Risk Rules: supplier_delay_rate > threshold AND текущая поставка критична → CREATE SUPPLY RISK; AI объясняет (historical pattern/similar projects/current signals)
+R-10-073	PARTIAL	Client Risk Rules: анализ payment history/negotiation cycle/change frequency/claim history на фактических данных
+R-10-075	PARTIAL	Escalation: task не выполнена → T+0 responsible, T+1 manager, T+3 project manager, T+5 director; параметры конфигурируются
+R-10-077	PARTIAL	SLA Engine: для RFQ clarification/supplier response/issue resolution/approval может быть SLA (пример: clarification response SLA = 2 working days)
+R-10-078	PARTIAL	SLA Violation: срок превышен → CREATE ISSUE + ESCALATION + NOTIFICATION
+R-10-088	PARTIAL	Workflow Versioning: RFQ Workflow v1/v2; существующий RFQ не должен перескочить в новый workflow без миграционной политики
+R-11-004	PARTIAL	Минимальный набор AI Task Types (19 типов из ТЗ)
+R-11-043	PARTIAL	AI Evaluation layer с метриками: Extraction Accuracy, Matching Precision/Recall, FPR, FNR, Confidence Calibration, Human Acceptance Rate, Task Completion Rate
+R-11-044	PARTIAL	Golden Dataset: набор примеров (RFQ/Spec/Contract/Delivery/Equipment/Quote) с эталонами; при изменении prompt/model/retrieval/agent запускается regression test
+R-11-045	PARTIAL	AI Regression Gate: новая версия AI не попадает в production при падении качества / росте critical errors / false positives / провале security-теста
+R-12-004	PARTIAL	Поддержка типов интеграций: REST/GraphQL/SOAP/Webhooks/WebSocket/SMTP/IMAP/POP3/SFTP/FTP/CSV/XLSX/JSON/XML/PDF/Manual Upload
+R-12-006	PARTIAL	Email Connector: IMAP, Microsoft Graph, Gmail API, SMTP — по инфраструктуре клиента
+R-12-019	PARTIAL	1С/ERP предоставляет counterparties/products/prices/orders/invoices/payments/warehouse/costs
+R-12-035	PARTIAL	Document Storage Integration: S3, S3-compatible, WebDAV, SharePoint, Google Drive, OneDrive через Connector → VERNO Document Registry
+R-12-037	PARTIAL	Messaging Integration: Telegram/Corporate Messenger/Teams/Slack/Webhook — коннекторы подключаются отдельно
+R-13-004	PARTIAL	PostgreSQL RLS как дополнительный уровень изоляции критических таблиц
+R-13-017	PARTIAL	Document ACL: owner/allowed_roles/allowed_users/classification; наследование от проекта с возможностью ужесточения
+R-13-019	PARTIAL	File upload: MIME validation + extension + size + malware scan + hash + storage
+R-13-031	PARTIAL	Шифрование IN TRANSIT + AT REST; key management: rotation, access control, audit
+R-13-067	PARTIAL	Data retention policies организации (documents/logs/AI runs/emails/notifications); privacy boundary: business/personal/technical/security/AI data раздельно с разными политиками
+R-13-071	PARTIAL	AI provider policy: Allowed Models, Blocked Models, Allowed Data Classes, Maximum Context, AI Budget
+R-13-073	PARTIAL	Обязательные security-тесты: authentication, authorization, tenant isolation, RLS, API security, file upload, SSRF, XSS, CSRF, rate limit, AI permissions, prompt injection, integration security
+R-13-076	PARTIAL	Security Definition of Done: 21 критерий (изоляция, backend authorization, RLS, RBAC, ABAC, document ACL, приватное storage, file validation, secrets, scoped keys, service accounts, AI permissions, immutable audit, security logs, API protection, rate limits, prod isolation, backup, restore test, incident workflow, deletion control, AI data control, regression)
+R-14-019	PARTIAL	AI quality metrics: extraction/matching accuracy, FP/FN, human acceptance/correction, hallucination rate
+R-14-066	PARTIAL	AI regression (качество упало → блокировка), cost regression (cost per RFQ/document), performance regression

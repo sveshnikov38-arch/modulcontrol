@@ -1,0 +1,74 @@
+--- commercial.tsx.orig	2026-10-18 16:51:20.376836973 +0000
++++ commercial.tsx.new	2026-10-18 16:51:20.397837054 +0000
+@@ -944,6 +944,62 @@
+   );
+ }
+ 
++/* ================= GAP-001 (W2-2): Qualification RFQ ================= */
++/** Состояние квалификации RFQ (GET /rfqs/{id}/qualification, ТЗ 10.22). */
++type RfqQualification = {
++  config?: { state?: string; mode?: string | null; min_prep_days?: number | null };
++  active?: boolean;
++  mode?: string | null;
++  findings?: { code: string; explain?: string[] }[];
++  facts?: { required_equipment_count?: number; deadline_days_to_deadline?: number | null };
++};
++
++const QUAL_FINDING_LABELS: Record<string, string> = {
++  DEADLINE_BELOW_MIN_PREP: "Дедлайн раньше минимального времени подготовки",
++  INCOMPLETE_RFQ: "Требуемое оборудование не определено (INCOMPLETE_RFQ)",
++  CLIENT_BLACKLISTED: "Клиент в чёрном списке (BLOCK_RFQ)",
++};
++
++/** Честная индикация квалификации: пока правила организации не настроены,
++ *  карточка НЕ показывает активную квалификацию (config.state ≠ VALID). */
++function RfqQualificationCard({ rfqId }: { rfqId: string }) {
++  const [qual, setQual] = useState<RfqQualification | null>(null);
++  useEffect(() => {
++    let alive = true;
++    setQual(null);
++    api<RfqQualification>(`/rfqs/${rfqId}/qualification`)
++      .then((q) => { if (alive) setQual(q); })
++      .catch(() => { if (alive) setQual({}); });
++    return () => { alive = false; };
++  }, [rfqId]);
++  if (!qual) return null;
++  const state = qual.config?.state ?? "NOT_CONFIGURED";
++  const findings = qual.findings ?? [];
++  return (
++    <Card>
++      <CardContent className="flex flex-wrap items-center justify-between gap-2 p-4">
++        <div className="text-xs text-zinc-500">
++          Квалификация RFQ (ТЗ 10.22):{" "}
++          {state !== "VALID"
++            ? <span>не настроена — правила неактивны, процесс не ограничен</span>
++            : <span>активна · режим {qual.mode === "BLOCK" ? "BLOCK (блокирует продвижение)" : "WARN (только предупреждения)"}</span>}
++        </div>
++        <div className="flex flex-wrap items-center gap-1.5">
++          {state === "VALID" && findings.length === 0 && (
++            <Badge variant="outline" className="border-emerald-200 text-emerald-700">Квалификация пройдена</Badge>
++          )}
++          {findings.map((f) => (
++            <Badge key={f.code} variant="outline"
++                   className={f.code === "CLIENT_BLACKLISTED" ? "border-red-200 text-red-700" : "border-amber-200 text-amber-700"}>
++              {QUAL_FINDING_LABELS[f.code] ?? f.code}
++            </Badge>
++          ))}
++        </div>
++      </CardContent>
++    </Card>
++  );
++}
++
+ function RfqDetail({ rfq, me, onChanged, canAnalyze, canUpdate }: {
+   rfq: RfqRow; me: Me; onChanged: () => void; canAnalyze: boolean; canUpdate: boolean;
+ }) {
+@@ -1072,6 +1128,8 @@
+         </CardContent>
+       </Card>
+ 
++      <RfqQualificationCard rfqId={rfq.id} />
++
+       <div className="grid gap-4 lg:grid-cols-2">
+         <RfqDocumentsCard rfqId={rfq.id} me={me} onRequirementsChanged={loadRequirements} onExtract={extractRequirements} extractBusy={extractBusy} canAnalyze={canAnalyze} />
+         <RfqAnalysisCard

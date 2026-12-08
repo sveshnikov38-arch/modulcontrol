@@ -1,0 +1,74 @@
+# W14-3 Block E (интеграции) status delta: REQ_ID <TAB> new_status <TAB> note
+# Верификация 2026-11-08: tests/w14_block_e_integrations.py 113/113 PASS (run_isolated);
+# регрессия w14_block_a_rules + w14_block_b_api + w14_block_d_ai + w13_7_automated_e2e = 4/4 PASS.
+# SDK/контракт
+R-12-068	VERIFIED	BaseConnector SDK: authenticate/health_check/pull/push/subscribe/transform/validate/disconnect (app/integrations/sdk.py), честные ConnectorResult; mock-коннекторы providers.py; E1
+R-08-026	VERIFIED	функциональный эквивалент SDK-контракта заменён настоящим SDK-классом (см. R-12-068); E1.1–E1.5
+R-12-069	VERIFIED	ConnectorContract: supported_entities/operations/authentication/rate_limits/webhook_support/sync_strategies/error_mapping + GET /integrations/{id}/contract (org-scope 404); E5
+# Email
+R-12-006	PARTIAL	IMAP/SMTP — живые адаптеры W8 (без creds в контуре); Microsoft Graph/Gmail API — контракт объявлен (adapter-no-creds); mock-EmailProvider для TEST; каталог E4.3
+R-12-007	VERIFIED	Pipeline SAVE RAW→RECORD→HEADERS→BODY→ATTACHMENTS→HASH→CLASSIFY→LINK: services/email_pipeline.ingest_email (+.eml в storage); E7
+R-12-008	VERIFIED	классификация 9 классов RFQ/QUOTE/ORDER/DELIVERY/CLARIFICATION/COMPLAINT/CONTRACT/GENERAL/SPAM (rules + честный rules-only без AI-имитации); E7
+R-12-009	VERIFIED	threading по Message-ID/In-Reply-To/References + нормализация RE:/FWD: (resolve_thread); E7
+R-12-010	VERIFIED	entity matching «RE: RFQ 1045»→RFQ / sender→client/supplier (match_entity); E7
+R-12-012	VERIFIED	outgoing статус-машина DRAFT→APPROVAL→SEND→DELIVERY (+BOUNCE/FAILED терминальные), approved_by-ворота; E7.8
+R-08-020	VERIFIED	email-коннектор в каталоге: IMAP/Graph/Gmail/SMTP транспорты + статусы; E4.3
+# CRM
+R-12-013	VERIFIED	CRM→VERNO: deals/leads upsert по external_ref (source=INTEGRATION) через SDK-sync (worker); E12, E20.1–E20.2; живая CRM — external-blocked
+R-12-014	VERIFIED	цепочка замкнута в TEST: CRM Deal→Lead (E20.1)→RFQ/Quote/WON (домен, W13-7)→WIN→CRM Deal Updated (crm_push_lead_status, OUTBOUND mock честно); живой CRM-контур external-blocked
+R-12-015	VERIFIED	sync direction по сущностям: INBOUND (pull) + OUTBOUND (deal updated) в sync_mappings; E20.6
+# ERP
+R-12-019	PARTIAL	контракт ERP-коннектора объявляет counterparties/products/prices/orders/invoices/warehouse/costs; импорт номенклатуры 1С/МойСклад — живые адаптеры W8 (без creds); orders — mock-ERP TEST
+R-12-020	VERIFIED	PO→ERP→Accounting→status→VERNO: POST /integrations/{id}/erp/orders/{po}/push, erp_status=ACCEPTED+accounting=REGISTERED (mock-ERP, честно); PRODUCTION без creds — честный 422 ERP_PUSH_BLOCKED; E19
+# Warehouse
+R-12-022	VERIFIED	складской коннектор (SKU/stock/reserved/location/batch) + sync_mappings/INCOMPLETE без локации; E9, E17
+R-12-023	VERIFIED	Warehouse Truth: склад 50 vs Excel 40 → SYNC_CONFLICT (оба значения сохранены) + configured source priority; E9.2–E9.3
+# Supplier
+R-12-024	VERIFIED	Supplier-коннекторы (API/Email/Excel/CSV/SFTP/Manual) + price import через /integrations/{id}/supplier/prices/import; E17
+R-12-025	VERIFIED	IMPORT→MAP→VALIDATE→MATCH EQUIPMENT→UPDATE OFFER→PRICE HISTORY (supplier_price_import); E17.6
+R-12-026	VERIFIED	PRICE HISTORY: append только при изменении цены (повтор не дублирует, изменение 1000→1100 сохраняет старую); E17.7–E17.8
+R-08-031	VERIFIED	supplier_price_history (см. R-12-026); models+API верифицированы
+R-12-029	VERIFIED	Supplier Mapping SKU↔Equipment (suggest/confirm) + AI без прямого supplier API — гард ТЗ 12.32 тестом; E13.6–E13.7, E17.9
+# Импорт/экспорт
+R-12-030	VERIFIED	Excel-структура: sheets/merged cells/headers/formulas детектируются; E17.5
+R-12-033	VERIFIED	Import Validation: missing/invalid/duplicates/unknown/negative — построчно в /imports/{id}/preview; E17.2
+R-08-037	VERIFIED	импорт XLSX/CSV/JSON реальные; PDF/DOCX → честный 415 UNSUPPORTED_FORMAT; E17.1–E17.4
+R-08-040	VERIFIED	экспорт XLSX/CSV/JSON через job + download link; PDF → честный 422; E18.1–E18.6
+# Webhooks/retry/events
+R-08-033	VERIFIED	POST /webhooks/incoming/{provider}: HMAC серверным секретом + timestamp + nonce + replay + IP-allowlist + rate limit (переиспользован W8); E6
+R-12-040	VERIFIED	см. R-08-033; security-отчёт в ответе; E6
+R-12-042	VERIFIED	retry 1м/5м/15м/1ч/6ч + конфигурируемые попытки + jitter (core/jobs.py); GET /integrations/retry-policy; E14
+R-12-044	VERIFIED	Event Envelope 9 полей (event_id/.../schema_version) в payload sync/ERP/CRM событий; E15, E19.4, E20.5
+R-12-048	VERIFIED	интеграционные jobs: POST /integrations/{id}/jobs → очередь → worker → result, correlation_id; E12.1–E12.2
+# Sandbox/rate/credentials
+R-12-049	VERIFIED	RateLimiter коннектора (токен-бакет req/min+hour, concurrency) в SDK; in-memory честно задокументировано; GET /integrations/{id}/rate-limit; E2
+R-08-052	PARTIAL	per-integration лимиты: SDK RateLimiter (исходящие) + webhook provider limiter (входящие) + глобальный middleware W8; in-memory — для кластера нужен shared store (зафиксировано в DoD)
+R-08-051	VERIFIED	OAuth2/токены шифруются Fernet (ключ MC_FERNET_KEY из env, не хардкод) в connector_credentials; plaintext в БД отсутствует; E10
+R-12-051	VERIFIED	OAuth2 authorize→token→refresh→revoke: rotatable/revocable через credential_vault (rotate/revoke + аудит); E10; живой обмен — external-blocked
+# Strategies/mapping/conflicts
+R-12-057	VERIFIED	стратегии FULL/INCREMENTAL/WEBHOOK/SCHEDULED в SDK + явный выбор в /sync-sdk; E8, E21
+R-12-058	VERIFIED	preferred order Webhook>Incremental>Scheduled>Full (PREFERRED_STRATEGY_ORDER + resolve_sync_strategy); E8.1–E8.4
+R-12-059	VERIFIED	Entity Mapping external↔verno (upsert_mapping, last_synced_at, sync_status); E12.4
+R-12-060	VERIFIED	Mapping Table: sync_mappings (миграция 0045) + GET /integrations/{id}/mappings; E12
+R-12-061	VERIFIED	AI-Assisted Mapping: suggestion (suggested_by=AI)→валидация→подтверждение человеком (SUGGESTED→CONFIRMED + аудит); E13
+R-08-047	VERIFIED	SYNC_CONFLICT + политики SOURCE_PRIORITY/NEWEST_WINS/VERNO_WINS/EXTERNAL_WINS/MANUAL + POST /integrations/conflicts/{id}/resolve + аудит; E9, E21.4–E21.5
+# Quality/correlation/freshness
+R-12-062	VERIFIED	data quality VALID/WARNING/INCOMPLETE/CONFLICT в sync_mappings (CHECK-констрейнт); E12.6
+R-12-063	VERIFIED	provenance source_system/source_record_id/sync_timestamp/connector_version; E12.5
+R-12-067	VERIFIED	Sandbox TEST/PRODUCTION: TEST запрещает реальные внешние вызовы (SandboxViolation, fail-closed); E3
+R-12-077	VERIFIED	correlation_id сквозной в job-цепочках sync (payload→события); E15.3, E12.1
+R-12-082	VERIFIED	last_sync_at + freshness_minutes + is_stale в GET /integrations; last_synced_at в mappings; E16
+R-12-085	VERIFIED	docs/dev/INTEGRATION_DOD.md: 23 пункта ТЗ 12.88 с честными статусами (✅/🟡/❌) + ограничения (in-memory лимиты, OAuth PRODUCTION, PDF, живые коннекторы)
+R-08-063	VERIFIED	DoD ч.8 §8.70 — сводка в том же документе (auth/tenant/mapping/retry/conflict/audit/tests/disconnect)
+# Каталог/lifecycle/API keys
+R-08-024	VERIFIED	каталог коннекторов GET /integrations/catalog: 7 типов со статусами mock/adapter-no-creds/external-blocked; E4
+R-08-025	VERIFIED	см. R-08-024 (статусы честные, «live» не выдаётся); E4.2
+R-08-028	VERIFIED	см. R-08-024 (Email/CRM/ERP/Warehouse/Supplier/Storage/Messaging); E4.1
+R-08-046	VERIFIED	lifecycle Initial(FULL)→Incremental(cursor)→Conflict→Resolution, идемпотентность по external_id; E21
+R-08-049	VERIFIED	API Keys/Service Accounts (apikeys.py: create/revoke/masked list, отдельный identity + аудит) — верифицировано в дереве, монтировано в роутер
+# Тесты коннекторов
+R-08-060	VERIFIED	тесты коннекторов: контракт/auth/error/rate-limit/idempotency — E1/E2/E5/E6/E7; изолированный прогон
+R-08-061	VERIFIED	sandbox/mock-провайдеры: mock коннекторы TEST + isolated_backend, честные FAILED без creds; E3
+# Живые коннекторы
+R-08-064	EXTERNAL_BLOCKED	живой IMAP/SMTP: адаптеры готовы (connectors.py, SSL/STARTTLS, вложения), почтовых аккаунтов в контуре нет — честный ERROR/422 вместо имитации
+R-08-065	EXTERNAL_BLOCKED	живые CRM/ERP/склад: HTTP-адаптеры готовы (bitrix24/amocrm/1c/moysklad), инстансов и credentials нет; TEST-контур — mock с честной пометкой (E19.7, E4.2)

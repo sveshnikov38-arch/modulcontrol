@@ -1,0 +1,116 @@
+--- catalog.tsx.orig	2026-10-18 18:45:00.000000000 +0000
++++ catalog.tsx.new	2026-10-18 18:45:00.000000000 +0000
+@@ -28,7 +28,7 @@
+ import { fmtDate, fmtMoney, fmtNum, fmtPercent, statusLabel } from "@/lib/mc-format";
+ import { useToast } from "@/hooks/use-toast";
+ import {
+-  Boxes, Building2, Check, Eye, FileSpreadsheet, GitCompareArrows, Mail, Pencil, Phone, Plus, Search, Trash2, Truck,
++  Boxes, Building2, Check, Eye, FileSpreadsheet, GitCompareArrows, History, Mail, Pencil, Phone, Plus, Search, Trash2, Truck,
+ } from "lucide-react";
+ import { severityBadge, toneBadge } from "./dashboard";
+ import { ConfirmDeleteDialog } from "./commercial";
+@@ -73,6 +73,21 @@
+   orders_total: number; orders_total_amount: number; deliveries_total: number;
+   deliveries_with_deviations: number; supplier_quotes_total: number; reliability_note: string;
+ }
++
++/* --- W2-3 (roadmap C-5): история цен поставщика (ТЗ 9.26, 12.30 — append-only) --- */
++interface SupplierPriceHistoryRow {
++  id: string; equipment_id: string; equipment_name: string | null;
++  price: number; currency: string; recorded_at: string | null;
++  source: string; supplier_quote_id: string | null;
++}
++interface SupplierPriceAverageRow {
++  equipment_id: string; currency: string; avg_price: number; points: number;
++}
++interface SupplierPriceHistoryData {
++  supplier_id: string;
++  history: SupplierPriceHistoryRow[];
++  averages: SupplierPriceAverageRow[];
++}
+ interface AlternativeRow {
+   id: string; alternative_equipment_id: string; classification: string;
+   compatibility_score: number | null; reason: string | null; approved: boolean;
+@@ -1279,6 +1294,7 @@
+   const [offers, setOffers] = useState<SupplierOfferRow[] | null>(null);
+   const [orders, setOrders] = useState<SupplierOrderRow[] | null>(null);
+   const [analytics, setAnalytics] = useState<SupplierAnalytics | null>(null);
++  const [priceHistory, setPriceHistory] = useState<SupplierPriceHistoryData | null>(null);
+   const [eqList, setEqList] = useState<EquipmentLite[] | null>(null);
+ 
+   const canOrders = can(me.permissions, "procurement.read");
+@@ -1302,7 +1318,10 @@
+       api<SupplierOrderRow[]>(`/suppliers/${sid}/orders`).then(setOrders).catch(() => setOrders([]));
+     else if (tab === "analytics" && canAnalytics && analytics === null)
+       api<SupplierAnalytics>(`/suppliers/${sid}/analytics`).then(setAnalytics).catch(() => setAnalytics(null));
+-  }, [sid, tab, contacts, offers, orders, analytics, canOrders, canAnalytics]);
++    else if (tab === "price-history" && priceHistory === null)
++      // W2-3 (C-5): история цен — базлайн закупочного правила ценовой аномалии
++      api<SupplierPriceHistoryData>(`/suppliers/${sid}/price-history`).then(setPriceHistory).catch(() => setPriceHistory({ supplier_id: sid, history: [], averages: [] }));
++  }, [sid, tab, contacts, offers, orders, analytics, priceHistory, canOrders, canAnalytics]);
+ 
+   return (
+     <Dialog open onOpenChange={(o) => { if (!o) onClose(); }}>
+@@ -1328,6 +1347,7 @@
+             <TabsTrigger value="offers">Прайс-предложения</TabsTrigger>
+             {canOrders && <TabsTrigger value="orders">Заказы</TabsTrigger>}
+             {canAnalytics && <TabsTrigger value="analytics">Аналитика</TabsTrigger>}
++            <TabsTrigger value="price-history" className="gap-1.5"><History className="h-3.5 w-3.5" /> История цен</TabsTrigger>
+           </TabsList>
+ 
+           <TabsContent value="contacts">
+@@ -1409,6 +1429,54 @@
+               </div>
+             )}
+           </TabsContent>
++
++          <TabsContent value="price-history">
++            {!priceHistory ? <Skeleton className="h-32" /> : priceHistory.history.length === 0 ? (
++              <p className="py-8 text-center text-sm text-zinc-500">
++                Истории цен ещё нет — она формируется из принятых КП поставщика (append-only, ТЗ 9.26) и служит базлайном закупочного правила ценовой аномалии
++              </p>
++            ) : (
++              <div className="space-y-4">
++                {priceHistory.averages.length > 0 && (
++                  <div>
++                    <p className="mb-2 text-xs font-medium text-zinc-500">Средняя цена по позициям (базлайн аномалии)</p>
++                    <div className="flex flex-wrap gap-2">
++                      {priceHistory.averages.map((a) => (
++                        <Badge key={`${a.equipment_id}-${a.currency}`} variant="outline" className="font-normal">
++                          {eqName(a.equipment_id) ?? "—"}: <span className="ml-1 font-medium">{fmtMoney(a.avg_price, a.currency)}</span>
++                          <span className="ml-1 text-zinc-400">· {a.points} точ.</span>
++                        </Badge>
++                      ))}
++                    </div>
++                  </div>
++                )}
++                <div className="max-h-64 overflow-y-auto rounded-lg border">
++                  <Table>
++                    <TableHeader>
++                      <TableRow>
++                        <TableHead>Позиция каталога</TableHead>
++                        <TableHead className="text-right">Цена</TableHead>
++                        <TableHead>Зафиксирована</TableHead>
++                        <TableHead>Источник</TableHead>
++                      </TableRow>
++                    </TableHeader>
++                    <TableBody>
++                      {priceHistory.history.slice(0, 50).map((h) => (
++                        <TableRow key={h.id}>
++                          <TableCell className="font-medium">{h.equipment_name ?? "—"}</TableCell>
++                          <TableCell className="text-right">{fmtMoney(h.price, h.currency)}</TableCell>
++                          <TableCell>{h.recorded_at ? fmtDate(h.recorded_at) : "—"}</TableCell>
++                          <TableCell className="text-xs text-zinc-500">
++                            {h.supplier_quote_id ? "принятое КП" : statusLabel(h.source) || h.source}
++                          </TableCell>
++                        </TableRow>
++                      ))}
++                    </TableBody>
++                  </Table>
++                </div>
++              </div>
++            )}
++          </TabsContent>
+ 
+           <TabsContent value="orders">
+             {!orders ? <Skeleton className="h-32" /> : orders.length === 0 ? (

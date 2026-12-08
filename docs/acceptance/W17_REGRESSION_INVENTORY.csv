@@ -1,0 +1,127 @@
+suite,mode,size_bytes,docline,result,detail
+_snapshot_race_worker,HELPER,0,,,
+ai_budget_w14,ISOLATED,12142,,PASS-FRESH-20261119,PASS 8.9s 20261119-170625Z
+approval_events_w13,ISOLATED,9269,,,
+as_built_w16,ISOLATED,8660,,,
+backup_selftest,STANDALONE,16694,,,
+clamd_test_daemon,HELPER,0,,,
+delivery_race_hardening_probe,HELPER,0,,,
+delivery_unique_w15,ISOLATED,11771,,,
+demo_reference_d5,ISOLATED,139968,,,
+e2e_financial_write_guards,ISOLATED,21187,,PASS-FRESH-20261119,PASS 6.3s 20261119-190017Z
+e2e_p07_apply_chain,ISOLATED,26034,,,
+e2e_p1_10_backup_restore,ISOLATED,14396,,PASS-FRESH-20261119,PASS 8.8s 20261119-192330Z
+e2e_p1_5_quote_approval_version,STANDALONE,8169,,PASS-FRESH-20261119,PASS 6.2s 20261119-192357Z
+e2e_p1_6_material_gates,STANDALONE,10654,,,
+e2e_p1_7_security,STANDALONE,10679,,PASS-FRESH-20261119,PASS 6.7s 20261119-192316Z
+e2e_p1_8_foreign_keys,ISOLATED,9859,,PASS-FRESH-20261119,PASS 7.8s 20261119-192330Z
+e2e_p1_9_handover_dedup,STANDALONE,6593,,PASS-FRESH-20261119,PASS 6.5s 20261119-192330Z
+f2_safe_maintenance_test,STANDALONE,12085,,,
+f2b_automatic_backup_flag_test,ISOLATED,20457,,PASS-FRESH-20261119,PASS 7.8s 20261119-192357Z
+isolated_backend,HELPER,0,,,
+kit_fault_injection_test,STANDALONE,13568,,,
+kit_scheduler_test,STANDALONE,22028,,,
+master_spec_s1_truth_conflicts,ISOLATED,16159,,,
+master_spec_s2_projected,ISOLATED,7104,,,
+master_spec_s3_baseline_diff,ISOLATED,10400,,,
+master_spec_s4_state_machines,ISOLATED,10735,,,
+master_spec_s5_issue_actions,ISOLATED,13760,,,
+master_spec_s6_events_outbox,ISOLATED,13186,,,
+master_spec_s7_leads_requirements,ISOLATED,12726,,,
+master_spec_w1_equipment_acts,ISOLATED,15844,,,
+master_spec_w2_notification_channels,ISOLATED,12080,,,
+master_spec_w5_documents_ocr,ISOLATED,12272,,,
+master_spec_w6_ai,ISOLATED,11976,,,
+master_spec_w7_knowledge,ISOLATED,11530,,,
+master_spec_w8_integrations,ISOLATED,14498,,PASS-FRESH-20261119,PASS 322.8s 20261119-170625Z
+master_spec_w9_security_ops,ISOLATED,10503,,PASS-FRESH-20261119,PASS 104.2s 20261119-192117Z
+migrations_apply_from_zero,STANDALONE,7512,,,
+migrations_existing_db_stamp_path,STANDALONE,25364,,,
+offsite_config_test,STANDALONE,11681,,,
+p15_contract_freeze,ISOLATED,19287,,,
+p15_pilot_trace,ISOLATED,34506,,,
+p1_6_pilot_readiness,ISOLATED,39646,,PASS-FRESH-20261119,PASS 264.2s 20261119-191524Z
+persistence_r1_kit_test,STANDALONE,13754,,,
+pkt2_act_gate_test,ISOLATED,29472,,PASS-FRESH-20261119,PASS 8.3s 20261119-192357Z
+pkt2_act_versioning_test,ISOLATED,26114,,,
+pkt7_rbac_split_test,ISOLATED,14742,,PASS-FRESH-20261119,PASS 7.9s 20261119-192117Z
+pkt_grants,STANDALONE,2205,,,
+project_auditor_w17,ISOLATED,7815,,,
+regression_acts_lifecycle,ISOLATED,25488,,PASS-FRESH-20261119,PASS 8.4s 20261119-185821Z
+regression_ai_agents_c10,ISOLATED,35449,,PASS-FRESH-20261119,PASS 12.0s 20261119-190042Z
+regression_approval_lanes_w24,ISOLATED,44239,,PASS-FRESH-20261119,PASS 8.7s 20261119-190017Z
+regression_approvals_sla_c4,ISOLATED,35293,,,
+regression_asbuilt_ui_c7,ISOLATED,27612,,,
+regression_attention_center,ISOLATED,32402,,,
+regression_clarification_cycle_c1,ISOLATED,47705,,,
+regression_commercial_chain_w25,ISOLATED,23060,,PASS-FRESH-20261119,PASS 7.3s 20261119-190303Z
+regression_contracts_c3,ISOLATED,55425,,PASS-FRESH-20261119,PASS 9.3s 20261119-190340Z
+regression_counterparties_c2,ISOLATED,25939,,,
+regression_delivery_acceptance,ISOLATED,46136,,PASS-FRESH-20261119,PASS 8.5s 20261119-190340Z
+regression_demand_event_recalc,ISOLATED,28992,,PASS-FRESH-20261119,PASS 12.4s 20261119-191452Z
+regression_demo_seed_canon,STANDALONE,9273,,,
+regression_demo_stabilization,STANDALONE,13529,,,
+regression_demo_summary_accounting,STANDALONE,5904,,,
+regression_document_intelligence_c9,ISOLATED,30376,,,
+regression_document_version_commit_outcome_w12d,ISOLATED,19910,,,
+regression_document_version_idempotency_w12d,ISOLATED,26932,,PASS-FRESH-20261119,PASS 8.1s 20261119-192017Z
+regression_document_version_upload_c9r1,ISOLATED,28601,,PASS-FRESH-20261119,PASS 10.1s 20261119-192017Z
+regression_finance_ui_c13,ISOLATED,29583,,PASS-FRESH-20261119,PASS 6.5s 20261119-190017Z
+regression_financial_canon,STANDALONE,60072,,,
+regression_gap082_org_fk_isolation,ISOLATED,22094,,PASS-FRESH-20261119,PASS 12.2s 20261119-185821Z
+regression_handover_chain_w28,ISOLATED,33148,,PASS-FRESH-20261119,PASS 7.3s 20261119-185926Z
+regression_p0_integrity,ISOLATED,45640,,PASS-FRESH-20261119,PASS 9.0s 20261119-185950Z
+regression_p1_1_outbox,STANDALONE,15999,,,
+regression_p1_3_truth_conflicts,STANDALONE,12424,,,
+regression_p1_4_finance,STANDALONE,12310,,,
+regression_po_transitions,ISOLATED,29220,,PASS-FRESH-20261119,PASS 6.6s 20261119-191452Z
+regression_pr_planned_price_w13_7,ISOLATED,6742,,,
+regression_procurement_rules,ISOLATED,36440,,PASS-FRESH-20261119,PASS 18.3s 20261119-190303Z
+regression_rfq_hardening2,ISOLATED,50536,,,
+regression_rfq_qualification,ISOLATED,36465,,,
+regression_rfq_traceability,ISOLATED,43998,,,
+regression_search_export_analytics_c14,ISOLATED,40013,,PASS-FRESH-20261119,PASS ×2 consecutive 20261119-191217Z/191330Z (vector single-token product fix + raw_get 10×Retry-After)
+regression_shortage_resolution,ISOLATED,37032,,PASS-FRESH-20261119,PASS 7.4s 20261119-190303Z
+regression_spec_linking,ISOLATED,30469,,,
+regression_storage_isolation,ISOLATED,71781,,PASS-FRESH-20261119,"PASS 79/79 20261119-185717Z (S14 probe assert fixed for SIH-1 harness, S16e F2-drift updated)"
+regression_storage_reconciliation_w12d,ISOLATED,15403,,,
+regression_supply_chain_d2,ISOLATED,31562,,,
+regression_trace_waterfall_c8,ISOLATED,17665,,,
+regression_truth_conflict_chain_w29,ISOLATED,37829,,,
+regression_truth_matching_strictness,ISOLATED,16059,,,
+regression_truth_persistence,ISOLATED,28927,,PASS-FRESH-20261119,PASS 12.0s 20261119-185926Z
+run_isolated,HELPER,0,,,
+security_w12_def015_def023,ISOLATED,11077,,PASS-FRESH-20261119,PASS 5.7s 20261119-192108Z
+smtp_stub_server,HELPER,4073,,subprocess-fixture: spawned by w17_email_circuit_e2e (aiosmtpd own-loop),
+storage_isolation,HELPER,0,,,
+w13_7_automated_e2e,ISOLATED,42691,,PASS-FRESH-20261119,PASS 7.3s 20261119-185950Z
+w14_block_a_rules,ISOLATED,26396,,PASS-FRESH-20261119,PASS 9.8s 20261119-185855Z
+w14_block_b_api,ISOLATED,25977,,PASS-FRESH-20261119,PASS 13.3s 20261119-192017Z
+w14_block_d_ai,ISOLATED,47398,,PASS-FRESH-20261119,PASS 7.9s 20261119-190042Z
+w14_block_e_integrations,ISOLATED,60603,,PASS-FRESH-20261119,PASS 74.1s 20261119-190117Z
+w14_block_f_data,ISOLATED,34266,,PASS-FRESH-20261119,PASS 6.3s 20261119-191524Z
+w14_block_g_security,ISOLATED,43644,,PASS-FRESH-20261119,PASS 9.0s 20261119-185148Z
+w14_block_h_ops,ISOLATED,38583,,PASS-FRESH-20261119,PASS 9.3s 20261119-191452Z
+w15_block_ai_eval,ISOLATED,46388,,PASS-FRESH-20261119,PASS 10.2s 20261119-190042Z
+w15_block_data,ISOLATED,36947,,,
+w15_block_integrations,ISOLATED,44001,,PASS-FRESH-20261119,PASS 20.1s 20261119-190117Z
+w15_block_process,ISOLATED,28109,,PASS-FRESH-20261119,PASS 14.4s 20261119-191524Z
+w15_block_rules,ISOLATED,81804,,PASS-FRESH-20261119,PASS 20.5s 20261119-185855Z
+w15_block_security,ISOLATED,34367,,PASS-FRESH-20261119,PASS 9.7s 20261119-185821Z
+w16_block_a_industry_holding,ISOLATED,17541,,,
+w16_block_b_documents_integrations,ISOLATED,18919,,PASS-FRESH-20261119,PASS 7.7s 20261119-190252Z
+w16_block_c_security,ISOLATED,10378,,PASS-FRESH-20261119,PASS 7.5s 20261119-192056Z
+w16_dsi500_stock_in_retry,ISOLATED,17527,,,
+w17_ai_gateway_real_e2e,ISOLATED,19882,,PASS-FRESH-20261119,"PASS 20/20 real GLM via gateway :3016 (usage provider-real, cost, 0 bypass 30 agents, breaker, retry, 429)"
+w17_antivirus_pipeline,STANDALONE,31430,,,
+w17_business_variations_e2e,ISOLATED,47324,,PASS-FRESH-20261119,PASS 50/50 (W17VAR14187) full chain + 14 variations
+w17_connectors_sandbox_e2e,STANDALONE,40509,,PASS-FRESH-20261119,"PASS 43/43 sandboxes :3031-3033 (bidirectional sync, HMAC webhook, tenant isolation)"
+w17_email_circuit_e2e,STANDALONE,47280,,PASS-FRESH-20261119,PASS 31/31 (+1 skip) isolated contour
+w17_pg_backend_runtime,STANDALONE,11576,,PASS-FRESH-20261119,"PASS 15/15 full backend PG16.2+pgvector+real Redis (B4 head=w17schema001, B6 RLS 118/472, B11 20-sess no deadlock)"
+w17_pg_migration_parity,STANDALONE,5558,,PASS-FRESH-20261119,"PASS 7/7 (P1 151 tables, P3 105/105 fin declared-scale, P7 FK 250) pgdata-w17final-s2"
+w17_real_clamd_battery,STANDALONE,11176,,PASS-FRESH-20261119,"PASS 14/14 real clamd 1.4.3 (INSTREAM EICAR, fail-closed, archive bomb)"
+w17_real_relay_e2e,STANDALONE,18383,,PASS-FRESH-20261119,"PASS all checks real maddy 0.8.1 (SMTP AUTH, IMAP UID cursor, dedup, FAILED journal)"
+w17_redis_adapter,STANDALONE,11029,,PASS-FRESH-20261119,PASS 36/36 real redis-server 7.4.2 :3079
+w9_provenance_w1w2,STANDALONE,36066,,,
+wave3_assistant_analytics_admin,ISOLATED,25845,,PASS-FRESH-20261119,PASS 82.9s 20261119-170455Z
+wave3_finance_warehouse,ISOLATED,21963,,PASS-FRESH-20261119,PASS 7.8s 20261119-170625Z

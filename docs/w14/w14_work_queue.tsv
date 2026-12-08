@@ -1,0 +1,278 @@
+REQ_ID	STATUS	TZ	FUNCTION
+R-01-026	PARTIAL	ч.1 §16 (стр. 745–747)	Workflow должен быть настраиваемым (разные компании — разные процессы)
+R-01-043	PARTIAL	ч.1 §29 (стр. 1136–1165)	Масштабируемость: добавление отраслей (строительство, промышленность, медицина и др.); ядро не связано с отраслью; отраслевые правила — конфигурация (Industry→Rules→Document Types→Equipment Types→Workflows→Validation Rules)
+R-02-002	PARTIAL	ч.2 §2.1 (1332-1342)	Верхняя панель: организация, пользователь, период, уведомления, AI Assistant, поиск, профиль
+R-02-014	PARTIAL	ч.2 §14 (1593-1608)	Поиск оборудования: артикул, название, производитель, характеристики, описание, естественный язык («контроллер 24V, Ethernet, 16 DI/16 DO»)
+R-02-053	PARTIAL	ч.2 §53 (2375-2393)	Глобальный поиск: проекты, клиенты, документы, оборудование, артикулы, договоры, задачи, Issues, поставщики + естественный язык
+R-02-061	PARTIAL	ч.2 §61 (2518-2529)	Multi-Company: Holding→Company A/B/C с разграничением данных
+R-03-008	CONFLICT	ч.3 §8 (строки 3106–3134)	Основная БД PostgreSQL — главный источник структурированных данных
+R-03-043	EXTERNAL_BLOCKED	ч.3 §43b (строки 3895–3912)	Антивирусная проверка, sandbox processing, безопасная генерация preview
+R-03-048	PARTIAL	ч.3 §48 (строки 3992–4019)	AI Evaluation: набор эталонных кейсов (пример ТЗ: 100 RFQ/100 спецификаций/…), метрики extraction accuracy/precision/recall/FN/FP/calibration
+R-03-049	PARTIAL	ч.3 §49 (строки 4022–4033)	Golden Dataset — эталон для проверки новых версий AI; регресс качества виден до выпуска
+R-03-050	PARTIAL	ч.3 §50 (строки 4036–4055)	Regression protection перед release: unit+integration+E2E+AI evaluation+security; упавший критический тест блокирует release
+R-03-054	PARTIAL	ч.3 §54 (строки 4118–4132)	В /docs обязателен набор: architecture.md, database.md, api.md, ai.md, security.md, workflows.md, modules.md, decisions/
+R-03-055	PARTIAL	ч.3 §55 (строки 4136–4152)	Архитектурные решения фиксируются в ADR (ADR-001…ADR-006: PostgreSQL, монолит, AI-абстракция, multi-tenant, storage, events)
+R-03-061	PARTIAL	ч.3 §61 (строки 4241–4251)	Настраиваемые политики data retention: документы, логи, AI history, audit, удалённые записи
+R-03-062	PARTIAL	ч.3 §62 (строки 4254–4271)	Soft delete (deleted_at) вместо физического удаления для проектов, документов, контрагентов, оборудования, финансовых записей
+R-03-064	PARTIAL	ч.3 §64 (строки 4280–4291)	Performance: async API, background processing, caching, pagination, database indexes, lazy loading, streaming uploads, batch processing
+R-03-068	PARTIAL	ч.3 §68 (строки 4349–4371)	Начальная топология 1×FE/1×BE/1×Worker/1×PostgreSQL/1×Redis/1×Object Storage; при росте — реплики, выделенные AI-воркеры
+R-03-072	PARTIAL	ч.3 §72 (строки 4421–4433)	Billing architecture: Organization/Plan/Subscription/Usage/Limit/Invoice — даже если платежи позже
+R-03-075	PARTIAL	ч.3 §75 (строки 4473–4489)	Deployment на первом этапе: Docker + Docker Compose; K8s только при реальной необходимости
+R-03-076	PARTIAL	ч.3 §76 (строки 4492–4516)	CI/CD pipeline: push→lint→unit→integration→build→security scan→staging→E2E→manual approval→production
+R-03-079	PARTIAL	ч.3 §79 (строки 4554–4565)	System Health для администратора: API/DATABASE/QUEUE/STORAGE/AI PROVIDER/OCR — OK
+R-03-084	PARTIAL	ч.3 §82 (строки 4666–4687)	Стек-таблица: Containers Docker; CI/CD Git-based pipeline
+R-03-085	PARTIAL	ч.3 §82 (строки 4666–4687)	Стек-таблица: Monitoring — logs + metrics + tracing
+R-04-002	EXTERNAL_BLOCKED	ч.4 §4.2.1 (4811–4824)	PostgreSQL — основной источник истины (бизнес-сущности, финансы, workflow, аудит)
+R-04-007	PARTIAL	ч.4 §4.5 (4926–4930)	Уникальность UNIQUE(organization_id, email) на уровне БД
+R-04-030	EXTERNAL_BLOCKED	ч.4 §4.27+§4.55 (5853–5864, 7075–7079)	pgvector embedding + индекс HNSW/IVFFlat
+R-04-057	PARTIAL	ч.4 §4.50 (6791–6828)	Доменные события: events
+R-04-063	EXTERNAL_BLOCKED	ч.4 §4.55 (7069–7079)	GIN/FTS для поиска + pgvector HNSW
+R-04-065	PARTIAL	ч.4 §4.56 (7088, 7094)	UNIQUE(organization_id, email) и UNIQUE(organization_id, supplier.name)
+R-04-070	EXTERNAL_BLOCKED	ч.4 §4.59 (7158–7177)	Row Level Security в PostgreSQL (рекомендация ТЗ): policy organization_id = current_organization_id()
+R-05-003	PARTIAL	ч.5 §5.3 (строки 7660–7685)	Единый envelope успешного ответа {data, meta} и списочный meta.page/page_size/total
+R-05-005	PARTIAL	ч.5 §5.5 (строки 7712–7762)	Стандартные HTTP-коды; 202 Accepted + {job_id,status:QUEUED} для долгих операций (OCR/AI/импорт/отчёты)
+R-05-010	PARTIAL	ч.5 §5.10 (строки 7848–7876)	Клиенты: CRUD + контакты + связанные объекты (projects/rfqs/quotes/issues/analytics)
+R-05-014	PARTIAL	ч.5 §5.14 (строки 7967–7994)	Требования: список по RFQ, правка человеком, AI-извлечение, трассировка
+R-05-016	PARTIAL	ч.5 §5.16 (строки 8050–8070)	Аналоги оборудования: список/добавление + AI-предложение + отдельное подтверждение человеком
+R-05-021	PARTIAL	ч.5 §5.21 (строки 8158–8179)	Договоры: CRUD + версии + AI-анализ договора
+R-05-026	PARTIAL	ч.5 §5.26 (строки 8272–8305)	Документы: upload, обработка (process), статус обработки
+R-05-028	PARTIAL	ч.5 §5.28 (строки 8352–8367)	Jobs API: статус фонового задания; прогресс отражает реальные этапы pipeline
+R-05-041	PARTIAL	ч.5 §5.41 (строки 8685–8712)	Контракт инструмента агента: name/description/input_schema/output_schema/permissions
+R-05-043	PARTIAL	ч.5 §5.43 (строки 8756–8783)	Правила: CRUD + детерминированный Rules Engine
+R-05-045	PARTIAL	ч.5 §5.45 (строки 8814–8845)	Аналитика: dashboard/commercial/procurement/finance + project analytics
+R-05-046	PARTIAL	ч.5 §5.46 (строки 8848–8876)	Прогноз: разделение FACT/CALCULATED/FORECAST/AI_ESTIMATE; прогноз не отображается как факт
+R-05-052	MISSING	ч.5 §5.52 (строки 8978–8999)	Bulk-операции: POST bulk-action {ids, action, payload}; большие — через background job
+R-05-053	PARTIAL	ч.5 §5.53 (строки 9002–9038)	Импорт: staging → validation → preview → confirm → import; без валидации в production-таблицы нельзя
+R-05-063	PARTIAL	ч.5 §5.63 (строки 9306–9321)	Контрактное тестирование: request/response/error schema + auth rules + tests для каждого эндпоинта; OpenAPI как база
+R-05-064	PARTIAL	ч.5 §5.64 (строки 9324–9338)	OpenAPI-документ соответствует реальному backend
+R-05-065	MISSING	ч.5 §5.65 (строки 9341–9362)	Генерация TS-типов frontend из OpenAPI (или автосинхронизация)
+R-05-068	PARTIAL	ч.5 §5.68 (строки 9443–9459)	Repository Layer: доступ к БД/запросы/транзакции отделён от решений
+R-05-077	UNKNOWN	ч.5 §5.78 (строки 9733–9764)	Контракт фичи: 12 обязательных вопросов (сущность/таблица/endpoint/service/permissions/event/audit/evidence/AI/approval/truth/tests) перед признанием фичи завершённой
+R-05-078	PARTIAL	ч.5 §5.79 (строки 9767–9781)	Запреты разработки: логика во frontend, прямой SQL из AI, скрытые breaking changes, разные форматы ошибок, мутации без аудита и т.п.
+R-05-079	PARTIAL	ч.5 §5.80 (строки 9784–9822)	Definition of Done backend-фичи: модель/миграция/schemas/repository/service/endpoint/permissions/validation/audit/event/errors/OpenAPI/тесты (+AI: prompt версии/tools/structured output/evidence/evaluation/approval)
+R-06-005	PARTIAL	ч.6 §6.5 (строки 10037-10061)	Command Palette Ctrl/Cmd+K с командами (создать проект, запустить аудит и т.д.)
+R-06-009	PARTIAL	ч.6 §6.9-6.10 (строки 10158-10203)	Commercial: Leads/RFQ/Requirements/Quotes/Clients/Sales Analytics; таблица лидов с фильтрами (статус/менеджер/источник/дата/сумма/клиент)
+R-06-012	PARTIAL	ч.6 §6.13 (строки 10256-10279)	AI Clarification Center: список уточнений + [Сформировать письмо клиенту] (AI draft)
+R-06-015	PARTIAL	ч.6 §6.16 (строки 10367-10395)	Project Workspace: 17 вкладок (Overview…AI Analysis)
+R-06-017	PARTIAL	ч.6 §6.18 (строки 10417-10431)	Project Truth Screen + фильтр «Все|Оборудование|Документы|Деньги|Сроки»
+R-06-018	PARTIAL	ч.6 §6.18.1 (строки 10433-10449)	Equipment Truth: цепочка AGREED/PLANNED/ORDERED/DELIVERED/INSTALLED/APPROVED + UNKNOWN + AT RISK
+R-06-019	PARTIAL	ч.6 §6.18.2 (строки 10451-10475)	Строка Truth по позиции: Договор/Спецификация/Заказ/Поставка/Монтаж + Недопоставка; клик → Timeline/Documents/Evidence/Issues/Financial impact
+R-06-024	PARTIAL	ч.6 §6.23 (строки 10589-10603)	PROCUREMENT верхняя строка: Open Requests/Waiting Quotes/Orders/Delayed/Critical
+R-06-033	PARTIAL	ч.6 §6.32 (строки 10830-10855)	Control Center: счётчики Critical/High/Medium/Low + фильтры Project/Type/Severity/Owner/Age/Financial impact/Schedule impact
+R-06-036	PARTIAL	ч.6 §6.35 (строки 10913-10941)	AI Assistant глобально: чат с Sources и [Открыть Project Truth]
+R-06-037	PARTIAL	ч.6 §6.36 (строки 10943-10965)	AI Context: AI понимает context.project_id текущего экрана
+R-06-038	PARTIAL	ч.6 §6.37 (строки 10967-10987)	AI Action UI: предложение действия + [Создать]/[Отмена] + подтверждение «Issue #187 создан»
+R-06-041	PARTIAL	ч.6 §6.40 (строки 11035-11072)	Commercial Analytics: win rate с current/previous period, sample, by segment
+R-06-042	PARTIAL	ч.6 §6.41 (строки 11074-11097)	AI Analytics: вопросы (почему теряем сделки/маржу…); каждый вывод — данные/период/выборка/методика/ограничения
+R-06-044	PARTIAL	ч.6 §6.43 (строки 11119-11142)	Notification Preferences: каналы Email/Telegram/In-app/Webhook + категории
+R-06-045	PARTIAL	ч.6 §6.44 (строки 11144-11174)	Responsive: desktop-first, мобильные приоритеты, таблицы→карточки
+R-06-048	PARTIAL	ч.6 §6.47 (строки 11234-11263)	Tables: sorting/filtering/column selection/pagination/search/bulk actions/export/saved views
+R-06-049	PARTIAL	ч.6 §6.48 (строки 11265-11284)	Saved Views: MY/TEAM/COMPANY виды (напр. «Закупки→Просроченные»)
+R-06-050	PARTIAL	ч.6 §6.49 (строки 11286-11316)	Detail Drawer: правый drawer с summary/evidence/owner/status/actions + [Open full issue]
+R-06-051	PARTIAL	ч.6 §6.50 (строки 11318-11333)	Keyboard Navigation: Ctrl/Cmd+K, «/» поиск, N new, Esc close, Enter open; горячие клавиши документированы
+R-06-058	PARTIAL	ч.6 §6.57 (строки 11480-11497)	Deep Linking: URL на каждый объект (/projects/{id}, /rfqs/{id}, /quotes/{id}, /issues/{id}, /documents/{id}, /purchase-orders/{id})
+R-06-060	PARTIAL	ч.6 §6.59 (строки 11518-11535)	Comments: комментарии/Mentions/Attachments/Activity для проектов, issues, RFQ, quotes, changes
+R-06-062	PARTIAL	ч.6 §6.61 (строки 11554-11593)	Global Create Menu «+ Создать»: 11 сущностей + контекстные действия внутри проекта
+R-06-063	PARTIAL	ч.6 §6.62 (строки 11595-11655)	Sidebar с группами OVERVIEW/COMMERCIAL/PROJECTS/…/ADMIN и подпунктами
+R-07-007	PARTIAL	ч.7 §7.7 (строки 12115–12147)	Agent Registry: каждый агент зарегистрирован (purpose/input/output/tools/permissions/status)
+R-07-008	PARTIAL	ч.7 §7.8 (строки 12151–12188)	Основные агенты VERNO (список 27), координация Orchestrator'ом, не 27 независимых чатов
+R-07-013	PARTIAL	ч.7 §7.13 (строки 12320–12358)	Technical Matching pipeline: артикул → производитель → параметры → semantic → совместимость → история → доступность → ranking
+R-07-018	PARTIAL	ч.7 §7.18 (строки 12481–12506)	Quote Analyst: проверка quantity/price/supplier/cost/margin/discount; аномалии маржи и цен
+R-07-019	PARTIAL	ч.7 §7.19 (строки 12509–12540)	Margin Analyst: отдельный агент; анализ Revenue/Cost/Margin%/Risk; цену не устанавливает
+R-07-020	PARTIAL	ч.7 §7.20 (строки 12543–12566)	Contract Analyst: payment terms/scope/penalties/warranty → Contract Risk с evidence
+R-07-022	PARTIAL	ч.7 §7.22 (строки 12592–12613)	Change Analyst: что/почему/кто/финансовый и сроковый impact; approvals определяет Workflow Engine
+R-07-023	PARTIAL	ч.7 §7.23 (строки 12616–12638)	Procurement Analyst: missing/duplicate/late purchase, price anomaly, supplier risk
+R-07-024	PARTIAL	ч.7 §7.24 (строки 12641–12660)	Supplier Analyst: Supplier Intelligence (цены/сроки/качество/замены/надёжность); статистика отдельно от AI-интерпретации
+R-07-027	PARTIAL	ч.7 §7.27 (строки 12722–12739)	Execution Analyst: planned vs installed (работы/акты/задачи)
+R-07-034	PARTIAL	ч.7 §7.34 (строки 12930–12968)	Forecast Agent: прогноз schedule/cost/margin/delivery/risk; в UI всегда FORECAST, не FACT; confidence + обоснование
+R-07-036	PARTIAL	ч.7 §7.36 (строки 13002–13018)	Reporting Agent: отчёты из structured data + evidence, не из свободного AI-текста
+R-07-039	PARTIAL	ч.7 §7.39 (строки 13087–13105)	Agent Graph для сложных задач (ветвление/схождение, Final Analysis)
+R-07-045	PARTIAL	ч.7 §7.45 (строки 13239–13264)	AI Evaluation: golden dataset → run → compare; метрики accuracy/precision/recall/FP/FN/schema validity/evidence accuracy
+R-07-048	PARTIAL	ч.7 §7.48 (строки 13316–13345)	Evidence Architecture: document_id/version/page/text_fragment/bounding_box/source_type/source_reference
+R-07-054	PARTIAL	ч.7 §7.54 (строки 13466–13494)	Tool Registry: search_project/get_specification/…/draft_email; каждый tool: name/description/input_schema/output_schema/permissions/risk_level
+R-07-056	PARTIAL	ч.7 §7.56 (строки 13524–13539)	Разделение памяти: Global/Company/Project/Client/Supplier/Equipment/Conversation без смешивания
+R-07-063	PARTIAL	ч.7 §7.63 (строки 13673–13700)	Context Budget: лимит контекста на задачу
+R-07-072	PARTIAL	ч.7 §7.72 (строки 13875–13901)	Self-Check: второй AI-pass (Agent A анализ, Agent B review, Rules validation) где оправдано
+R-07-080	PARTIAL	ч.7 §7.81 (строки 14105–14128)	Definition of Done агента: 17 пунктов (схемы, permissions, tools, prompt version, policy, retrieval/evidence/confidence strategy, validation, error handling, audit, cost, golden/regression tests, approval policy)
+R-07-081	PARTIAL	ч.7 §7.82 (строки 14131–14153)	Архитектурное правило: 10 вопросов перед добавлением агента; без ответов — не в production
+R-07-083	EXTERNAL_BLOCKED	ч.7 §7.3-7.4 (строки 12021-12053)	Живые LLM-вызовы через провайдеров Gemini/OpenAI
+R-08-015	PARTIAL	ч.8 §8.15 (строки 14627–14639)	Типы задач: DOCUMENT_PROCESSING, AI_ANALYSIS, PROJECT_AUDIT, IMPORT, EXPORT, REPORT_GENERATION, EMBEDDING, RECALCULATION, SYNC
+R-08-018	PARTIAL	ч.8 §8.20 (строки 14722–14742)	Event-driven AI: событие (SpecificationChanged) автоматически запускает AI-анализ impact
+R-08-019	PARTIAL	ч.8 §8.21–8.23 (строки 14746–14803)	Email Integration: Mailbox → Connector → Normalizer → Attachment Extractor → Pipeline; коннекторы IMAP/SMTP/Graph/Gmail; единая модель InboundMessage (id/external_id/sender/recipients/subject/body/received_at/thread_id/attachments/source)
+R-08-020	PARTIAL	ч.8 §8.24 (строки 14807–14824)	Классификация входящих писем: RFQ/SUPPLIER_RESPONSE/CLIENT_MESSAGE/PROJECT_MESSAGE/DELIVERY_NOTIFICATION/DOCUMENT/GENERAL/UNKNOWN; AI классифицирует, маршрутизация правилами
+R-08-024	PARTIAL	ч.8 §8.28–8.29 (строки 14917–14961)	CRM Integration + Sync: Lead/Contact/Company/Deal; CRM Deal → VERNO Lead → RFQ; quote won → Deal stage WON (обратная запись)
+R-08-025	PARTIAL	ч.8 §8.30 (строки 14965–14983)	ERP Integration: Products/Prices/Stock/Orders/Invoices/Costs/Warehouses/Suppliers через adapter; domain layer не привязан к конкретному ERP
+R-08-026	PARTIAL	ч.8 §8.31+8.67 (строки 14986–14999, 15827–15840)	Единый контракт коннектора: connect/authenticate/pull/push/validate/map/health_check/handle_error/disconnect (+map_inbound/outbound)
+R-08-028	PARTIAL	ч.8 §8.33 (строки 15025–15051)	Каталог коннекторов: Email (IMAP/Gmail/Microsoft), CRM A/B, ERP A/B, Storage (S3/Cloud), Messaging (Telegram/Teams/др.)
+R-08-029	PARTIAL	ч.8 §8.34 (строки 15055–15077)	Supplier Integrations: API/CSV/Excel/XML/EDI/Email/Webhook → SupplierProduct/Offer/Availability/Price/LeadTime
+R-08-031	PARTIAL	ч.8 §8.36 (строки 15110–15131)	Price History: каждое изменение цены — запись истории; AI-анализ price trend/supplier volatility/quote risk
+R-08-033	PARTIAL	ч.8 §8.38 (строки 15157–15175)	Incoming webhooks: POST /api/v1/webhooks/{provider}; проверка signature/timestamp/replay protection/payload schema/source; после проверок — событие
+R-08-036	PARTIAL	ч.8 §8.41 (строки 15223–15240)	Dead Letter Queue: недоступный внешний сервис → retry → retry → DLQ; администратор может повторить отправку
+R-08-037	PARTIAL	ч.8 §8.42 (строки 15243–15270)	Import Engine: XLSX/CSV/PDF/DOCX/JSON/XML; для Excel: Upload → Detect sheets → Preview → Map columns → Validate → Import
+R-08-040	PARTIAL	ч.8 §8.45 (строки 15324–15353)	Export: XLSX/CSV/PDF/JSON; большие выгрузки через POST /exports → JOB → download link
+R-08-043	PARTIAL	ч.8 §8.48 (строки 15396–15416)	File Upload Security: MIME/extension/size/malware scan/hash/metadata; не доверять filename/Content-Type/extension
+R-08-046	PARTIAL	ч.8 §8.51 (строки 15461–15482)	Synchronization: Initial Sync → Incremental Sync → Conflict Detection → Resolution; средства: external_id/updated_at/version/hash
+R-08-047	MISSING	ч.8 §8.52 (строки 15486–15515)	Conflict Resolution для синхронизации: SYNC_CONFLICT + настраиваемые политики VERNO_WINS/EXTERNAL_WINS/MANUAL/LATEST_VERSION; система не выбирает молча
+R-08-049	PARTIAL	ч.8 §8.54 (строки 15541–15553)	API Authentication: Session/JWT/API Keys/OAuth2/Service Accounts; внешним интеграциям — отдельный API identity
+R-08-051	MISSING	ч.8 §8.56 (строки 15581–15595)	OAuth2 для внешних систем: access tokens encrypted/rotatable/revocable
+R-08-052	PARTIAL	ч.8 §8.57 (строки 15599–15619)	Rate Limiting по User/Organization/API Key/Integration/IP; особые лимиты для AI/Search/Exports/Imports/Webhooks
+R-08-060	PARTIAL	ч.8 §8.65 (строки 15793–15805)	Integration Testing: каждый коннектор обязан иметь unit/contract/authentication/error/retry/idempotency/rate-limit тесты
+R-08-061	PARTIAL	ч.8 §8.66 (строки 15809–15823)	Integration Sandbox: sandbox или mock provider, чтобы разработка не зависела от production API
+R-08-063	PARTIAL	ч.8 §8.70 (строки 15898–15921)	Integration Definition of Done: чек-лист 19 пунктов (auth/authz/tenant/connector/normalization/mappings/retries/idempotency/webhook/sync/conflict/error/logging/monitoring/audit/tests/docs/disconnect)
+R-08-064	EXTERNAL_BLOCKED	ч.8 §8.22+8.26–8.27 (строки 14768–14913)	Живой email-обмен: реальный забор IMAP и отправка SMTP через аккаунты организации
+R-08-065	EXTERNAL_BLOCKED	ч.8 §8.28–8.30 (строки 14917–14983)	Живой обмен с CRM/ERP/склад инстансами: Bitrix24/amoCRM/МойСклад/1C в реальном контуре заказчика
+R-09-002	EXTERNAL_BLOCKED	ч.9 §9.2 (строки 16007-16028)	Стек: PostgreSQL + pgvector + FTS + Redis + Object Storage
+R-09-006	PARTIAL	ч.9 §9.6 (строки 16102-16123)	Общие поля: id/org/created_at/updated_at/created_by/updated_by/deleted_at (soft delete)
+R-09-007	PARTIAL	ч.9 §9.7 (строки 16125-16220)	Каталог групп таблиц (13 групп AUTH..INTEGRATIONS)
+R-09-033	PARTIAL	ч.9 §9.35 (строки 16921-16946)	Причины health — отдельные findings
+R-09-072	EXTERNAL_BLOCKED	ч.9 §9.80 (строки 17991-18008)	Эмбеддинги знаний для semantic retrieval
+R-09-084	MISSING	ч.9 §9.92 (строки 18291-18302)	Теги: tags + entity_tags
+R-09-085	MISSING	ч.9 §9.93 (строки 18304-18324)	Пользовательские поля: custom_field_definitions + custom_field_values
+R-09-086	PARTIAL	ч.9 §9.94 (строки 18326-18348)	Критические DB-констрейнты: CHECK quantity>0, price>=0; UNIQUE org+article/org+project_number/org+rfq_number
+R-09-092	PARTIAL	ч.9 §9.100 (строки 18447-18471)	Обязательные индексы (org/project/rfq/client/supplier/status/created_at/updated_at/external_id) и составные (org+status, org+project_id, org+created_at)
+R-09-093	EXTERNAL_BLOCKED	ч.9 §9.101 (строки 18473-18500)	Поисковые индексы: GIN для FTS (project/equipment/article/document text/names) и HNSW для pgvector
+R-09-095	PARTIAL	ч.9 §9.103 (строки 18520-18532)	Retention: разные сроки по типам данных (Audit long-term, Documents policy-dependent, AI runs configurable, Logs shorter, Temp jobs short)
+R-09-096	PARTIAL	ч.9 §9.104 (строки 18534-18552)	Backup: PostgreSQL daily + PITR; Object Storage versioning/replication
+R-09-104	PARTIAL	ч.9 §9.112 (строки 18782-18802)	Data Quality Layer: data_quality_status (VALID/WARNING/INCOMPLETE/CONFLICT/UNKNOWN) на ключевых сущностях
+R-09-106	PARTIAL	ч.9 §9.114 (строки 18831-18851)	Source Priority — конфигурируемое правило приоритета источников
+R-09-108	PARTIAL	ч.9 §9.116 (строки 18875-18889)	Repository layer (ProjectRepository, RFQRepository, ...)
+R-09-113	PARTIAL	ч.9 §9.122 (строки 19021-19042)	Database Definition of Done: PK/FK/indexes/constraints/audit/soft-delete/versioning/provenance/migration/repository/service/API schema/tests
+R-10-004	PARTIAL	ч.10 §10.4 (строки 19275-19298)	Жизненный цикл правила DRAFT→TESTING→ACTIVE→PAUSED→ARCHIVED; активное правило нельзя менять незаметно (версии)
+R-10-005	PARTIAL	ч.10 §10.5 (строки 19301-19317)	Scope правила: GLOBAL/ORGANIZATION/PROJECT/RFQ/QUOTE/PROCUREMENT/DELIVERY/EXECUTION/FINANCE/HANDOVER
+R-10-006	PARTIAL	ч.10 §10.6 (строки 19320-19335)	Приоритет правил SYSTEM > ORGANIZATION > PROJECT > ENTITY-SPECIFIC (специфичное переопределяет общее по политике)
+R-10-008	PARTIAL	ч.10 §10.8 (строки 19360-19391)	Набор операторов: eq/neq/gt/gte/lt/lte/in/not_in/contains/starts_with/exists/not_exists/between/changed/decreased/increased + датные before/after/within_days/overdue
+R-10-010	PARTIAL	ч.10 §10.10 (строки 19415-19430)	Действия правил: CREATE_ISSUE/CREATE_RISK/CREATE_APPROVAL/SEND_NOTIFICATION/CHANGE_STATUS/ASSIGN_USER/BLOCK_ACTION/REQUEST_CLARIFICATION/RECALCULATE/CREATE_TASK/TRIGGER_AI_ANALYSIS
+R-10-034	PARTIAL	ч.10 §10.34 (строки 19998-20014)	Procurement Rules: net_need>0 → create_purchase_request; supplier_quote.expired → request_new_quote; price > historical_avg + threshold → warning
+R-10-038	PARTIAL	ч.10 §10.38 (строки 20073-20087)	Delivery Inspection проверяет: quantity/equipment/article/manufacturer/serial number/condition/documentation/substitution
+R-10-039	PARTIAL	ч.10 §10.39 (строки 20090-20116)	Delivery Discrepancy (Model Y вместо Model X): CREATE ISSUE WRONG_ITEM + TRIGGER AI COMPATIBILITY CHECK + STATUS: BLOCKED / ACCEPTED_WITH_APPROVAL
+R-10-041	PARTIAL	ч.10 §10.41 (строки 20139-20156)	Execution Readiness перед началом работ: Equipment available/Documents available/WP approved/Prerequisites/Permits; нет → READY=false
+R-10-051	PARTIAL	ч.10 §10.51 (строки 20355-20375)	Risk Escalation (пример): deadline risk<3 days AND critical equipment not delivered → CREATE CRITICAL RISK + NOTIFY PM + CREATE TASK
+R-10-066	PARTIAL	ч.10 §10.66 (строки 20695-20712)	Dead Letter Queue: администратор может inspect/retry/discard с обязательным audit
+R-10-071	PARTIAL	ч.10 §10.71 (строки 20804-20829)	Financial Risk Rules: Forecast Cost > Budget → FINANCIAL RISK; Margin Forecast < Minimum Margin → MARGIN RISK
+R-10-072	PARTIAL	ч.10 §10.72 (строки 20832-20853)	Supplier Risk Rules: supplier_delay_rate > threshold AND текущая поставка критична → CREATE SUPPLY RISK; AI объясняет (historical pattern/similar projects/current signals)
+R-10-073	PARTIAL	ч.10 §10.73 (строки 20856-20868)	Client Risk Rules: анализ payment history/negotiation cycle/change frequency/claim history на фактических данных
+R-10-075	PARTIAL	ч.10 §10.75 (строки 20896-20909)	Escalation: task не выполнена → T+0 responsible, T+1 manager, T+3 project manager, T+5 director; параметры конфигурируются
+R-10-077	PARTIAL	ч.10 §10.77 (строки 20926-20945)	SLA Engine: для RFQ clarification/supplier response/issue resolution/approval может быть SLA (пример: clarification response SLA = 2 working days)
+R-10-078	PARTIAL	ч.10 §10.78 (строки 20947-20959)	SLA Violation: срок превышен → CREATE ISSUE + ESCALATION + NOTIFICATION
+R-10-088	PARTIAL	ч.10 §10.88 (строки 21141-21152)	Workflow Versioning: RFQ Workflow v1/v2; существующий RFQ не должен перескочить в новый workflow без миграционной политики
+R-11-004	PARTIAL	ч.11 §11.4 (строки 21496–21520)	Минимальный набор AI Task Types (19 типов из ТЗ)
+R-11-006	PARTIAL	ч.11 §11.6 (строки 21546–21716)	12 базовых агентов VERNO (Document, Requirement, Equipment, Matching, Procurement, Contract, Project Control, Risk, Financial, Handover, Communication, Analyst)
+R-11-010	PARTIAL	ч.11 §11.8-11.9 (строки 21747–21797)	Параллелизм и зависимости шагов оркестрации
+R-11-012	PARTIAL	ч.11 §11.11-11.15 (строки 21836–21906)	Слои контекста: SYSTEM/ORGANIZATION/PROJECT/ENTITY/TASK/EVIDENCE
+R-11-018	PARTIAL	ч.11 §11.21 (строки 22030–22057)	Confidence Calibration: сбор AI prediction + human decision + actual result и анализ качества модели
+R-11-025	PARTIAL	ч.11 §11.28 (строки 22175–22194)	Model Fallback: основной провайдер недоступен → резервный (с учётом совместимости, стоимости, безопасности)
+R-11-039	PARTIAL	ч.11 §11.43 (строки 22545–22566)	AI Budget: daily/monthly AI budget, per-user limit, per-agent limit; превышение → WARNING или BLOCK/FALLBACK
+R-11-040	PARTIAL	ч.11 §11.44 (строки 22569–22592)	AI Priority: очереди CRITICAL/HIGH/NORMAL/LOW/BATCH; критическая аномалия обрабатывается раньше weekly-сводки
+R-11-043	PARTIAL	ч.11 §11.47 (строки 22655–22670)	AI Evaluation layer с метриками: Extraction Accuracy, Matching Precision/Recall, FPR, FNR, Confidence Calibration, Human Acceptance Rate, Task Completion Rate
+R-11-044	PARTIAL	ч.11 §11.48 (строки 22673–22699)	Golden Dataset: набор примеров (RFQ/Spec/Contract/Delivery/Equipment/Quote) с эталонами; при изменении prompt/model/retrieval/agent запускается regression test
+R-11-045	PARTIAL	ч.11 §11.49 (строки 22702–22712)	AI Regression Gate: новая версия AI не попадает в production при падении качества / росте critical errors / false positives / провале security-теста
+R-11-048	PARTIAL	ч.11 §11.52 (строки 22777–22808)	AI Assistant получает контекст текущего экрана (Project #104 → Project Truth + Issues + Risks + Schedule), а не всю БД
+R-11-053	PARTIAL	ч.11 §11.57 (строки 22905–22921)	AI Governance Dashboard: AI Runs, Success Rate, Failure Rate, Cost, Latency, Top Agents, Top Errors, Human Rejections, Model Performance, Prompt Versions
+R-11-055	PARTIAL	ч.11 §11.59 (строки 22953–22964)	AI Degradation Modes: FULL AI → LIMITED AI → RULES ONLY → MANUAL MODE
+R-12-004	PARTIAL	ч.12 §12.7 (строки 23250–23275)	Поддержка типов интеграций: REST/GraphQL/SOAP/Webhooks/WebSocket/SMTP/IMAP/POP3/SFTP/FTP/CSV/XLSX/JSON/XML/PDF/Manual Upload
+R-12-006	PARTIAL	ч.12 §12.9 (строки 23299–23312)	Email Connector: IMAP, Microsoft Graph, Gmail API, SMTP — по инфраструктуре клиента
+R-12-007	PARTIAL	ч.12 §12.10 (строки 23314–23336)	Incoming Email Pipeline: SAVE RAW → RECORD → HEADERS → BODY → ATTACHMENTS → HASH → CLASSIFY → LINK
+R-12-008	PARTIAL	ч.12 §12.11 (строки 23338–23362)	Email Classification: RFQ/QUOTE/ORDER/DELIVERY/CLARIFICATION/COMPLAINT/CONTRACT/GENERAL/SPAM, rules + AI
+R-12-009	PARTIAL	ч.12 §12.12 (строки 23364–23387)	Email Threading: цепочка Reply связывается с RFQ/Client/Project/Supplier
+R-12-010	PARTIAL	ч.12 §12.13 (строки 23389–23412)	Email Entity Matching: «RE: RFQ 1045» → привязка к RFQ #1045, а не создание нового
+R-12-012	PARTIAL	ч.12 §12.15 (строки 23431–23448)	Outgoing Email: DRAFT/APPROVAL/SEND/DELIVERY/BOUNCE/FAILED; AI готовит, workflow решает
+R-12-013	PARTIAL	ч.12 §12.16 (строки 23450–23471)	CRM как источник clients/contacts/leads/deals/activities; возврат RFQ status/quote/project status в CRM
+R-12-014	PARTIAL	ч.12 §12.17 (строки 23473–23491)	Цепочка CRM Deal → VERNO Lead → RFQ → Quote → WIN → CRM Deal Updated
+R-12-015	PARTIAL	ч.12 §12.18 (строки 23493–23505)	Sync Direction явно определён для каждой сущности: CRM→VERNO / VERNO→CRM / BIDIRECTIONAL
+R-12-019	PARTIAL	ч.12 §12.22 (строки 23572–23597)	1С/ERP предоставляет counterparties/products/prices/orders/invoices/payments/warehouse/costs
+R-12-020	MISSING	ч.12 §12.23 (строки 23599–23615)	ERP Synchronization: VERNO Purchase Order → ERP → Accounting → status → VERNO
+R-12-022	PARTIAL	ч.12 §12.25 (строки 23642–23665)	Warehouse Integration: SKU/stock/reserved/incoming/location/serial number/batch для планирования закупок и shortage detection
+R-12-023	PARTIAL	ч.12 §12.26 (строки 23667–23691)	Warehouse Truth: склад 50 vs Excel 40 → показать CONFLICT и применить configured source priority
+R-12-024	PARTIAL	ч.12 §12.27 (строки 23693–23707)	Supplier Integrations: Supplier API / Portal / Email / Excel / CSV / SFTP / Manual Upload
+R-12-025	PARTIAL	ч.12 §12.28 (строки 23709–23744)	Supplier Price Import: IMPORT→MAP→VALIDATE→MATCH EQUIPMENT→UPDATE OFFER→PRICE HISTORY
+R-12-026	PARTIAL	ч.12 §12.29 (строки 23746–23770)	Supplier Mapping: Supplier SKU ↔ VERNO Equipment (Manufacturer/Model/Article)
+R-12-029	PARTIAL	ч.12 §12.32 (строки 23811–23833)	Никогда не давать AI прямой доступ к supplier API; AI работает через безопасный tool get_supplier_offer()
+R-12-030	PARTIAL	ч.12 §12.33 (строки 23835–23858)	Excel Integration: XLSX/CSV; определять columns/headers/merged cells/multiple sheets/formulas/units/currency
+R-12-033	PARTIAL	ч.12 §12.36 (строки 23901–23915)	Import Validation: missing required/invalid numbers/invalid currency/duplicate rows/unknown equipment/negative quantity/incorrect units
+R-12-035	PARTIAL	ч.12 §12.38 (строки 23934–23957)	Document Storage Integration: S3, S3-compatible, WebDAV, SharePoint, Google Drive, OneDrive через Connector → VERNO Document Registry
+R-12-037	PARTIAL	ч.12 §12.40 (строки 23990–24004)	Messaging Integration: Telegram/Corporate Messenger/Teams/Slack/Webhook — коннекторы подключаются отдельно
+R-12-040	PARTIAL	ч.12 §12.43 (строки 24049–24064)	Webhook Security: HMAC signature, timestamp, nonce, secret, IP restrictions, rate limits; защита от replay
+R-12-042	PARTIAL	ч.12 §12.45 (строки 24081–24095)	Retry Policy: 1м/5м/15м/1ч/6ч; количество попыток конфигурируется
+R-12-044	PARTIAL	ч.12 §12.47 (строки 24113–24131)	Event Envelope: event_id/event_type/source/organization_id/occurred_at/entity_type/entity_id/payload/schema_version
+R-12-048	PARTIAL	ч.12 §12.51 (строки 24191–24209)	Integration Jobs: тяжёлые синхронизации через background workers (API → Job → Queue → Worker → Sync); HTTP не ждёт 10 минут импорт 200k строк
+R-12-049	MISSING	ч.12 §12.52 (строки 24211–24223)	Rate Limiting для каждого connector: requests/minute, requests/hour, concurrency по ограничениям внешней системы
+R-12-051	MISSING	ч.12 §12.54 (строки 24243–24259)	OAuth: Authorization → Consent → Access Token → Refresh Token; tokens шифрованы
+R-12-057	PARTIAL	ч.12 §12.60 (строки 24372–24400)	Sync Strategy: Full Sync / Incremental (changed_since) / Event-Based (webhook) / Scheduled (каждые 15 минут)
+R-12-058	MISSING	ч.12 §12.61 (строки 24402–24416)	Preferred Order: Webhook > Incremental API > Scheduled API > Full Sync
+R-12-059	PARTIAL	ч.12 §12.62 (строки 24418–24442)	Entity Mapping: external_system/external_entity_type/external_id/verno_entity_id/last_synced_at/sync_status (1C Counterparty #88421 ↔ VERNO Client #abc123)
+R-12-060	MISSING	ч.12 §12.63 (строки 24444–24458)	Mapping Table: отдельная система mappings (system/entity_type/external_id/verno_id/mapping_status/confidence)
+R-12-061	PARTIAL	ч.12 §12.64 (строки 24460–24486)	AI-Assisted Mapping: AI suggestion → validation → mapping (не наоборот; «ABB S201-C16» → Equipment #10482)
+R-12-062	PARTIAL	ч.12 §12.65 (строки 24488–24500)	Integration Data Quality: каждая синхронизированная запись получает VALID/WARNING/INCOMPLETE/CONFLICT/UNKNOWN
+R-12-063	PARTIAL	ч.12 §12.66 (строки 24502–24514)	Data Provenance: source_system/source_record_id/source_timestamp/sync_timestamp/connector_version для каждого внешнего факта
+R-12-067	PARTIAL	ч.12 §12.70 (строки 24602–24620)	Integration Sandbox: у каждого коннектора режимы TEST/PRODUCTION; в TEST реальные credentials запрещены
+R-12-068	PARTIAL	ч.12 §12.71 (строки 24622–24638)	Connector SDK: BaseConnector authenticate/health_check/pull/push/subscribe/transform/validate/disconnect
+R-12-069	PARTIAL	ч.12 §12.72 (строки 24640–24654)	Connector Contract: supported_entities/supported_operations/authentication/rate_limits/webhook_support/sync_strategy/error_mapping
+R-12-077	PARTIAL	ч.12 §12.80 (строки 24800–24825)	Request Correlation: каждый запрос получает request_id + correlation_id; трассировка CRM→API→Job→Rule→AI→Notification
+R-12-082	PARTIAL	ч.12 §12.85 (строки 24925–24948)	Stale Data: UI показывает «ERP data last updated 10:00 — data may be stale»
+R-12-085	PARTIAL	ч.12 §12.88 (строки 25010–25035)	Definition of Done: 23 пункта (contract, domain layer, canonical, mapping, SoT, conflicts, dedup, idempotency, retry, DLQ, webhook security, rate limiting, credentials, audit, sync status, freshness, sync strategies, sandbox, health, versioning, correlation, resilience)
+R-13-004	PARTIAL	ч.13 §13.6 (строки 25200–25218)	PostgreSQL RLS как дополнительный уровень изоляции критических таблиц
+R-13-006	PARTIAL	ч.13 §13.8 (строки 25241–25254)	Аутентификация: Email+Password, OAuth/OIDC, SSO, MFA, API Keys, Service Accounts
+R-13-008	PARTIAL	ч.13 §13.10 (строки 25272–25284)	Session/token: expiration, rotation, revocation, device tracking, secure storage
+R-13-010	PARTIAL	ч.13 §13.12 (строки 25310–25319)	Re-authentication для критических операций (security settings, payment settings, ротация credentials, delete org)
+R-13-013	MISSING	ч.13 §13.16–13.17 (строки 25421–25459)	ABAC: проверки атрибутов пользователя/организации/сущности (department и пр.)
+R-13-015	PARTIAL	ч.13 §13.19 (строки 25482–25491)	Project visibility: ORGANIZATION/DEPARTMENT/PROJECT_TEAM/PRIVATE
+R-13-016	PARTIAL	ч.13 §13.20–13.22 (строки 25495–25540)	Sensitive data (margin, закупочные цены, compensation, contract details) + классификация PUBLIC/INTERNAL/CONFIDENTIAL/RESTRICTED
+R-13-017	PARTIAL	ч.13 §13.23–13.24 (строки 25544–25572)	Document ACL: owner/allowed_roles/allowed_users/classification; наследование от проекта с возможностью ужесточения
+R-13-019	PARTIAL	ч.13 §13.27 (строки 25610–25626)	File upload: MIME validation + extension + size + malware scan + hash + storage
+R-13-031	PARTIAL	ч.13 §13.40–13.41 (строки 25847–25874)	Шифрование IN TRANSIT + AT REST; key management: rotation, access control, audit
+R-13-035	PARTIAL	ч.13 §13.47 (строки 25977–25989)	Audit retention: organization policy + legal requirements + subscription plan; критические записи дольше operational
+R-13-037	PARTIAL	ч.13 §13.49 (строки 26016–26026)	Каждый ACCESS_DENIED → security log; без раскрытия лишней информации о закрытых объектах
+R-13-052	PARTIAL	ч.13 §13.64 (строки 26273–26291)	Optimistic concurrency: entity version + expected_version → CONFLICT при изменении версии
+R-13-056	MISSING	ч.13 §13.71 (строки 26373–26377)	Backup encryption + отдельная security policy на доступ к backup
+R-13-058	MISSING	ч.13 §13.73 (строки 26397–26409)	Disaster Recovery: определены RPO (допустимая потеря) и RTO (время восстановления), параметры по тарифу/организации
+R-13-059	PARTIAL	ч.13 §13.74 (строки 26413–26429)	Incident Response: DETECT→CONTAIN→INVESTIGATE→RECOVER→AUDIT→IMPROVE
+R-13-060	PARTIAL	ч.13 §13.75–13.76 (строки 26433–26463)	Security alerts: multiple failed logins, unusual export, mass download, permission escalation, AI usage spike, session anomaly
+R-13-061	PARTIAL	ч.13 §13.77 (строки 26467–26479)	Org security settings: MFA requirement, password policy, session timeout, IP restrictions, allowed integrations, export restrictions, AI policy
+R-13-065	PARTIAL	ч.13 §13.81 (строки 26532–26543)	Data deletion: критические данные не удаляются без policy — soft delete/archive/retention/hard delete
+R-13-067	PARTIAL	ч.13 §13.83–13.84 (строки 26567–26595)	Data retention policies организации (documents/logs/AI runs/emails/notifications); privacy boundary: business/personal/technical/security/AI data раздельно с разными политиками
+R-13-069	PARTIAL	ч.13 §13.86 (строки 26613–26627)	Настройка организации: Allow external AI / Private AI only (если инфраструктура поддерживает)
+R-13-071	PARTIAL	ч.13 §13.88 (строки 26651–26661)	AI provider policy: Allowed Models, Blocked Models, Allowed Data Classes, Maximum Context, AI Budget
+R-13-073	PARTIAL	ч.13 §13.90 (строки 26679–26697)	Обязательные security-тесты: authentication, authorization, tenant isolation, RLS, API security, file upload, SSRF, XSS, CSRF, rate limit, AI permissions, prompt injection, integration security
+R-13-076	PARTIAL	ч.13 §13.93 (строки 26740–26766)	Security Definition of Done: 21 критерий (изоляция, backend authorization, RLS, RBAC, ABAC, document ACL, приватное storage, file validation, secrets, scoped keys, service accounts, AI permissions, immutable audit, security logs, API protection, rate limits, prod isolation, backup, restore test, incident workflow, deletion control, AI data control, regression)
+R-14-008	PARTIAL	ч.14 §14.11 (строки 27136–27164)	Distributed trace сложных сценариев с длительностями стадий (RFQ→OCR→AI→matching)
+R-14-009	PARTIAL	ч.14 §14.12 (строки 27168–27179)	Деление метрик на SYSTEM/APPLICATION/BUSINESS/AI/INTEGRATION/SECURITY
+R-14-010	PARTIAL	ч.14 §14.13 (строки 27183–27194)	Системные метрики CPU/RAM/DISK/network/container health/DB connections
+R-14-011	PARTIAL	ч.14 §14.14 (строки 27198–27213)	Метрики БД: query latency, slow queries, connections, locks, deadlocks, cache hit, size, replication lag
+R-14-014	PARTIAL	ч.14 §14.18 (строки 27271–27291)	Перцентили p50/p95/p99 latency
+R-14-015	PARTIAL	ч.14 §14.19 (строки 27295–27315)	Метрики фоновых задач по очередям: queued/running/completed/failed/retrying/cancelled, wait/execution time, retry_count, failure rate
+R-14-019	PARTIAL	ч.14 §14.23 (строки 27378–27393)	AI quality metrics: extraction/matching accuracy, FP/FN, human acceptance/correction, hallucination rate
+R-14-020	PARTIAL	ч.14 §14.24 (строки 27397–27423)	AI cost monitoring по organization/user/project/agent/task/model/provider/день/месяц
+R-14-025	PARTIAL	ч.14 §14.31 (строки 27553–27570)	Бизнес-SLA: within/approaching/breached (RFQ response, clarification, supplier quote, critical issue)
+R-14-027	PARTIAL	ч.14 §14.34 (строки 27619–27630)	Отказ зависимости не делает систему полностью недоступной
+R-14-029	MISSING	ч.14 §14.37 (строки 27672–27690)	Circuit breaker для внешних сервисов (NORMAL→OPEN→WAIT→HALF OPEN→RECOVER)
+R-14-031	PARTIAL	ч.14 §14.39 (строки 27719–27733)	Exponential backoff с jitter, ограничение числа попыток
+R-14-032	PARTIAL	ч.14 §14.40 (строки 27737–27760)	DLQ: inspect/retry/cancel/resolve исчерпанных задач
+R-14-039	PARTIAL	ч.14 §14.47 (строки 27885–27898)	Bulkhead: critical/general/analytics очереди, отдельные worker pools
+R-14-040	PARTIAL	ч.14 §14.48 (строки 27901–27918)	Database protection: pooling, query timeouts, statement limits, pagination, indexes; нет неконтролируемых SELECT миллионов строк
+R-14-045	PARTIAL	ч.14 §14.54 (строки 28010–28021)	Integration state machine: CONFIGURED/CONNECTING/CONNECTED/SYNCING/DEGRADED/AUTH_ERROR/RATE_LIMITED/DISCONNECTED
+R-14-046	PARTIAL	ч.14 §14.55 (строки 28025–28044)	Deployment: Docker/Docker Compose/CI/CD на старте; путь к K8s/managed-сервисам без переписывания логики
+R-14-047	PARTIAL	ч.14 §14.56 (строки 28048–28067)	Environments DEVELOPMENT/STAGING/PRODUCTION с раздельными DB/credentials/storage/queues/secrets/AI config
+R-14-048	PARTIAL	ч.14 §14.57 (строки 28071–28090)	CI/CD: каждый merge — lint/typecheck/unit/integration/security/build; перед production — E2E/migration validation/smoke
+R-14-050	PARTIAL	ч.14 §14.59 (строки 28108–28124)	Migration safety: backup/checkpoint перед миграцией; expand/migrate/contract для рискованных
+R-14-051	PARTIAL	ч.14 §14.60 (строки 28128–28137)	Zero-downtime: backward-compatible API, expand/contract, rolling deployment, health checks
+R-14-052	PARTIAL	ч.14 §14.61 (строки 28141–28153)	Rollback: у каждого deployment стратегия возврата; миграции совместимы с rollback
+R-14-054	MISSING	ч.14 §14.63 (строки 28179–28193)	Canary release: 5%→25%→50%→100% с мониторингом ошибок
+R-14-055	PARTIAL	ч.14 §14.64–14.65 (строки 28197–28228)	Operational + incident dashboards: System/API/DB/Redis/Queues/Workers/Storage/AI/Integrations/Email/Webhooks + OPEN INCIDENTS/FAILED JOBS/SECURITY EVENTS
+R-14-056	PARTIAL	ч.14 §14.66–14.67 (строки 28232–28282)	Business incident correlation: связь техотказа с бизнес-цепочкой (Supplier API DOWN → stale → расчёты → RFQ под риском); root cause chain видна
+R-14-061	PARTIAL	ч.14 §14.72 (строки 28356–28372)	Incident record: incident_id/detected_at/severity/services/organizations_affected/business_impact/root_cause/actions/resolution/postmortem
+R-14-062	PARTIAL	ч.14 §14.73 (строки 28376–28391)	Postmortem: WHAT/WHY/BUSINESS IMPACT/профилактика рецидива
+R-14-063	PARTIAL	ч.14 §14.74–14.75 (строки 28395–28436)	SLO/SLA архитектура (availability/latency/freshness/success rate) + error budget
+R-14-064	PARTIAL	ч.14 §14.76–14.77 (строки 28440–28468)	Synthetic monitoring (login/create RFQ/upload/AI) + smoke после deployment (health/login/API/DB/queue/document/AI)
+R-14-065	PARTIAL	ч.14 §14.78 (строки 28472–28484)	Regression monitoring: после обновления сравнивать error rate/latency/job failures/AI quality с baseline
+R-14-066	PARTIAL	ч.14 §14.79–14.81 (строки 28488–28537)	AI regression (качество упало → блокировка), cost regression (cost per RFQ/document), performance regression
+R-14-067	PARTIAL	ч.14 §14.82–14.83 (строки 28541–28570)	Capacity planning (тенденции роста users/documents/AI calls/storage/DB/queue с прогнозом) + storage monitoring (DB size/document storage/AI artifacts/logs/backups)
+R-14-071	PARTIAL	ч.14 §14.88 (строки 28649–28673)	Maintenance mode для контролируемых работ, лучше ограниченный затронутыми функциями
+R-14-072	PARTIAL	ч.14 §14.89 (строки 28677–28696)	Operational permissions: не каждый Admin видит инфраструктуру/AI cost/credentials/security incidents (monitoring.read, ai_cost.read, …)
+R-14-074	PARTIAL	ч.14 §14.92 (строки 28737–28759)	Observability AI Orchestrator: trace Task→Agent→Context→Retrieval→Model→Tool→Validation→Workflow→Action
+R-14-075	PARTIAL	ч.14 §14.93 (строки 28763–28779)	AI failure classification: MODEL_TIMEOUT/MODEL_ERROR/INVALID_OUTPUT/SCHEMA_ERROR/RETRIEVAL_ERROR/TOOL_ERROR/POLICY_DENIED/LOW_CONFIDENCE/HUMAN_REJECTED
+R-14-076	PARTIAL	ч.14 §14.94 (строки 28783–28795)	Human-in-the-loop metrics: suggestion accepted/edited/rejected, action approved/rejected
+R-14-080	PARTIAL	ч.14 §14.99 (строки 28895–28906)	Automated consistency checks: ORPHAN RECORDS/INVALID STATES/BROKEN LINKS/MISSING DATA/DUPLICATES/CONFLICTS периодически
+R-14-081	PARTIAL	ч.14 §14.101 (строки 28931–28955)	Operational AI: система анализирует свои logs/metrics/incidents/failed jobs с ANALYSIS+EVIDENCE
+R-14-082	PARTIAL	ч.14 §14.102–14.103 (строки 28959–28996)	Self-healing safe actions (retry job, restart worker, refresh token, reconnect) + границы (без schema/delete/permissions/financial); классы восстановления AUTO_RETRY/REQUIRE_ADMIN
+R-14-086	PARTIAL	ч.14 §14.1+14.104+14.105+14.107+14.108 (строки 26865-26907, 29000-29053, 29131-29177)	Архитектурная модель: TECHNICAL SIGNAL→ROOT CAUSE→BUSINESS IMPACT→ACTION; ERROR→DETECTED→CLASSIFIED→ISOLATED→RECOVERED→AUDITED; видеть ошибку в бизнес-цепочке
+R-14-087	PARTIAL	ч.14 §14.106 Definition of Done (строки 29057-29128)	DoD Part 14: observability (logs/metrics/traces/correlation/health), application, AI, integrations, reliability, DevOps, business observability, recovery

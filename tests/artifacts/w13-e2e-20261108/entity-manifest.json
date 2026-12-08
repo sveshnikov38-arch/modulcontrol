@@ -1,0 +1,307 @@
+{
+  "scenario": "W13-E2E-20261108",
+  "directive": "W13-7 FULL END-TO-END BUSINESS PROCESS ACCEPTANCE",
+  "org": {
+    "id": "0b39c7ff-d549-4b97-a86e-d980487ce237",
+    "name": "W13-E2E-20261108",
+    "org_code": "MC-IWL48G"
+  },
+  "user": {
+    "id": "1da4f52d-e418-4b26-a7e2-db009dde90e2",
+    "email": "w13-e2e-20261108@mc-e2e.ru",
+    "role": "OWNER",
+    "first_name": "E2E",
+    "last_name": "W13-7 Runner"
+  },
+  "abandoned_previous_attempt": {
+    "org_id": "7afae670-d6a6-4649-a72d-a673060235fa",
+    "org_code": "MC-YYRTTC",
+    "note": "Interrupted session 2026-11-07 23:16, reached delivery ACCEPTED; NOT reused per fresh-entities rule; left untouched"
+  },
+  "probe_orgs_to_cleanup": [
+    {
+      "org_id": "13ab2aa5-5999-4060-a070-d28d7d569e16",
+      "email": "probe@mc-e2e.ru"
+    },
+    {
+      "org_id": "762949a3-b26a-468c-b2d9-ea121fcf4f10",
+      "email": "probe@example.com"
+    },
+    {
+      "org_id": "cd0fed75-2af5-4823-937d-693b072dbcae",
+      "email": "probe@w13e2e.example.com"
+    }
+  ],
+  "entities": {
+    "client": {
+      "id": "ae77a5b1-dcf5-46d8-ac67-8adeaed2e13d",
+      "name": "АО Промтехникал (W13-E2E-20261108)",
+      "inn": "7712345678"
+    },
+    "lead": {
+      "id": "a99e9700-dfbe-4a2a-9f73-7d874f4eddfd",
+      "title": "W13-E2E-20261108 · АО Промтехникал — АСУ ТП линии розлива",
+      "status": "NEW"
+    },
+    "equipment_catalog": [
+      {
+        "id": "231636a2-aa55-4613-9000-5052f1169a85",
+        "name": "Преобразователь частоты 7.5 кВт VLT",
+        "part": "VFD-W13E2E-001",
+        "cost": 145000
+      },
+      {
+        "id": "dca452f8-b25f-4623-bb6d-6125921d5308",
+        "name": "ПЛК S7-1500 CPU 1512SP",
+        "part": "PLC-W13E2E-002",
+        "cost": 180000
+      },
+      {
+        "id": "85f83f31-63d1-40b4-8e9a-90caf24553f1",
+        "name": "Панель оператора 10\" Weintek",
+        "part": "HMI-W13E2E-003",
+        "cost": 95000
+      },
+      {
+        "id": "199dab2a-fde2-4fe7-8582-fea295dcc71f",
+        "name": "Кабель контрольный КВВГнг 5х2,5",
+        "part": "CBL-W13E2E-004",
+        "cost": 210
+      }
+    ],
+    "rfq": {
+      "id": "24cd1062-b0d0-4f51-99c2-6d00ea8297dd",
+      "number": "RFQ-00001",
+      "lead_id": "a99e9700-dfbe-4a2a-9f73-7d874f4eddfd",
+      "status": "NEW",
+      "requirements": 4,
+      "documents": [
+        "0deb6e02-4c8d-4a7e-9cd3-5bf59544514a (вставленный текст, 0 позиций)",
+        "rfq-w13-e2e-20261108.txt (4 позиции извлечено)"
+      ]
+    },
+    "quote": {
+      "id": "491ec685-78f4-45a1-80dd-07db390357ac",
+      "number": "KP-2026-0001",
+      "status": "WON",
+      "total": 1534375,
+      "rfq_id": "24cd1062-b0d0-4f51-99c2-6d00ea8297dd",
+      "cost_basis": 1227500,
+      "margin_applied": "25%",
+      "lifecycle": [
+        "DRAFT",
+        "CALCULATED",
+        "MARGIN_CHECK",
+        "APPROVAL_REQUIRED",
+        "APPROVED",
+        "SENT",
+        "WON"
+      ]
+    },
+    "contract": {
+      "id": "f8a19e30-7353-4bcd-a378-00202bb1e593",
+      "number": "01-ПО/2026",
+      "status": "SIGNED",
+      "quote_id": "491ec685-78f4-45a1-80dd-07db390357ac",
+      "amount": 1534375
+    },
+    "project": {
+      "id": "b297cccb-2018-4f8c-959c-d440ac48427e",
+      "name": "W13-E2E-20261108 · АСУ ТП линии розлива — проект",
+      "status": "PLANNING",
+      "contract_id": "f8a19e30-7353-4bcd-a378-00202bb1e593"
+    },
+    "specification": {
+      "id": "de319bee-4385-4cf3-90c9-2c37f71366eb",
+      "number": "СП-01-ПО/2026-01",
+      "project_id": "b297cccb-2018-4f8c-959c-d440ac48427e",
+      "versions": [
+        {
+          "n": 1,
+          "status": "DRAFT",
+          "items": 4,
+          "note": "первичная комплектация"
+        },
+        {
+          "n": 2,
+          "status": "APPROVED",
+          "items": 4,
+          "id": "4315dfb2",
+          "note": "+1 ПЛК (резерв), qty 2→3, влияние 180000"
+        }
+      ]
+    },
+    "project_truth_snapshot_v1": {
+      "id": "99947db8-d94e-4807-8d5b-76e64899644c",
+      "fingerprint": "TFS-a17590215401dbecd962bac0"
+    },
+    "supplier": {
+      "id": "e32a77e7-6284-4b19-8302-4ca44cc7a0d4",
+      "name": "ПоставщикПромАвтоматика (W13-E2E-20261108)"
+    },
+    "procurement_requests": [
+      { "id": "0cdebd5b-7cb1-426c-addc-d2f64b1cdb06", "number": "PR-00001", "status": "ORDERED",
+        "note": "первая попытка — PO-00001 отменён (дефект D-PO-PRICE: позиции без planned_price); честная история не переписывалась" },
+      { "id": "c5137a49-34ba-4877-a4f2-9246951f8fbd", "number": "PR-00002", "status": "ORDERED",
+        "note": "рабочая заявка: 4 позиции с planned_price (145000/180000/95000/210)" }
+    ],
+    "purchase_orders": [
+      { "id": "46447627-e69b-4019-9c71-2246086b24f3", "number": "PO-00001", "status": "CANCELLED", "total": 0 },
+      { "id": "fbc706eb-bd83-4334-b349-0936c9093285", "number": "PO-00002", "status": "RECEIVED", "total": 1407500,
+        "note": "price_source=request_planned_price; COMMITTED-обязательство 1407500" }
+    ],
+    "deliveries": [
+      { "id": "88da766b-5bd6-4e08-9bbb-4b231641926f", "number": "DLV-00001", "status": "EXPECTED", "note": "по отменённому PO-00001, не приёмалась" },
+      { "id": "a024382c-8398-41b3-a817-be830ab2f49d", "number": "DLV-00002", "status": "ACCEPTED", "purchase_order_id": "fbc706eb-bd83-4334-b349-0936c9093285" }
+    ],
+    "warehouse": { "id": "705dd7be-e8b0-41cb-8fa2-3903605c776e", "name": "Центральный склад (W13-E2E-20261108)", "status": "ACTIVE" },
+    "work_package": { "id": "fac4c88c-9935-4bf5-a0c9-9e20c4e88d0f", "name": "Монтаж АСУ ТП линии розлива", "code": "WP-01", "status": "ACCEPTED" },
+    "as_built": { "id": "d0aae218-4626-4b09-bd5d-cfb622c0b088", "status": "APPROVED",
+                  "conflict_summary": "MATCHED 4 / CHANGED 0 / MISSING 0 / EXTRA 0" },
+    "acts": [
+      { "id": "c15aee22-c756-4db8-8c12-eee4b0a3717c", "number": "ACT-00001", "status": "REJECTED",
+        "note": "ворота D-1 (без принятого пакета работ) — честное отклонение; фикс D-ACT-WP" },
+      { "id": "2863e79a-1367-40af-880b-e5c26cf76b3c", "number": "ACT-00002", "status": "APPROVED",
+        "amount": 1534375, "work_package_id": "fac4c88c-9935-4bf5-a0c9-9e20c4e88d0f" }
+    ],
+    "installed_equipment": [
+      { "id": "fc5cce7d-7f74-42a1-be66-f7e4cdcb70f4", "equipment_id": "231636a2-aa55-4613-9000-5052f1169a85", "quantity": 1, "serial_number": "VLT-7.5-SN-20261108-001", "verification_status": "VERIFIED" },
+      { "id": "1b09f0fc-14a4-4502-a8e5-15fe53ffa82a", "equipment_id": "dca452f8-b25f-4623-bb6d-6125921d5308", "quantity": 3, "verification_status": "VERIFIED" },
+      { "id": "5b7db668-b273-4a6e-9f13-0e69e0b0ff0a", "equipment_id": "85f83f31-63d1-40b4-8e9a-90caf24553f1", "quantity": 4, "verification_status": "VERIFIED" },
+      { "id": "e1deb927-129a-43f6-b6cc-1bf4f4be326c", "equipment_id": "199dab2a-fde2-4fe7-8582-fea295dcc71f", "quantity": 250, "verification_status": "VERIFIED" }
+    ],
+    "project_documents": [
+      { "id": "049d6f31-69f6-4315-821f-c04fd588e06d", "document_type": "CONTRACT", "name": "contract-01-PO-2026.txt" },
+      { "id": "89633f69-698b-4061-8f75-cc3971bbf0de", "document_type": "SPECIFICATION", "name": "specification-SP-01-v2.txt" },
+      { "id": "edb04a4d-8227-4841-b0a7-b199dea1cdc6", "document_type": "ACT", "name": "act-ACT-00002.txt" },
+      { "id": "4433fded-71db-4f8c-9b9b-6e4994844d3a", "document_type": "AS_BUILT", "name": "asbuilt-executive.txt" }
+    ],
+    "closure_result": {
+      "id": "3ccb3030-184c-4d13-82ab-d31676d80972",
+      "effective_state": "COMPLETED", "gate_status": "READY",
+      "revenue_recognized": 1534375, "cost_actual": 1407500, "cost_committed_open": 0,
+      "cost_current": 1407500, "margin_current": 126875, "margin_percent": 8.27,
+      "explanation": "выручка = акт ACT-00002 (1534375) − ACTUAL-затрата приёмки DLV-00002 (=PO-00002, 1407500); выдача/склад Cost не создают; MANUAL 5000 — контрольная post-закрытая корректировка (stale-детекция, срез не переписан)"
+    }
+  },
+  "defects": [],
+  "transitions": {
+    "t1_lead": {
+      "entity": "lead",
+      "id": "a99e9700-dfbe-4a2a-9f73-7d874f4eddfd",
+      "ui": "Меню Создать → Лид (модальная форма: title/client/source/amount/description)",
+      "result": "PASS",
+      "evidence": "screens/t1-lead-created.png"
+    },
+    "t2_qualification": {
+      "entity": "lead",
+      "id": "a99e9700-dfbe-4a2a-9f73-7d874f4eddfd",
+      "ui": "Карточка лида → Сменить статус → Квалификация → В работе",
+      "result": "PASS",
+      "evidence": "screens/t2-lead-qualification.png; API lead status IN_PROGRESS"
+    },
+    "t3_rfq_requirements": {
+      "entity": "rfq",
+      "id": "24cd1062-b0d0-4f51-99c2-6d00ea8297dd",
+      "ui": "Лид → кнопка RFQ → карточка RFQ → Вставить текст / Файл → Извлечь требования → AI-анализ",
+      "result": "PASS",
+      "notes": "RFQ_ANALYZER: recommendation=clarify, 4 gaps, 4 client questions; 4 requirements with sources+confidence+trace"
+    },
+    "t4_quote": {
+      "entity": "quote",
+      "id": "491ec685-78f4-45a1-80dd-07db390357ac",
+      "ui": "RFQ-карточка → Создать КП из требований (чекбоксы позиций, наценка 25) → Создать КП",
+      "result": "PASS",
+      "evidence": "screens/t3-requirements-matched.png; toast «КП создано и рассчитано»"
+    },
+    "t5_margin_approval": {
+      "entity": "quote",
+      "id": "491ec685-78f4-45a1-80dd-07db390357ac",
+      "ui": "Карточка КП: DRAFT→CALCULATED→MARGIN_CHECK→ON_APPROVAL→полоса согласования (Согласовать с комментарием)→APPROVED→«Отправить клиенту» (Quote Send Check: ГОТОВ К ОТПРАВКЕ)→SENT→Переговоры/Выиграно с обязательным основанием",
+      "result": "PASS",
+      "evidence": "screens/t5-quote-approved-sent.png; approval lane SLA 10.11.2026; Margin Guard OK 20%>18%; win basis recorded"
+    },
+    "t6_contract": {
+      "entity": "contract",
+      "id": "f8a19e30-7353-4bcd-a378-00202bb1e593",
+      "ui": "Меню Создать → Договор → выбор выигранного КП → автосумма 1534375 → «Создать проект» включено",
+      "result": "PASS",
+      "notes": "project b297cccb auto-created, linked to contract"
+    },
+    "t7_specification": {
+      "entity": "specification",
+      "id": "de319bee-4385-4cf3-90c9-2c37f71366eb",
+      "ui": "Проект → Спецификации → Создать спецификацию → Новая версия (позиции из каталога, qty) → Сравнить v1→v2 (серверный diff, QUANTITY_CHANGED ПЛК 2→3 влияние 180000) → Утвердить v2",
+      "result": "PASS",
+      "evidence": "screens/t7-spec-created.png, screens/t7-spec-v2-diff-approve.png"
+    },
+    "t8_procurement_prep": {
+      "entity": "procurement_request",
+      "id": "c5137a49-34ba-4877-a4f2-9246951f8fbd",
+      "ui": "Проект → Закупка → Потребность (по утверждённой v2) → Заявка + позиции с плановыми ценами",
+      "result": "PASS",
+      "notes": "дефект D-PO-PRICE (позиции без planned_price) найден на первой попытке (PR-00001/PO-00001 отменены), исправлен в procurement.py, регрессия tests/regression_pr_planned_price_w13_7.py (PASS); финальная заявка PR-00002 с 4 priced-позициями",
+      "evidence": "screens/t8-pr-created.png"
+    },
+    "t9_order": {
+      "entity": "purchase_order",
+      "id": "fbc706eb-bd83-4334-b349-0936c9093285",
+      "ui": "Заявка PR-00002 → согласование (IN_REVIEW → APPROVED) → place-order (поставщик, price_source=request_planned_price) → PO SENT → CONFIRMED",
+      "result": "PASS",
+      "notes": "PO-00002 total 1407500 = Σ(unit_price × qty); COMMITTED-обязательство канона 1407500",
+      "evidence": "screens/t9-po-placed.png, screens/t9b-po-confirmed.png"
+    },
+    "t10_delivery": {
+      "entity": "delivery",
+      "id": "a024382c-8398-41b3-a817-be830ab2f49d",
+      "ui": "Закупка → Регистрация поставки по PO-00002 (ТТН) → приёмка (delivered=ordered) → DLV RECEIVED; PO → RECEIVED (авто)",
+      "result": "PASS",
+      "evidence": "screens/t10-delivery-accepted.png"
+    },
+    "t11_stock": {
+      "entity": "warehouse+stock",
+      "id": "705dd7be-e8b0-41cb-8fa2-3903605c776e",
+      "ui": "Склад (создан) → поставка INSPECTION → ACCEPTED (осмотр без замечаний) → оприходование: 4 IN-движения",
+      "result": "PASS",
+      "notes": "ACTUAL-затрата создана В ТОЧКЕ ПРИЁМКИ: 4 Cost(DELIVERY, ACTUAL) = 1407500; повторное оприходование идемпотентно",
+      "evidence": "screens/t11-warehouse-created.png, screens/t11-stock-in.png"
+    },
+    "t12_issue": {
+      "entity": "stock_movements",
+      "ui": "Склад → Выдача на проект (fail-closed по остатку): 4 OUT-движения (−1, −3, −4, −250), честные balance_after",
+      "result": "PASS",
+      "notes": "выдача НЕ создаёт Cost-записей (без двойного учёта); ACTUAL остаётся в точке приёмки",
+      "evidence": "screens/t12-stock-issue.png, screens/t12-stock-issued-all.png"
+    },
+    "t13_installation": {
+      "entity": "installed_equipment",
+      "ids": ["fc5cce7d-7f74-42a1-be66-f7e4cdcb70f4", "1b09f0fc-14a4-4502-a8e5-15fe53ffa82a", "5b7db668-b273-4a6e-9f13-0e69e0b0ff0a", "e1deb927-129a-43f6-b6cc-1bf4f4be326c"],
+      "ui": "Проект → Монтаж: 4 установки (материальные ворота пройдены: остаток списан выдачей) → верификация → VERIFIED ×4",
+      "result": "PASS",
+      "evidence": "screens/t13-installed.png, screens/t13-installed-all.png"
+    },
+    "t14_asbuilt_acts": {
+      "entity": "work_package+as_built+act",
+      "ids": { "work_package": "fac4c88c-9935-4bf5-a0c9-9e20c4e88d0f", "as_built": "d0aae218-4626-4b09-bd5d-cfb622c0b088", "act": "2863e79a-1367-40af-880b-e5c26cf76b3c" },
+      "ui": "WP-01: PLANNED→READY→IN_PROGRESS→COMPLETED→ACCEPTED (execution.approve) → As-built: создание → сверка (MATCHED 4, 0 конфликтов) → APPROVED → Акт ACT-00002: SUBMITTED→APPROVED (ворота D-1) → REVENUE(ACT, ACTUAL) 1534375",
+      "result": "PASS",
+      "notes": "ACT-00001 отклонён воротами D-1 честно (до фикса D-ACT-WP UI не позволял привязать пакет); селектор принятых пакетов добавлен, повтор через UI — PASS",
+      "evidence": "screens/t14-wp-accepted.png, screens/t14-asbuilt-checked.png, screens/t14-asbuilt-approved.png, screens/t14-act-approved.png"
+    },
+    "t15_closure": {
+      "entity": "project+closure_result",
+      "id": "3ccb3030-184c-4d13-82ab-d31676d80972",
+      "ui": "Документы CONTRACT/SPECIFICATION/ACT/AS_BUILT загружены (provenance) → ворота закрытия READY (0 блокеров) → PLANNING→ACTIVE→COMPLETED → финрезультат зафиксирован",
+      "result": "PASS",
+      "notes": "closure: revenue 1534375 (акт) / cost_actual 1407500 (приёмка) / committed_open 0 / margin 126875 (8.27%) — объяснимо; контрольная MANUAL-корректировка 5000 после закрытия → stale=true, срез не переписан; Project Truth snapshot TFS-a17590215401dbecd962bac0",
+      "evidence": "screens/t15-documents-uploaded.png, screens/t15-closure-result.png"
+    }
+  },
+  "manual_run_completed_at": "2026-11-08T10:16:00Z",
+  "automated_e2e": {
+    "script": "mini-services/modulcontrol-backend/tests/w13_7_automated_e2e.py",
+    "runs_passed": ["20261108-114451Z-isolated", "20261108-114516Z-isolated"],
+    "checks_per_run": 54,
+    "note": "воспроизводимый автопрогон всех 15 переходов в изолированном контуре (tempdir-БД + случайный порт, свой RUN-TAG и сущности на запуск); два успешных прогона подряд"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:3000",
+      "localStorage": [
+        {
+          "name": "mc_access_token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxZGE0ZjUyZC1lNDE4LTRiMjYtYTdlMi1kYjAwOWRkZTkwZTIiLCJvcmciOiIwYjM5YzdmZi1kNTQ5LTRiOTctYTg2ZS1kOTgwNDg3Y2UyMzciLCJ0eXAiOiJhY2Nlc3MiLCJpYXQiOjE3OTQxMjU1OTEsImV4cCI6MTc5NDE2ODc5MSwiaXNzIjoibW9kdWxjb250cm9sIn0.ONhI3GUm5CnAhmSuuRpHfR3UTv9Cbsae_mxiTTAOJ00"
+        },
+        {
+          "name": "mc_refresh_token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxZGE0ZjUyZC1lNDE4LTRiMjYtYTdlMi1kYjAwOWRkZTkwZTIiLCJvcmciOiIwYjM5YzdmZi1kNTQ5LTRiOTctYTg2ZS1kOTgwNDg3Y2UyMzciLCJ0eXAiOiJyZWZyZXNoIiwianRpIjoiM2Q1ZWM2ZGY0NzE3MGU0MDhjMTZkZTlkYzkxOGI0ZmEiLCJpYXQiOjE3OTQxMjU1OTEsImV4cCI6MTc5NjcxNzU5MSwiaXNzIjoibW9kdWxjb250cm9sIn0.2f-rtMKE-buInzFZwM_9TSBzrScQWgMg1zeMJNlj7jg"
+        }
+      ],
+      "sessionStorage": []
+    }
+  ]
+}

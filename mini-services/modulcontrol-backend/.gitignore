@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/
+tests/artifacts/
+.env
+*.log
+data-w12/
+data-pilot/

@@ -1,0 +1,75 @@
+# MODULCONTROL — production-like compose topology (ТЗ 14.55, R-14-046..048).
+#
+# ЧЕСТНО: это АРТЕФАКТ (файл), не прогон — в песочнице нет Docker-демона.
+# Валидация синтаксиса выполнялась вручную; фактический запуск — на хосте
+# с Docker: `docker compose -f scripts/deploy/docker-compose.yml up -d`.
+#
+# Топология (R-03-068): api + worker + (sqlite-том | profile postgres).
+# Очередь задач — таблица jobs в БД (external Redis не требуется, ТЗ 3.15-3.18).
+# Health checks — /live, /ready, /health (ТЗ 14.33; rolling-update/rollback —
+# см. docs/dev/DEPLOYMENT.md).
+
+services:
+  api:
+    image: python:3.12-slim
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             uvicorn app.main:app --host 0.0.0.0 --port 3010 --workers 1"
+    environment:
+      MC_DATABASE_URL: sqlite+aiosqlite:////data/modulcontrol.db
+      MC_STORAGE_DIR: /data/storage
+      ENVIRONMENT: production
+    volumes:
+      - mc-data:/data
+    ports:
+      - "3010:3010"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:3010/ready', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  worker:
+    image: python:3.12-slim
+    working_dir: /app
+    # Отдельный воркер-процесс (ТЗ 3.16): jobs + outbox + scheduler.
+    # flock-гард запрещает второй воркер на той же БД (fail-fast).
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             python -m app.workers.runner"
+    environment:
+      MC_DATABASE_URL: sqlite+aiosqlite:////data/modulcontrol.db
+      MC_STORAGE_DIR: /data/storage
+      ENVIRONMENT: production
+    volumes:
+      - mc-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Опционально: PostgreSQL вместо SQLite (прод-подобный режим; statement_timeout
+  # — часть Database Protection, ТЗ 14.48/R-14-040). Профиль включается:
+  #   docker compose --profile postgres up -d
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_DB: modulcontrol
+      POSTGRES_USER: modulcontrol
+      POSTGRES_PASSWORD: change-me   # секреты — через .env / secret store, НЕ в репо
+    command: postgres -c statement_timeout=15000 -c idle_in_transaction_session_timeout=60000
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U modulcontrol"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mc-data:
+  pg-data:

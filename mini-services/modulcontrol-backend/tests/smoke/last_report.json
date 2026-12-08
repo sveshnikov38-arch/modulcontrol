@@ -1,0 +1,1438 @@
+{
+  "run_id": "SMOKE-20261009-180512",
+  "base": "http://127.0.0.1:3022/api/v1",
+  "total": 235,
+  "passed": 235,
+  "failed": 0,
+  "known_conflicts": 0,
+  "checks": [
+    {
+      "scenario": "1. Quote",
+      "name": "справочник: оборудование создано",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "1. Quote",
+      "name": "справочник: клиент создан",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "1. Quote",
+      "name": "КП: версия v1 создана",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "1. Quote",
+      "name": "КП: unit_price пересчитан backend'ом (70 000, регресс бага №1)",
+      "status": "PASSED",
+      "detail": "получено 70000.0"
+    },
+    {
+      "scenario": "1. Quote",
+      "name": "КП: total позиции пересчитан (140 000, регресс бага №1)",
+      "status": "PASSED",
+      "detail": "получено 140000.0"
+    },
+    {
+      "scenario": "1. Quote",
+      "name": "КП: маржа расчёта совпадает с доменной формулой (28.57%)",
+      "status": "PASSED",
+      "detail": "получено 28.571428571428573"
+    },
+    {
+      "scenario": "1. Quote",
+      "name": "КП: margin-check OK при марже выше минимума",
+      "status": "PASSED",
+      "detail": "статус OK"
+    },
+    {
+      "scenario": "2. Margin guard",
+      "name": "Guard: margin-check BLOCKED при марже ниже критической",
+      "status": "PASSED",
+      "detail": "статус BLOCKED"
+    },
+    {
+      "scenario": "2. Margin guard",
+      "name": "Guard: approve заблокированного КП → 409 BUSINESS_RULE_BLOCKED",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "2. Margin guard",
+      "name": "Guard: недопустимый переход MARGIN_CHECK→NEGOTIATION → 422",
+      "status": "PASSED",
+      "detail": "получено 422/VALIDATION_ERROR"
+    },
+    {
+      "scenario": "2. Margin guard",
+      "name": "Guard: generic PATCH статуса блокируется Margin Guard → 409 (P0-2)",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "2. Margin guard",
+      "name": "Guard: PATCH недопустимого перехода → 422 (статус-машина на PATCH)",
+      "status": "PASSED",
+      "detail": "получено 422"
+    },
+    {
+      "scenario": "2. Margin guard",
+      "name": "Guard: создание КП сразу в APPROVED запрещено → 422",
+      "status": "PASSED",
+      "detail": "получено 422"
+    },
+    {
+      "scenario": "2. Margin guard",
+      "name": "Guard: КП осталось в MARGIN_CHECK после всех блокировок",
+      "status": "PASSED",
+      "detail": "статус MARGIN_CHECK"
+    },
+    {
+      "scenario": "3. Approvals",
+      "name": "Approvals: согласование создано переходом статуса",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "3. Approvals",
+      "name": "Approvals: решение применено — КП в статусе APPROVED",
+      "status": "PASSED",
+      "detail": "статус APPROVED"
+    },
+    {
+      "scenario": "4. Project creation",
+      "name": "Проект: создан вместе с договором",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "4. Project creation",
+      "name": "Проект: связки quote_id/contract_id проставлены",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "4. Project creation",
+      "name": "Проект: стартовый статус PLANNING",
+      "status": "PASSED",
+      "detail": "статус PLANNING"
+    },
+    {
+      "scenario": "4. Project creation",
+      "name": "Договор: клиент наследуется от КП",
+      "status": "PASSED",
+      "detail": "status=DRAFT, client_id=2f83a59b-a661-455e-82ff-216d5def02bb"
+    },
+    {
+      "scenario": "4. Project creation",
+      "name": "Проект: недопустимый переход ACTIVE→PLANNING → 422",
+      "status": "PASSED",
+      "detail": "получено 422/VALIDATION_ERROR"
+    },
+    {
+      "scenario": "5. Demand",
+      "name": "Спецификация: версия v1 утверждена (spec+version APPROVED)",
+      "status": "PASSED",
+      "detail": "spec=APPROVED, versions=[(1, 'APPROVED')]"
+    },
+    {
+      "scenario": "5. Demand",
+      "name": "Потребность: REQUIRED−STOCK−ORDERED=NEED (4/0/0/4 до закупки)",
+      "status": "PASSED",
+      "detail": "required=4.0, net_need=4.0"
+    },
+    {
+      "scenario": "5. Demand",
+      "name": "Закупка: PR → ORDERED, заказ размещён (SENT)",
+      "status": "PASSED",
+      "detail": "статус SENT"
+    },
+    {
+      "scenario": "5. Demand",
+      "name": "Потребность: после заказа NEED=0 (ordered=4)",
+      "status": "PASSED",
+      "detail": "ordered=4.0, net_need=0.0"
+    },
+    {
+      "scenario": "5. Demand",
+      "name": "Закупка: позиция заказа создана из заявки",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "6. Delivery audit",
+      "name": "Аудит: общий статус DEVIATIONS при недопоставке",
+      "status": "PASSED",
+      "detail": "статус DEVIATIONS"
+    },
+    {
+      "scenario": "6. Delivery audit",
+      "name": "Аудит: зафиксировано отклонение SHORTAGE",
+      "status": "PASSED",
+      "detail": "типы: ['SHORTAGE']"
+    },
+    {
+      "scenario": "6. Delivery audit",
+      "name": "Закупка: заказ автоматически PARTIALLY_RECEIVED",
+      "status": "PASSED",
+      "detail": "статус PARTIALLY_RECEIVED"
+    },
+    {
+      "scenario": "6. Delivery audit",
+      "name": "Shortage Engine: недопоставка создана (1 шт, OPEN)",
+      "status": "PASSED",
+      "detail": "shortage={'id': '04e3dfbb-8b09-43a2-9f05-23e76b6c89a3', 'project_id': '54653296-e499-4662-a7f8-5e0b6683c556', 'equipment_id': '47010c14-138c-4ecc-8a7c-e382b734101e', 'ordered_quantity': 4.0, 'delivered_quantity': 3.0, 'shortage_quantity': 1.0, 'status': 'OPEN', 'expected_delivery_date': '2026-10-12', 'issue_id': '332f7ff9-4001-4199-8f2a-218d45c59835'}"
+    },
+    {
+      "scenario": "6. Delivery audit",
+      "name": "Аудит: авто-issue (DELIVERY_AUDIT) создано и привязано к проекту (регресс бага №4)",
+      "status": "PASSED",
+      "detail": "source_type=DELIVERY_AUDIT, bound=True"
+    },
+    {
+      "scenario": "7. Issues",
+      "name": "Issues: ручная проблема создана с привязкой к проекту (регресс бага №8)",
+      "status": "PASSED",
+      "detail": "project_id=54653296-e499-4662-a7f8-5e0b6683c556"
+    },
+    {
+      "scenario": "7. Issues",
+      "name": "Issues: resolve переводит проблему в RESOLVED",
+      "status": "PASSED",
+      "detail": "статус RESOLVED"
+    },
+    {
+      "scenario": "7. Issues",
+      "name": "Issues: критическая проблема остаётся открытым блокером",
+      "status": "PASSED",
+      "detail": "статус NEW"
+    },
+    {
+      "scenario": "8. Project closure",
+      "name": "Закрытие: ворота блокируют при открытом критическом issue → 409",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "8. Project closure",
+      "name": "Закрытие: PATCH статуса проходит те же ворота → 409 (регресс Task 32)",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "8. Project closure",
+      "name": "Закрытие: RESOLVED-проблема не блокирует, недопоставка держит ворота → 409",
+      "status": "PASSED",
+      "detail": "получено 409"
+    },
+    {
+      "scenario": "8. Project closure",
+      "name": "Закрытие: проект не переведён в COMPLETED (остался ACTIVE)",
+      "status": "PASSED",
+      "detail": "статус ACTIVE"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 1/12: КП ниже порога создано (margin-check BLOCKED)",
+      "status": "PASSED",
+      "detail": "статус BLOCKED"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 2/12: обычный transition заблокирован → 409",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 3/12: generic PATCH заблокирован → 409",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 4a/12: сотрудник с ролью SALES_MANAGER создан",
+      "status": "PASSED",
+      "detail": "создание → 200"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 4b/12: логин сотрудника выполнен",
+      "status": "PASSED",
+      "detail": "логин → 200"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 4c/12: без права margin.override → 403 FORBIDDEN",
+      "status": "PASSED",
+      "detail": "получено 403"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 5/12: override без причины → 422",
+      "status": "PASSED",
+      "detail": "получено 422/VALIDATION_ERROR"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 6/12: корректный override выполнен (result EXECUTED)",
+      "status": "PASSED",
+      "detail": "result=EXECUTED"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 7/12: КП утверждено (APPROVED)",
+      "status": "PASSED",
+      "detail": "статус APPROVED"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 8/12: нарушение осталось видно (guard BLOCKED, violation=true)",
+      "status": "PASSED",
+      "detail": "guard=BLOCKED, violation=True"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 8b/12: семантика API однозначна (workflow=APPROVED, guard=BLOCKED, override=ACTIVE, effective=APPROVED_WITH_EXCEPTION)",
+      "status": "PASSED",
+      "detail": "workflow=APPROVED, guard=BLOCKED, override=ACTIVE, effective=APPROVED_WITH_EXCEPTION"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 9/12: запись override содержит 15 обязательных полей",
+      "status": "PASSED",
+      "detail": "missing=[], rec=True"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 10/12: аудит содержит MARGIN_OVERRIDE и TRANSITION",
+      "status": "PASSED",
+      "detail": "actions=['CREATE_VERSION', 'MARGIN_OVERRIDE', 'TRANSITION']"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 11/12: повторный вызов идемпотентен (200, записей не добавилось)",
+      "status": "PASSED",
+      "detail": "status=200, idempotent=True, records=1"
+    },
+    {
+      "scenario": "9. Margin override",
+      "name": "Override 12/12: легальный путь не сломан (маржа 28.6% → APPROVED без override)",
+      "status": "PASSED",
+      "detail": "статус APPROVED"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RFQ: PATCH NEW→WON блокирован машиной (422 WORKFLOW_ERROR)",
+      "status": "PASSED",
+      "detail": "422/WORKFLOW_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RFQ: создание сразу в WON блокировано (422 — только начальный статус)",
+      "status": "PASSED",
+      "detail": "422/VALIDATION_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RFQ: editable-поля патчатся как раньше (контроль)",
+      "status": "PASSED",
+      "detail": "—"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RFQ: легальный PATCH NEW→IN_PROGRESS работает",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RFQ: легальный /transition NEGOTIATION→WON (у админа quote.approve)",
+      "status": "PASSED",
+      "detail": "WON"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RFQ: PATCH NEGOTIATION→WON без quote.approve → 403",
+      "status": "PASSED",
+      "detail": "403/FORBIDDEN"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RFQ: обход через /transition без quote.approve → 403",
+      "status": "PASSED",
+      "detail": "403/FORBIDDEN"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RFQ: SALES_MANAGER правит editable-поля (rfq.update есть)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RISK: PATCH DETECTED→CLOSED блокирован машиной (422)",
+      "status": "PASSED",
+      "detail": "422/WORKFLOW_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RISK: создание сразу в CLOSED блокировано (422)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RISK: без risk.update → 403",
+      "status": "PASSED",
+      "detail": "403"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RISK: editable-поле mitigation патчится (контроль)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RISK: легальная оценка /assess → ASSESSED",
+      "status": "PASSED",
+      "detail": "16.0"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 RISK: легальный PATCH ASSESSED→CLOSED (risk.update у админа)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PR: PATCH DRAFT→APPROVED мимо procurement.approve блокирован (422)",
+      "status": "PASSED",
+      "detail": "422/WORKFLOW_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PR: создание сразу в CLOSED блокировано (422)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PR: editable-поле priority патчится (контроль)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PR: IN_REVIEW→APPROVED без procurement.approve → 403",
+      "status": "PASSED",
+      "detail": "403"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PR: легальный PATCH IN_REVIEW→APPROVED (procurement.approve у админа)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P1-2 PR: легальный place-order из APPROVED → PO SENT (заявка ORDERED)",
+      "status": "PASSED",
+      "detail": "SENT"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P1-2 PR: повторный place-order по ORDERED-заявке блокирован (422)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P1-2 PR: place-order из DRAFT блокирован state machine (422 WORKFLOW_ERROR)",
+      "status": "PASSED",
+      "detail": "422/WORKFLOW_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P1-2 PR: place-order из IN_REVIEW блокирован — требуется согласование (422)",
+      "status": "PASSED",
+      "detail": "422/WORKFLOW_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P1-2 PR: place-order без procurement.create → 403",
+      "status": "PASSED",
+      "detail": "403"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PO: PATCH DRAFT→SENT мимо APPROVAL→SENT блокирован (422)",
+      "status": "PASSED",
+      "detail": "422/WORKFLOW_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PO: создание сразу в SENT блокировано (422)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PO: editable-поле expected_delivery_date патчится (контроль)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PO: APPROVAL→SENT без procurement.approve → 403",
+      "status": "PASSED",
+      "detail": "403"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 PO: легальный /transition APPROVAL→SENT",
+      "status": "PASSED",
+      "detail": "SENT"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 DLV: PATCH статуса → 409 WORKFLOW_TRANSITION_REQUIRED (приёмка — только supply-логика)",
+      "status": "PASSED",
+      "detail": "409/WORKFLOW_TRANSITION_REQUIRED"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 DLV: создание сразу в ACCEPTED блокировано (422)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 DLV: без supply.update → 403",
+      "status": "PASSED",
+      "detail": "403"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 DLV: editable-поле waybill_number патчится (контроль)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 DLV: легальный /transition EXPECTED→IN_TRANSIT",
+      "status": "PASSED",
+      "detail": "IN_TRANSIT"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 WP: PATCH статуса → 409 WORKFLOW_TRANSITION_REQUIRED (ворота готовности — только /transition)",
+      "status": "PASSED",
+      "detail": "409/WORKFLOW_TRANSITION_REQUIRED"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 WP: создание сразу в COMPLETED блокировано (422)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 WP: без execution.update → 403",
+      "status": "PASSED",
+      "detail": "403"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 WP: editable-поле description патчится (контроль)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 WP: легальный /transition PLANNED→READY",
+      "status": "PASSED",
+      "detail": "READY"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 LEAD: PATCH NEW→WON блокирован машиной (422)",
+      "status": "PASSED",
+      "detail": "422/WORKFLOW_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 LEAD: создание сразу в WON блокировано (422)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 LEAD: PATCH NEGOTIATION→WON исполняет ПОЛНУЮ конверсию (клиент создан и существует)",
+      "status": "PASSED",
+      "detail": "client_id=5c496b83-ac0a-43b8-8a90-6f234f155a32"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 LEAD: легальный /transition →WON конвертирует в клиента (единый сервис с PATCH-путём)",
+      "status": "PASSED",
+      "detail": "—"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 SPEC: PATCH status→APPROVED → 409 WORKFLOW_TRANSITION_REQUIRED (утверждение — только через версию)",
+      "status": "PASSED",
+      "detail": "409/WORKFLOW_TRANSITION_REQUIRED"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 SPEC: создание со статусом APPROVED блокировано (422)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 SPEC: editable-поле name патчится (контроль)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 CR: PATCH status→APPROVED → 409 (жизненный цикл — submit/approve)",
+      "status": "PASSED",
+      "detail": "409/WORKFLOW_TRANSITION_REQUIRED"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 CR: PATCH status→IMPLEMENTED → 409 (apply — единственный путь)",
+      "status": "PASSED",
+      "detail": "409/WORKFLOW_TRANSITION_REQUIRED"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 CR: editable-поле title патчится (контроль)",
+      "status": "PASSED",
+      "detail": "200"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 QUOTE: PATCH DRAFT→SENT отклонён статус-машиной (контроль, reference)",
+      "status": "PASSED",
+      "detail": "422/VALIDATION_ERROR"
+    },
+    {
+      "scenario": "10. P0-8 Workflow Guard",
+      "name": "P08 QUOTE: создание сразу в APPROVED блокировано (422, reference)",
+      "status": "PASSED",
+      "detail": "422"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 1: отправка без получателя и клиента → 409 BUSINESS_RULE_BLOCKED",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 2: живой чеклист BLOCKED с блокером recipient_resolvable",
+      "status": "PASSED",
+      "detail": "result=BLOCKED, item={'code': 'recipient_resolvable', 'title': 'Получатель определён (клиент КП или email в запросе)', 'status': 'FAIL', 'blocker': True, 'detail': 'У КП не указан клиент и в запросе нет email'}"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 3: заблокированная попытка записана в историю",
+      "status": "PASSED",
+      "detail": "history=1"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 4: после указания клиента отправка проходит, КП → SENT",
+      "status": "PASSED",
+      "detail": "res={'email_id': '006f7ee3-7f94-41b4-810b-2c29e40d735e', 'email_status': 'DRAFT', 'quote_status': 'SENT', 'transitioned': True, 'delivery': 'DRAFT_ONLY'}"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 5: успешная попытка записана (PASSED в истории)",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 6: повторная отправка с новой версией ниже порога → 409 (Margin Guard × чеклист)",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 7: PATCH status→SENT с незаполненной позицией → 409 (единые ворота)",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 8: полное КП проходит ворота через /transition → SENT",
+      "status": "PASSED",
+      "detail": "статус SENT"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 9: draft-режим сохранён (DRAFT-КП → письмо черновиком, статус не меняется)",
+      "status": "PASSED",
+      "detail": "res={'email_id': 'e5c1da98-7dab-4b2f-8b4c-8ba27a638ce7', 'email_status': 'DRAFT', 'quote_status': 'DRAFT', 'transitioned': False, 'delivery': 'DRAFT_ONLY'}"
+    },
+    {
+      "scenario": "11. Send checklist (P0-3)",
+      "name": "Checklist 10: предупреждения (срок действия, утверждение) видны и не блокируют",
+      "status": "PASSED",
+      "detail": "result=PASSED, warns=['approval_state', 'valid_until_set']"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 1: живой чеклист BLOCKED со структурными блокерами",
+      "status": "PASSED",
+      "detail": "status=BLOCKED, blockers=7"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 2: блокеры системные (SHORTAGE + UNSIGNED_DOCUMENT)",
+      "status": "PASSED",
+      "detail": "types=['FINANCIAL_DISCREPANCY', 'OTHER_GATE', 'SHORTAGE', 'UNSIGNED_DOCUMENT']"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 3: до override семантика — workflow ACTIVE, override NONE",
+      "status": "PASSED",
+      "detail": "workflow=ACTIVE, override=NONE"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 4: обычный transition заблокирован → 409 BUSINESS_RULE_BLOCKED",
+      "status": "PASSED",
+      "detail": "получено 409/BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 5: override без причины → 422",
+      "status": "PASSED",
+      "detail": "получено 422"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 6: без причины по каждому блокеру → 422",
+      "status": "PASSED",
+      "detail": "получено 422"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 7: пользователь без права → 403 FORBIDDEN",
+      "status": "PASSED",
+      "detail": "получено 403"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 8: корректный override выполнен (result EXECUTED)",
+      "status": "PASSED",
+      "detail": "result=EXECUTED"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 9: проект закрыт (workflow COMPLETED)",
+      "status": "PASSED",
+      "detail": "workflow=COMPLETED"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 10: семантика однозначна (gate BLOCKED, override ACTIVE, effective COMPLETED_WITH_EXCEPTION)",
+      "status": "PASSED",
+      "detail": "gate=BLOCKED, override=ACTIVE, effective=COMPLETED_WITH_EXCEPTION"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 11: блокеры остались (gate BLOCKED, перечень прежний)",
+      "status": "PASSED",
+      "detail": "status=BLOCKED, blockers=7/7"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 12: недопоставка осталась OPEN (evidence сохранён)",
+      "status": "PASSED",
+      "detail": ""
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 13: причина по каждому блокеру в записи",
+      "status": "PASSED",
+      "detail": "resolutions=7/7"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 14: dashboard видит COMPLETED_WITH_EXCEPTION",
+      "status": "PASSED",
+      "detail": "closure=COMPLETED_WITH_EXCEPTION"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 15: truth видит COMPLETED_WITH_EXCEPTION",
+      "status": "PASSED",
+      "detail": "closure=COMPLETED_WITH_EXCEPTION"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 16: аудит содержит CLOSURE_OVERRIDE и TRANSITION",
+      "status": "PASSED",
+      "detail": "actions=['CLOSURE_OVERRIDE', 'TRANSITION']"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 17: повтор идемпотентен (200, записей не добавилось)",
+      "status": "PASSED",
+      "detail": "status=200, idempotent=True, records=1"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 18: чистый проект без документов заблокирован → 409 (ворота работают)",
+      "status": "PASSED",
+      "detail": "получено 409"
+    },
+    {
+      "scenario": "12. Closure override (P0-4)",
+      "name": "Closure 19: проект без блокеров закрывается обычным способом (READY)",
+      "status": "PASSED",
+      "detail": "status=COMPLETED, gate={'readiness': 'READY', 'overall': 100.0, 'blockers': [], 'structured_blockers': [], 'open_shortages': 0}"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "A1: backward-compat — прежние поля demand на месте",
+      "status": "PASSED",
+      "detail": "keys=['available', 'confirmed', 'effective_coverage', 'equipment_id', 'expected', 'expected_date', 'gap', 'installed', 'name', 'net_need', 'ordered', 'part_number', 'received', 'received_pending', 'required', 'required_date', 'reserved', 'risk_flags', 'row_status', 'sources', 'stock']"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "A2: Case A → OPEN (нужно 10, нет ничего; gap=10)",
+      "status": "PASSED",
+      "detail": "status=OPEN, gap=10.0"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "H1: пересчёт создаёт Issue SUPPLY_SHORTAGE при GAP>0",
+      "status": "PASSED",
+      "detail": "created=[{'issue_id': '91a8c2cb-297a-4df8-9c97-2f0e8ff1d765', 'number': 'ISS-00004', 'type': 'SUPPLY_SHORTAGE', 'equipment_id': '0064a681-ae25-45dd-bdaa-14a50d8ed81f', 'status': 'NEW'}]"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "H2: повторный пересчёт не плодит дубли (created=[], updated≥1)",
+      "status": "PASSED",
+      "detail": "created=[], updated=1"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "B1: Case B → COVERED (склад 10 закрывает потребность 10)",
+      "status": "PASSED",
+      "detail": "status=COVERED, gap=0.0, stock=10.0"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "C1: SENT-заказ логистически покрывает (gap=0, expected=10, confirmed=0)",
+      "status": "PASSED",
+      "detail": "status=COVERED, gap=0.0, confirmed=0.0, expected=10.0"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "C2: легальное подтверждение поставщика SENT→CONFIRMED через /transition",
+      "status": "PASSED",
+      "detail": "статус CONFIRMED"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "C3: семантика различает стадии — CONFIRMED=10, EXPECTED=10, RECEIVED=0",
+      "status": "PASSED",
+      "detail": "confirmed=10.0, expected=10.0, received=0.0"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "C4: недопустимый переход PO CONFIRMED→DRAFT → 422 (статус-машина)",
+      "status": "PASSED",
+      "detail": "получено 422"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "D1: приёмка идёт только через INSPECTION (RECEIVED→ACCEPTED → 422)",
+      "status": "PASSED",
+      "detail": "получено 422"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "D2: Case D → PARTIAL, GAP=6 (принято 4 после приёмки)",
+      "status": "PASSED",
+      "detail": "status=PARTIAL, gap=6.0, received=4.0"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "E1: Case E → RISK при формально полном покрытии (ETA позже срока)",
+      "status": "PASSED",
+      "detail": "status=RISK, gap=0.0, flags=['ETA_AFTER_REQUIRED']"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "E2: отклонение в днях рассчитано (25 дн.), даты объяснимы",
+      "status": "PASSED",
+      "detail": "days_late=25, required=2026-10-14, eta=2026-11-08"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "E3: риск остановки → Issue SUPPLY_DELAY при пересчёте",
+      "status": "PASSED",
+      "detail": "created=[{'issue_id': 'd61832aa-2d99-4abc-83c4-a59629243a5e', 'number': 'ISS-00005', 'type': 'SUPPLY_DELAY', 'equipment_id': 'bb5da6d3-0ce4-4695-ba56-672ae42b4892', 'status': 'NEW'}]"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "E4: повторный пересчёт риска не плодит дубли",
+      "status": "PASSED",
+      "detail": "created=[]"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "F1: Case F → две поставки 4+6: RECEIVED=10, ожидается 0, gap=0, COVERED",
+      "status": "PASSED",
+      "detail": "received=10.0, expected=0.0, gap=0.0, status=COVERED"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "F2: drill-down объясняет получение — 2 источника-поставки",
+      "status": "PASSED",
+      "detail": "sources.received=2"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "G1: Case G — заказ закрыт после частичной поставки: фактический GAP=4",
+      "status": "PASSED",
+      "detail": "gap=4.0, received=6.0, expected=0.0"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "G2: линзы не путаются: ORDERED=10 (история), CONFIRMED=10, RECEIVED=6",
+      "status": "PASSED",
+      "detail": "ordered=10.0, confirmed=10.0"
+    },
+    {
+      "scenario": "13. Demand coverage (P0-5)",
+      "name": "G3: открытая недопоставка видна: OPEN_SHORTAGE → статус RISK",
+      "status": "PASSED",
+      "detail": "flags=['OPEN_SHORTAGE'], status=RISK"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C1.1 (Case 1): CONFIRMED=10 (кумулятивная линза обещания), вне GAP",
+      "status": "PASSED",
+      "detail": "confirmed=10.0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C1.2 (Case 1+2): RECEIVED=4, EXPECTED=6 (остаток, а не 10), покрытие 10, GAP=0",
+      "status": "PASSED",
+      "detail": "received=4.0, expected=6.0, coverage=10.0, gap=0.0, status=COVERED"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C1.3 (Case 1): единицы не пересекаются: RECEIVED+EXPECTED = CONFIRMED (4+6=10)",
+      "status": "PASSED",
+      "detail": "4.0+6.0 != 10.0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C3 (Case 3): два заказа, частичные поставки 4+6: RECEIVED=10, EXPECTED=0, GAP=0",
+      "status": "PASSED",
+      "detail": "received=10.0, expected=0.0, gap=0.0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C3b: обе поставки в drill-down, каждая единица один раз (источники 4 и 6)",
+      "status": "PASSED",
+      "detail": "sources.received=[{'delivery_id': 'cc5d1243-ea94-4183-8b43-c497d4c3fd3c', 'delivery_number': 'DLV-00007', 'delivery_status': 'PARTIALLY_ACCEPTED', 'delivery_date': '2026-10-09', 'quantity': 4.0, 'waybill_number': None, 'document_id': None, 'purchase_order_id': 'ac1b0c29-354b-454f-af91-4b17f6abcde5'}, {'delivery_id': 'fce78364-77c2-4c5f-8adb-f1fa20111cbd', 'delivery_number': 'DLV-00008', 'delivery_status': 'ACCEPTED', 'delivery_date': '2026-10-09', 'quantity': 6.0, 'waybill_number': None, 'document_id': None, 'purchase_order_id': 'dff1cd5b-e16b-4669-87b3-f33611adc820'}]"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C4 (Case 4): подтверждено 8 ≠ получено 4 ≠ в пути 6; GAP=0 по серверной формуле",
+      "status": "PASSED",
+      "detail": "confirmed=8.0, received=4.0, expected=6.0, gap=0.0, ordered=10.0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C5 (Case 5): заказ закрыт после поставки 4 из 10: EXPECTED=0, реальный GAP=6",
+      "status": "PASSED",
+      "detail": "received=4.0, expected=0.0, gap=6.0, status=RISK"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C6.1 (Case 6): склад 5 по двум складам, резерв 1 → available 4",
+      "status": "PASSED",
+      "detail": "stock=5.0, reserved=1.0, available=4.0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C6.2 (Case 6): RECEIVED=2, PENDING=2, EXPECTED=2, CONFIRMED=4, ORDERED=6",
+      "status": "PASSED",
+      "detail": "received=2.0, pending=2.0, expected=2.0, confirmed=4.0, ordered=6.0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C6.3 (Case 6) ИНВАРИАНТ: EXPECTED = ORDERED − RECEIVED − PENDING (единица только в одном ведре)",
+      "status": "PASSED",
+      "detail": "expected=2.0 vs ordered-received-pending=2.0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C6.4 (Case 6): покрытие 4+2+2+2=10 → GAP=0, COVERED (устаревшая недопоставка не мешает)",
+      "status": "PASSED",
+      "detail": "coverage=10.0, gap=0.0, status=COVERED"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C6.5 (Case 6): одна поставка не попадает в два ведра (received/pending не пересекаются)",
+      "status": "PASSED",
+      "detail": "received_srcs=['78404beb-5aab-4061-8838-3ea19a902b15'], pending_srcs=['6c49fbe7-6eba-481b-8df8-c3e0d5b031ba']"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C7 (Case 7): повторный пересчёт не накапливает/не удваивает ни один bucket",
+      "status": "PASSED",
+      "detail": "diffs=[]"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "C8: поставка не может ссылаться на заказ другого проекта (422, инвариант единицы)",
+      "status": "PASSED",
+      "detail": "получено 422"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "I: дефицит (GAP=6) создаёт открытый Issue SUPPLY_SHORTAGE",
+      "status": "PASSED",
+      "detail": "created=[{'issue_id': '1fd45067-e0b4-4f76-941c-a48b656b3520', 'number': 'ISS-00016', 'type': 'SUPPLY_SHORTAGE', 'equipment_id': 'f2c681c9-da74-4141-ada5-81850c5078b8', 'status': 'NEW'}]"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "I-b: Issue создан системой Demand Coverage (source_type, evidence-снимки)",
+      "status": "PASSED",
+      "detail": "source_type=DEMAND_COVERAGE, difference={'gap': 6.0}"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "II: допоставка закрывает GAP (10 принято, GAP=0, COVERED)",
+      "status": "PASSED",
+      "detail": "gap=0.0, received=10.0, status=COVERED"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "III: автоматически созданный shortage Issue стал RESOLVED",
+      "status": "PASSED",
+      "detail": "status=RESOLVED, in_resolved=True"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "III-b: Shortage-записи недопоставки закрыты системой (CLOSED), не удалены",
+      "status": "PASSED",
+      "detail": "closed=1 of 1, активных осталось=0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "III-c: Issue аудита поставки (DELIVERY_AUDIT) закрыт вслед за недопоставкой",
+      "status": "PASSED",
+      "detail": "status=RESOLVED"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "IV: история Issue сохраняется (RESOLVED-запись: resolution/когда/occurrence/снимки)",
+      "status": "PASSED",
+      "detail": "resolution=Автоматически закрыто при пересчёте потр…, resolved_at=2026-10-09T18:05:19.985895, occurrence=1"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "V: повторный пересчёт при GAP=0 ничего не создаёт и не решает (идемпотентен)",
+      "status": "PASSED",
+      "detail": "created=[], resolved=[]"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "VI: ручной Issue остаётся открытым — автоматика его не трогает",
+      "status": "PASSED",
+      "detail": "status=NEW"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "VII: Truth — Supply Gap = 0, shortage = 0, поставка видна (delivered=10)",
+      "status": "PASSED",
+      "detail": "supply_gap=0.0, shortage=0.0, delivered=10.0"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "VII-b: ворота закрытия — блокеров SHORTAGE больше нет",
+      "status": "PASSED",
+      "detail": "types=['OTHER_GATE', 'UNSIGNED_DOCUMENT']"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "VII-c: Control Center — счётчики активных проблем уменьшились (shortages, critical)",
+      "status": "PASSED",
+      "detail": "shortages 8→7, critical 10→9"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "VII-d: Health — измерение SUPPLY HEALTHY (дефицит больше не активная проблема)",
+      "status": "PASSED",
+      "detail": "SUPPLY=HEALTHY: Все заказанные позиции поставлены."
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "L1 (reopen): возвращённый GAP создаёт НОВЫЙ открытый Issue (GAP>0 → активная проблема)",
+      "status": "PASSED",
+      "detail": "gap=10.0, created=[{'issue_id': '6c1784c4-3aa8-44ac-bd17-d4b8d572c25f', 'number': 'ISS-00018', 'type': 'SUPPLY_SHORTAGE', 'equipment_id': 'f2c681c9-da74-4141-ada5-81850c5078b8', 'status': 'NEW'}]"
+    },
+    {
+      "scenario": "14. Double counting + Issue lifecycle (P0-5 финал)",
+      "name": "L2 (reopen): прежний Issue остаётся RESOLVED в истории (не переоткрывается, не дублируется)",
+      "status": "PASSED",
+      "detail": "old_status=RESOLVED"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "① SHORTAGE: аудит DEVIATIONS, тип зафиксирован",
+      "status": "PASSED",
+      "detail": "status=DEVIATIONS, types=['SHORTAGE']"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "① SHORTAGE: finding — заказано 10, поставлено 6, дефицит 4, evidence с реквизитами",
+      "status": "PASSED",
+      "detail": "finding={'type': 'SHORTAGE', 'status': 'OPEN', 'item': 'SMOKE-20261009-180512 P06-S Позиция', 'equipment_id': 'c9221c1f-1b35-4bfe-9705-ddcf11d484fd', 'expected': {'ordered': 10.0}, 'actual': {'delivered': 6.0, 'delivered_this_time': 6.0}, 'difference': {'shortage': 4.0}, 'evidence': {'purchase_order_id': '5f62d1d9-2b8c-4f0e-8111-4ab444f9d838', 'po_number': 'PO-00017', 'purchase_order_item_id': '91ef88a6-10d1-4178-a203-71897e4efb40', 'delivery_id': 'c346098c-b4c7-4a92-a773-0a1963769a25', 'delivery_number': 'DLV-00015', 'delivery_item_id': '14f1a189-4218-49b6-bc2a-ba04c7a91087', 'supplier_id': 'e3463177-df11-4606-8762-461c844c4f67', 'document_id': None, 'waybill_number': None, 'source_document_ref': None, 'date': '2026-10-09', 'quantity': 6.0, 'price': 100.0}, 'impact': {'financial_impact': 400.0, 'schedule_impact_days': None, 'message': 'Недопоставка 4 ед. по заказу'}, 'action': 'Дозаказать остаток или согласовать изменение потребности (Demand Coverage покажет GAP)', 'issue': {'id': '3126b80c-ed86-4396-91f5-4984695f32c5', 'number': 'ISS-00019', 'status': 'NEW'}}"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "① SHORTAGE: авто-Issue открыт (DELIVERY_AUDIT), финансовое влияние 4×100=400",
+      "status": "PASSED",
+      "detail": "status=NEW, source=DELIVERY_AUDIT, impact=400.0"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑦ частичная поставка: received_quantity=6, заказ PARTIALLY_RECEIVED",
+      "status": "PASSED",
+      "detail": "received=6.0, po=PARTIALLY_RECEIVED"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑧ дозаказ: второй аудит без SHORTAGE (накопительно 10 из 10), статус OK",
+      "status": "PASSED",
+      "detail": "status=OK, types=[]"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑧ недопоставка устранена: физическое покрытие полное (принято 4 + на приёмке 6), GAP=0, COVERED, Shortage CLOSED, Issue RESOLVED",
+      "status": "PASSED",
+      "detail": "gap=0.0, received=4.0, pending=6.0, shortages=0, issue=RESOLVED"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑮ история shortage сохранена: RESOLVED-запись с resolution/когда/occurrence",
+      "status": "PASSED",
+      "detail": "resolution=Автоматически закрыто при пересчёте потр…, resolved_at=2026-10-09T18:05:20.544686, occ=1"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "② QUANTITY_DEVIATION/WRONG_ITEM: другая позиция зафиксирована с expected/actual",
+      "status": "PASSED",
+      "detail": "findings=1"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "③ SUBSTITUTION: несогласованная замена против спецификации зафиксирована",
+      "status": "PASSED",
+      "detail": "findings=1, finding={'type': 'UNAUTHORIZED_SUBSTITUTION', 'status': 'OPEN', 'item': 'SMOKE-20261009-180512 P06-W Чужая позиция', 'equipment_id': '1e0953fe-184b-4a6d-bd93-01d7e873d730', 'expected': {'equipment_id': 'f65e38e1-606e-4457-8e8a-ebcc8537216b'}, 'actual': {'equipment_id': '1e0953fe-184b-4a6d-bd93-01d7e873d730'}, 'difference': {'substitution_unapproved': True}, 'evidence': {'purchase_order_id': '94c5c2ed-c210-44c4-b3fd-2fb7e3258b9a', 'po_number': 'PO-00018', 'purchase_order_item_id': '9393ccf3-df13-4047-84f8-c589af144f78', 'delivery_id': 'f91221e5-5aa4-4ab3-a5c2-c3656fa76859', 'delivery_number': 'DLV-00017', 'delivery_item_id': 'a69adb81-3220-4645-882c-61237e169918', 'supplier_id': 'e3463177-df11-4606-8762-461c844c4f67', 'document_id': None, 'waybill_number': None, 'source_document_ref': None, 'date': '2026-10-09', 'quantity': 10.0, 'price': 50.0}, 'impact': {'financial_impact': None, 'schedule_impact_days': None, 'message': 'Замена не согласована через change request'}, 'action': 'Согласовать замену или оформить возврат', 'issue': {'id': '76d9df13-5118-4039-9326-490f1f9c6d6b', 'number': 'ISS-00021', 'status': 'NEW'}}"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "④ OVERDELIVERY: излишек 2 зафиксирован (10 → 12), статус DEVIATIONS",
+      "status": "PASSED",
+      "detail": "overdelivery_status=DEVIATIONS, finding={'type': 'OVERDELIVERY', 'status': 'OPEN', 'item': 'SMOKE-20261009-180512 P06-O Позиция', 'equipment_id': '92248bd9-869e-453f-b4a7-abb783e7e70f', 'expected': {'ordered': 10.0}, 'actual': {'delivered': 12.0, 'delivered_this_time': 12.0}, 'difference': {'excess': 2.0}, 'evidence': {'purchase_order_id': 'ce8de1d5-2636-4fc9-b58a-a5b9469b623d', 'po_number': 'PO-00019', 'purchase_order_item_id': '2858132e-fe48-4cd5-8227-a33c22f34e47', 'delivery_id': '6179e8e5-7a3d-4002-ac84-e37b6c82f9f2', 'delivery_number': 'DLV-00018', 'delivery_item_id': '7f7056d9-78fb-4d46-9878-848fbaa4f956', 'supplier_id': 'e3463177-df11-4606-8762-461c844c4f67', 'document_id': None, 'waybill_number': None, 'source_document_ref': None, 'date': '2026-10-09', 'quantity': 12.0, 'price': 200.0}, 'impact': {'financial_impact': 400.0, 'schedule_impact_days': None, 'message': 'Излишек 2 ед. — капитал заморожен, потребность проекта не увеличена'}, 'action': 'Решить: возврат поставщику или согласование оприходования излишка (ручное решение)', 'issue': {'id': 'a912c14a-8b51-499a-bcac-052bf9b75262', 'number': 'ISS-00022', 'status': 'NEW'}}"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "④ OVERDELIVERY: Issue открыт, описание объясняет последствие излишка, 2×200=400",
+      "status": "PASSED",
+      "detail": "status=NEW, impact=400.0, description=Заказано: 10; Поставлено накопленно: 12; Излишек: 2; Излишек не увеличивает прое"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑫ излишек не увеличивает потребность: REQUIRED=10 (не 12), GAP=0 (не −2), COVERED",
+      "status": "PASSED",
+      "detail": "required=10.0, received=12.0, gap=0.0, status=COVERED"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑨ повторный аудит не плодит дубли: тот же Issue, occurrence растёт, новых нет",
+      "status": "PASSED",
+      "detail": "issues=1, occ=3"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑮ OVERDELIVERY: после ручного закрытия повторный аудит не создаёт новый Issue, факт в истории",
+      "status": "PASSED",
+      "detail": "findings=['RESOLVED']"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑤ LATE_DELIVERY: просрочка 7 дн. (обещано → факт), статус DEVIATIONS",
+      "status": "PASSED",
+      "detail": "schedule=DEVIATIONS, finding={'type': 'LATE_DELIVERY', 'status': 'OPEN', 'item': 'SMOKE-20261009-180512 P06-L Позиция', 'equipment_id': '0e3e4604-d7ba-4ab5-9216-25f78a82f6f6', 'expected': {'promised_date': '2026-10-02'}, 'actual': {'actual_date': '2026-10-09'}, 'difference': {'days_late': 7}, 'evidence': {'purchase_order_id': '5ff8dd05-3dc0-472c-8bd0-33929e8fa249', 'po_number': 'PO-00020', 'purchase_order_item_id': 'f3bfbc3c-a0e0-4a46-85a9-4695b0dcd201', 'delivery_id': 'a78d0705-e335-4000-8f68-73da87ef5980', 'delivery_number': 'DLV-00019', 'delivery_item_id': '6f527f7a-56ac-4a14-a55d-7cf8e8b42f3b', 'supplier_id': 'e3463177-df11-4606-8762-461c844c4f67', 'document_id': None, 'waybill_number': None, 'source_document_ref': None, 'date': '2026-10-09', 'quantity': 10.0, 'price': 100.0}, 'impact': {'financial_impact': None, 'schedule_impact_days': 7, 'message': 'Поставка позже обещанной даты на 7 дн.; влияние на график проекта учитывается Demand Coverage (ETA/risk)'}, 'action': 'Зафиксировать нарушение в истории поставщика; закрытие — после приёмки поставки', 'issue': {'id': '6bc3e050-f79d-4f52-b285-c898d9b7b81e', 'number': 'ISS-00023', 'status': 'NEW'}}"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑭ просрочка в риске графика: schedule_impact_days=7 на Issue",
+      "status": "PASSED",
+      "detail": "schedule_impact_days=7"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑤ LATE: приёмка закрывает Issue (RESOLVED), факт нарушения остаётся в истории",
+      "status": "PASSED",
+      "detail": "status=RESOLVED, resolution=Автоматически закрыто Delivery Audit: поставка DLV…"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑮ LATE: повторный аудит принятой поставки ссылается на закрытый Issue (без дублей)",
+      "status": "PASSED",
+      "detail": "issues=1, finding=RESOLVED"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑥ PRICE_DEVIATION: 100 → 115 (+15%), отклонение зафиксировано",
+      "status": "PASSED",
+      "detail": "price=DEVIATIONS, finding={'type': 'PRICE_DEVIATION', 'status': 'OPEN', 'item': 'SMOKE-20261009-180512 P06-P Позиция', 'equipment_id': 'b3875b3f-7168-4ad5-81c2-471c56689cc1', 'expected': {'baseline_price': 100.0}, 'actual': {'actual_price': 115.0}, 'difference': {'delta': 15.0, 'delta_percent': 15.0}, 'evidence': {'purchase_order_id': 'a86452e4-c833-4faf-8975-7e0bbd4a8544', 'po_number': 'PO-00021', 'purchase_order_item_id': 'fb764ea6-270d-4a19-b701-92e62abb94e5', 'delivery_id': '0a06493b-2862-4161-b2a6-54bbec2c9696', 'delivery_number': 'DLV-00020', 'delivery_item_id': '6fcb270a-2850-4781-a469-ba741b18700c', 'supplier_id': 'e3463177-df11-4606-8762-461c844c4f67', 'document_id': None, 'waybill_number': None, 'source_document_ref': None, 'date': '2026-10-09', 'quantity': 10.0, 'price': 115.0}, 'impact': {'financial_impact': 150.0, 'schedule_impact_days': None, 'message': 'Отклонение цены +15 × 10 ед. = +150; влияние на стоимость/маржу проекта'}, 'action': 'Сверить накладную с заказом; при подтверждении — согласовать дополнительные затраты', 'issue': {'id': '0cfe9587-a695-4aec-81b1-ba0e00af8d0d', 'number': 'ISS-00025', 'status': 'NEW'}}"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑬ ценовое отклонение в финансах: влияние = дельта × количество = 15×10 = 150",
+      "status": "PASSED",
+      "detail": "impact=150.0"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑪ UNKNOWN: нет цены и обещанной даты → UNKNOWN без выдуманных отклонений",
+      "status": "PASSED",
+      "detail": "price=UNKNOWN, schedule=UNKNOWN, types=[]"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑩ поставка не может ссылаться на заказ другого проекта (422)",
+      "status": "PASSED",
+      "detail": "получено 422 VALIDATION_ERROR"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "⑩ позиция поставки не может ссылаться на позицию чужого заказа (422, изоляция аудита)",
+      "status": "PASSED",
+      "detail": "получено 422 VALIDATION_ERROR"
+    },
+    {
+      "scenario": "15. Delivery audit extension (P0-6)",
+      "name": "API backward-compat: прежние поля аудита на месте (status/quantity/equipment/substitution)",
+      "status": "PASSED",
+      "detail": "keys=['document_status', 'equipment_status', 'findings', 'overdelivery_status', 'price_status', 'quantity_status', 'schedule_status', 'status', 'substitution_status', 'summary', 'types']"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "① TECHNICAL: 10 → 14 (БЫЛО/СТАЛО/Δ=+4) с baseline/current/proposed",
+      "status": "PASSED",
+      "detail": "tech=[{'id': None, 'category': 'TECHNICAL', 'kind': 'QUANTITY_CHANGE', 'severity': 'MEDIUM', 'title': 'P07-A Позиция: 10.0 → 14.0 шт', 'description': 'Заявленное изменение (quantity); причина: доп. объём', 'before': {'quantity': 10.0, 'unit_price': 1000.0, 'name': 'P07-A Позиция', 'manufacturer': None, 'part_number': None, 'baseline_quantity': None, 'declared_old': {'quantity': 10}}, 'after': {'quantity': 14.0, 'unit_price': 1000.0, 'name': 'P07-A Позиция', 'manufacturer': None, 'part_number': None}, 'delta': {'quantity': 4.0, 'unit_price': 0.0}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '1f56b4d4-8700-4556-848c-985543927fb0', 'ref': 'P07-A Позиция', 'note': 'текущая версия спецификации'}], 'action': 'Подтвердить техническое изменение спецификации', 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "① PROCUREMENT: дополнительная потребность +4 (заказано 10)",
+      "status": "PASSED",
+      "detail": "proc=[{'id': None, 'category': 'PROCUREMENT', 'kind': 'ADDITIONAL_ORDER', 'severity': 'MEDIUM', 'title': 'Дополнительная потребность: +4.0 шт', 'description': 'Потребность превышает заказанное — требуется новый закупочный цикл (автоматически не размещается).', 'before': {'ordered': 10.0, 'received': 0.0, 'in_transit': 10.0}, 'after': {'required': 14.0}, 'delta': {'additional_need': 4.0, 'planned_cost': 4000.0}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '1f56b4d4-8700-4556-848c-985543927fb0', 'ref': 'P07-A Позиция', 'note': 'текущая версия спецификации'}, {'source_type': 'PURCHASE_ORDER', 'source_id': '6b24751d-6b9a-4302-92c0-d98d5be2dccc', 'ref': 'PO-00023', 'note': 'заказано по текущим PO'}], 'action': 'Разместить дополнительную заявку/заказ после применения изменения', 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "① COST: Δ = 4×1000 = 4000 ₽ (структурный расчёт)",
+      "status": "PASSED",
+      "detail": "cost=[{'id': None, 'category': 'COST', 'kind': 'QUANTITY_CHANGE', 'severity': 'MEDIUM', 'title': 'Себестоимость: 10 000.00 → 14 000.00 ₽', 'description': 'Расчёт: количество × плановая цена (спецификация).', 'before': {'cost': 10000.0, 'quantity': 10.0, 'unit_price': 1000.0}, 'after': {'cost': 14000.0, 'quantity': 14.0, 'unit_price': 1000.0}, 'delta': {'cost': 4000.0, 'quantity': 4.0, 'unit_price': 0.0}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '1f56b4d4-8700-4556-848c-985543927fb0', 'ref': 'P07-A Позиция', 'note': 'текущая версия спецификации'}, {'source_type': 'CALCULATION', 'source_id': '50fbf7e6-aa7e-44e2-a739-208dc5c00d88', 'ref': 'qty × unit_price', 'note': 'структурированный расчёт, не AI'}], 'action': None, 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "④ SUPPLY кейс B: заказана, поставок нет → закупочное влияние (MEDIUM)",
+      "status": "PASSED",
+      "detail": "supply=[{'id': None, 'category': 'SUPPLY', 'kind': 'INFO', 'severity': 'MEDIUM', 'title': 'Кейс B: позиция заказана, поставок нет', 'description': 'Появляется закупочное влияние: изменение количества требует корректировки заказа/дозаказа.', 'before': {'ordered': 10.0, 'in_transit': 10.0}, 'after': {'required': 14.0}, 'delta': {'quantity': 4.0}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '1f56b4d4-8700-4556-848c-985543927fb0', 'ref': 'P07-A Позиция', 'note': 'текущая версия спецификации'}], 'action': 'Согласовать изменение с поставщиком или дозаказать', 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "① totals: delta_cost=4000, max_severity, revenue_delta=None (честный UNKNOWN)",
+      "status": "PASSED",
+      "detail": "totals={'items_total': 1, 'items_resolved': 1, 'items_unresolved': 0, 'delta_cost': 4000.0, 'delta_cost_unknown': False, 'additional_quantity': 4.0, 'schedule_days': 0.0, 'delta_margin': -4000.0, 'margin_pp': None, 'revenue_delta': None, 'max_severity': 'MEDIUM', 'baseline': {'available': False, 'version_number': None, 'contract_value': None, 'current_planned_revenue': None}}"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "② PROCUREMENT: избыточно заказано 4 не получено — бизнес-решение (авто-отмены нет)",
+      "status": "PASSED",
+      "detail": "cancel=[{'id': None, 'category': 'PROCUREMENT', 'kind': 'CANCELLATION', 'severity': 'MEDIUM', 'title': 'Избыточно заказано: 4.0 шт не получено', 'description': 'Заказанное количество превышает потребность после изменения; полученное не затрагивается.', 'before': {'ordered': 10.0, 'received': 0.0}, 'after': {'required': 6.0}, 'delta': {'cancelable_unreceived': 4.0, 'refund_potential': 4000.0}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '1f56b4d4-8700-4556-848c-985543927fb0', 'ref': 'P07-A Позиция', 'note': 'текущая версия спецификации'}, {'source_type': 'PURCHASE_ORDER', 'source_id': '6b24751d-6b9a-4302-92c0-d98d5be2dccc', 'ref': 'PO-00023'}], 'action': 'Бизнес-решение: отмена/перезаказ через закупочный контур (автоматически не выполняется)', 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "③ SUPPLY кейс A: позиция не заказана — меняется Demand (без закупочного влияния)",
+      "status": "PASSED",
+      "detail": "supply=[{'id': None, 'category': 'SUPPLY', 'kind': 'INFO', 'severity': 'LOW', 'title': 'Кейс A: позиция ещё не заказана', 'description': 'Поставка не затронута — меняется только потребность (Demand).', 'before': {'ordered': 0.0, 'installed': 0.0}, 'after': {'required': 9.0}, 'delta': None, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '4bc793ee-65a0-4762-94a0-ebcb512c6315', 'ref': 'P07-C Позиция', 'note': 'текущая версия спецификации'}], 'action': None, 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑤ SUPPLY кейс C: частично получена (6/10) → HIGH + Issue создан",
+      "status": "PASSED",
+      "detail": "supply=[{'id': None, 'category': 'SUPPLY', 'kind': 'PARTIAL_RECEIVED', 'severity': 'HIGH', 'title': 'Кейс C: позиция получена частично (6.0 из 10.0)', 'description': 'Частичная приёмка + изменение объёма — дополнительный риск поставки и финансов.', 'before': {'ordered': 10.0, 'received': 6.0, 'in_transit': 4.0}, 'after': {'required': 14.0}, 'delta': {'quantity': 4.0}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': 'ddb195ad-b23a-4a52-8417-c9be0bc40cfb', 'ref': 'P07-E Позиция', 'note': 'текущая версия спецификации'}, {'source_type': 'PURCHASE_ORDER', 'source_id': 'fd7fdbfd-1b2f-41e5-85e1-2c2022c37598', 'ref': 'PO-00024', 'note': 'частичная приёмка зафиксирована'}], 'action': 'Требуется отдельное согласование остатка поставки', 'issue_id': '8776a019-78b8-4576-bc32-127ea138d34e', 'created_at': None}], issue=8776a019-78b8-4576-bc32-127ea138d34e"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑤ auto_issues: Issue CHANGE_IMPACT с source=CHANGE_IMPACT и привязкой к CR",
+      "status": "PASSED",
+      "detail": "detail=('ISS-00027', 'CHANGE_IMPACT', 'CHANGE_IMPACT')"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑥ COST: цена 500→575 при qty 10 → Δcost = +750 ₽",
+      "status": "PASSED",
+      "detail": "cost=[{'id': None, 'category': 'COST', 'kind': 'PRICE_CHANGE', 'severity': 'MEDIUM', 'title': 'Себестоимость: 5 000.00 → 5 750.00 ₽', 'description': 'Расчёт: количество × плановая цена (спецификация).', 'before': {'cost': 5000.0, 'quantity': 10.0, 'unit_price': 500.0}, 'after': {'cost': 5750.0, 'quantity': 10.0, 'unit_price': 575.0}, 'delta': {'cost': 750.0, 'quantity': 0.0, 'unit_price': 75.0}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': 'd58d6051-9c8b-4362-92cf-f66c26a4aa2f', 'ref': 'P07-F Позиция', 'note': 'текущая версия спецификации'}, {'source_type': 'CALCULATION', 'source_id': '43e4c186-b591-46f6-b738-6eb69b6a6566', 'ref': 'qty × unit_price', 'note': 'структурированный расчёт, не AI'}], 'action': None, 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑦ SCHEDULE: current/baseline даты из PO, proposed=current+5, Δ=5 дн.",
+      "status": "PASSED",
+      "detail": "sched=[{'id': None, 'category': 'SCHEDULE', 'kind': 'DATE_SHIFT', 'severity': 'MEDIUM', 'title': 'Срок: 2026-10-19 → 2026-10-24', 'description': 'Baseline дата — обещание поставщика (PO); Proposed — из изменения/ручной оценки CR.', 'before': {'current_date': '2026-10-19', 'baseline_date': '2026-10-19', 'baseline_deadline': None}, 'after': {'proposed_date': '2026-10-24'}, 'delta': {'days': 5.0, 'schedule_impact_days_cr': 5}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '024daa08-5c70-4670-a073-3572955a7aee', 'ref': 'P07-G Позиция', 'note': 'текущая версия спецификации'}, {'source_type': 'PURCHASE_ORDER', 'source_id': 'cf87983a-d399-4928-8ce3-ecf55a9faaec', 'ref': 'PO-00025', 'note': 'обещанная дата поставки'}], 'action': None, 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑧ комбинированное: 10×100=1000 → 14×110=1540, Δcost=+540, обе дельты в находке",
+      "status": "PASSED",
+      "detail": "cost=[{'id': None, 'category': 'COST', 'kind': 'PRICE_CHANGE', 'severity': 'MEDIUM', 'title': 'Себестоимость: 1 000.00 → 1 540.00 ₽', 'description': 'Расчёт: количество × плановая цена (спецификация).', 'before': {'cost': 1000.0, 'quantity': 10.0, 'unit_price': 100.0}, 'after': {'cost': 1540.0, 'quantity': 14.0, 'unit_price': 110.0}, 'delta': {'cost': 540.0, 'quantity': 4.0, 'unit_price': 10.0}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '59414c9c-86a8-4535-9071-a5ac2519a799', 'ref': 'P07-H Позиция', 'note': 'текущая версия спецификации'}, {'source_type': 'CALCULATION', 'source_id': 'c0257d16-aa4e-4559-a973-1627b576063b', 'ref': 'qty × unit_price', 'note': 'структурированный расчёт, не AI'}], 'action': None, 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑨ UNKNOWN: нет цены → Δcost=null (не выдумываем), маржа UNKNOWN",
+      "status": "PASSED",
+      "detail": "cost=[{'id': None, 'category': 'COST', 'kind': 'NO_DATA', 'severity': 'LOW', 'title': 'Финансовое влияние: UNKNOWN', 'description': 'Плановая цена позиции отсутствует — Δ себестоимости не вычисляется (значение не выдумывается).', 'before': {'unit_price': None}, 'after': {'quantity': 20.0}, 'delta': {'cost': None}, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '707f5717-7929-4a62-8c08-b1b4af20ef2a', 'ref': 'P07-U Позиция', 'note': 'текущая версия спецификации'}], 'action': 'Заполнить плановую цену позиции спецификации', 'issue_id': None, 'created_at': None}], totals={'items_total': 1, 'items_resolved': 1, 'items_unresolved': 0, 'delta_cost': None, 'delta_cost_unknown': True, 'additional_quantity': 20.0, 'schedule_days': 0.0, 'delta_margin': None, 'margin_pp': None, 'revenue_delta': None, 'max_severity': 'MEDIUM', 'baseline': {'available': False, 'version_number': None, 'contract_value': None, 'current_planned_revenue': None}}"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑨b нерезолвимая ссылка: MEDIUM-находка, анализ не падает, без выдумок",
+      "status": "PASSED",
+      "detail": "bad=[{'id': None, 'category': 'TECHNICAL', 'kind': 'NO_DATA', 'severity': 'MEDIUM', 'title': 'Позиция CR не найдена в текущей спецификации (g120)', 'description': 'Ссылка ChangeRequestItem не резолвится в позицию текущей версии спецификации — последствия не вычисляются.', 'before': {'entity_type': 'specification_item', 'entity_id': 'g120'}, 'after': None, 'delta': None, 'evidence': [{'source_type': 'CHANGE_REQUEST_ITEM', 'source_id': '68854309-d708-41cd-8a89-5493614411b5', 'ref': 'g120'}], 'action': 'Уточнить ссылку позиции в запросе на изменение', 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑩ повторный анализ: созданный Issue дедуплицирован (updated, без новых)",
+      "status": "PASSED",
+      "detail": "created=[], updated=1, total=1"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑪ analyze не меняет спецификацию: та же версия, те же количества",
+      "status": "PASSED",
+      "detail": "qty до/после: [10.0] → [10.0]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑮ baseline создан (DRAFT, до apply)",
+      "status": "PASSED",
+      "detail": "baselines=[{'id': '7c9aec3c-9572-4ea8-8dfe-0e17315c33f5', 'version_number': 1, 'status': 'DRAFT', 'approved_at': None, 'created_at': '2026-10-09T18:06:14.949498'}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑫ apply до approval → 409 BUSINESS_RULE_BLOCKED (анализ ≠ применение)",
+      "status": "PASSED",
+      "detail": "получено 409 BUSINESS_RULE_BLOCKED"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑫ apply после approval: новая версия спецификации, 10→14, статус IMPLEMENTED",
+      "status": "PASSED",
+      "detail": "applied={'applied': True, 'change_request': 'CR-00004', 'status': 'IMPLEMENTED', 'version_id': 'b7047196-6ee5-41d6-90cf-bc0858df43f9', 'version_number': 2, 'items_total': 1, 'items_changed': 1, 'items_removed': 0, 'unresolved': [], 'diff_changes': 1}"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑫ спецификация применена: текущая позиция = 14",
+      "status": "PASSED",
+      "detail": "qty=14.0"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑮ baseline остался неизменным: тот же id, статус APPROVED, одна версия",
+      "status": "PASSED",
+      "detail": "baselines=[{'id': '7c9aec3c-9572-4ea8-8dfe-0e17315c33f5', 'version_number': 1, 'status': 'APPROVED', 'approved_at': '2026-10-09T18:06:14.969338', 'created_at': '2026-10-09T18:06:14.949498'}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑬ demand после apply: REQUIRED=14 (было 10), GAP по новой потребности",
+      "status": "PASSED",
+      "detail": "required=14.0, gap=4.0"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑭ после apply повторный анализ: proposed==current → Δcost=0 (финансовый слой пересчитан)",
+      "status": "PASSED",
+      "detail": "delta_cost=0.0, tech=[{'id': None, 'category': 'TECHNICAL', 'kind': 'INFO', 'severity': 'LOW', 'title': 'P07-E Позиция: позиция применена ранее (remap по equipment)', 'description': 'Позиция CR ссылается на предыдущую версию спецификации; в текущей версии логическая позиция найдена по equipment.', 'before': {'quantity': 14.0, 'unit_price': 300.0, 'name': 'P07-E Позиция', 'manufacturer': None, 'part_number': None}, 'after': {'quantity': 14.0, 'unit_price': 300.0, 'name': 'P07-E Позиция', 'manufacturer': None, 'part_number': None}, 'delta': None, 'evidence': [{'source_type': 'SPECIFICATION_ITEM', 'source_id': '7ea38d33-25c9-4e23-b17b-a2e6f4f66634', 'ref': 'P07-E Позиция', 'note': 'текущая версия спецификации'}, {'source_type': 'PROJECT_BASELINE', 'source_id': '7c9aec3c-9572-4ea8-8dfe-0e17315c33f5', 'ref': 'Базлайн v1', 'note': 'согласовано: 10.0'}], 'action': None, 'issue_id': None, 'created_at': None}]"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑭ financial endpoint жив: семантика CURRENT (Cost/Revenue слой не задет apply)",
+      "status": "PASSED",
+      "detail": "margin={'revenue': 0, 'cost': 0.0, 'margin': 0.0, 'margin_percent': None, 'costs_by_category': {'EQUIPMENT': 0.0}, 'committed': 0.0, 'actual_cost': 0, 'kind': 'CURRENT', 'semantics': 'revenue=ACTUAL; cost=actual+max(committed−actual,0); PLANNED/PROJECTED не смешиваются (P1-4/P1.5)'}"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑯ история: CR IMPLEMENTED, 2 версии спецификации (v1 approved + v2 применена), 3 прогона анализа",
+      "status": "PASSED",
+      "detail": "versions=[1, 2], run=2b0e524a-301b-4d92-8afc-7a8d5aead96f"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑯ CR сохраняет историю: статус IMPLEMENTED, number неизменен",
+      "status": "PASSED",
+      "detail": "status=IMPLEMENTED, number=CR-00004"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑯b apply → v1 immutable: прежняя версия не переписана (qty=10, APPROVED); новая v2=14 APPROVED и current_version_id=v2",
+      "status": "PASSED",
+      "detail": "v1=10/APPROVED, v2=14/APPROVED"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑯c apply → Project Truth: показывает НОВОЕ состояние (agreed=14 по eq)",
+      "status": "PASSED",
+      "detail": "agreed=14.0"
+    },
+    {
+      "scenario": "16. Change impact (P0-7)",
+      "name": "⑯d apply → Demand (GET): REQUIRED=14 — движок видит новую версию",
+      "status": "PASSED",
+      "detail": "required=14.0, gap=4.0"
+    }
+  ],
+  "scenarios": [
+    "1. Quote",
+    "2. Margin guard",
+    "3. Approvals",
+    "4. Project creation",
+    "5. Demand",
+    "6. Delivery audit",
+    "7. Issues",
+    "8. Project closure",
+    "9. Margin override",
+    "10. P0-8 Workflow Guard",
+    "11. Send checklist (P0-3)",
+    "12. Closure override (P0-4)",
+    "13. Demand coverage (P0-5)",
+    "14. Double counting + Issue lifecycle (P0-5 финал)",
+    "15. Delivery audit extension (P0-6)",
+    "16. Change impact (P0-7)"
+  ]
+}

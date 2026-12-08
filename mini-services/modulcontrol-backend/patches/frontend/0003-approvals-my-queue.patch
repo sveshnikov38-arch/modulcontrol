@@ -1,0 +1,142 @@
+--- commercial.tsx.orig	2026-10-18 20:30:00.000000000 +0000
++++ commercial.tsx.new	2026-10-18 20:30:00.000000000 +0000
+@@ -414,7 +414,9 @@
+ interface ApprovalRow {
+   id: string; entity_type: string; entity_id: string; approval_type: string; title: string;
+   status: string; payload: Record<string, unknown> | null;
+-  steps: { order: number; status: string; approver: string | null; decision: string | null }[];
++  /* W2-4 (roadmap C-4, ТЗ 10.26/14.95): полоса согласования, режим и дедлайн SLA */
++  mode?: string | null; due_at?: string | null; band?: string | null;
++  steps: { order: number; status: string; approver: string | null; approver_role?: string | null; decision: string | null }[];
+ }
+ interface MatchedEquipment { id: string; name: string; part_number: string | null; default_price: number; currency: string }
+ interface RequirementRow {
+@@ -3378,23 +3380,105 @@
+ 
+ /* ================= Согласования ================= */
+ 
++/* --- W2-4 (roadmap C-4): метка полосы согласования (ТЗ 10.26) --- */
++const LANE_LABELS: Record<string, string> = {
++  NO_APPROVAL: "Без согласования", MANAGER: "Полоса: менеджер", DIRECTOR: "Полоса: директор", BLOCKED: "Заблокировано",
++};
++
+ function ApprovalsTab() {
+   const [approvals, setApprovals] = useState<ApprovalRow[] | null>(null);
+-  const load = () => apiList<ApprovalRow>("/approval-requests").then((r) => setApprovals(r.rows)).catch(() => setApprovals([]));
++  /* W2-4: очередь «Мои согласования» — только шаги, назначенные текущему
++   * пользователю/его роли (backend GET /approval-requests/my); решение —
++   * approve/reject с причиной (ТЗ 10.56: audit с причиной). */
++  const [mine, setMine] = useState<ApprovalRow[] | null>(null);
++  const [decideTarget, setDecideTarget] = useState<{ id: string; decision: "APPROVE" | "REJECT" } | null>(null);
++  const [reason, setReason] = useState("");
++  const load = () => {
++    apiList<ApprovalRow>("/approval-requests").then((r) => setApprovals(r.rows)).catch(() => setApprovals([]));
++    apiList<ApprovalRow>("/approval-requests/my").then((r) => setMine(r.rows)).catch(() => setMine([]));
++  };
+   useEffect(() => { load(); }, []);
+ 
+-  async function decide(id: string, decision: "APPROVE" | "REJECT") {
++  async function decide(id: string, decision: "APPROVE" | "REJECT", comment?: string) {
+     try {
+       await api(`/approval-requests/${id}/${decision.toLowerCase()}`, {
+-        method: "POST", body: { decision },
++        method: "POST", body: { decision, comment: comment || null },
+       });
++      setDecideTarget(null);
++      setReason("");
+       load();
+     } catch { /* нет права */ }
+   }
+ 
+-  if (!approvals) return <Skeleton className="h-64" />;
++  function openDecision(id: string, decision: "APPROVE" | "REJECT") {
++    setReason("");
++    setDecideTarget({ id, decision });
++  }
++
++  if (!approvals || !mine) return <Skeleton className="h-64" />;
+   return (
+     <div className="space-y-4">
++      {decideTarget && (
++        <Dialog open onOpenChange={(o) => !o && setDecideTarget(null)}>
++          <DialogContent>
++            <DialogHeader>
++              <DialogTitle>{decideTarget.decision === "APPROVE" ? "Согласовать заявку" : "Отклонить заявку"}</DialogTitle>
++              <DialogDescription>
++                {decideTarget.decision === "REJECT"
++                  ? "Причина отклонения обязательна: она сохраняется в истории решений (ТЗ 10.56)."
++                  : "Комментарий сохраняется в истории решений (ТЗ 10.56)."}
++              </DialogDescription>
++            </DialogHeader>
++            <Textarea
++              value={reason}
++              onChange={(e) => setReason(e.target.value)}
++              placeholder={decideTarget.decision === "REJECT" ? "Причина отклонения (обязательно)" : "Комментарий (необязательно)"}
++              rows={3}
++            />
++            <DialogFooter>
++              <Button variant="outline" onClick={() => setDecideTarget(null)}>Отмена</Button>
++              <Button
++                className={decideTarget.decision === "APPROVE" ? "bg-emerald-600 hover:bg-emerald-500" : "text-red-600"}
++                disabled={decideTarget.decision === "REJECT" && reason.trim().length < 3}
++                onClick={() => decide(decideTarget.id, decideTarget.decision, reason.trim())}
++              >
++                {decideTarget.decision === "APPROVE" ? "Согласовать" : "Отклонить"}
++              </Button>
++            </DialogFooter>
++          </DialogContent>
++        </Dialog>
++      )}
++      {mine.length > 0 && (
++        <Card>
++          <CardHeader className="pb-2">
++            <CardTitle className="text-base">Мои согласования</CardTitle>
++            <CardDescription>Заявки, ожидающие вашего решения (полоса согласования и дедлайн SLA — ТЗ 10.26, 14.95)</CardDescription>
++          </CardHeader>
++          <CardContent className="space-y-3">
++            {mine.map((a) => {
++              const overdue = a.due_at ? new Date(a.due_at).getTime() < Date.now() : false;
++              return (
++                <div key={a.id} className={cn("rounded-lg border p-3", overdue ? "border-red-300 bg-red-50" : "")}>
++                  <div className="flex flex-wrap items-center gap-2">
++                    <span className="text-sm font-medium">{a.title}</span>
++                    {a.band && <Badge variant="outline">{LANE_LABELS[a.band] || a.band}</Badge>}
++                    {a.mode === "PARALLEL" && <Badge variant="outline">Параллельное</Badge>}
++                    {a.due_at && (
++                      <span className={cn("text-xs", overdue ? "font-medium text-red-600" : "text-zinc-500")}>
++                        SLA до {fmtDate(a.due_at)}{overdue ? " — просрочено" : ""}
++                      </span>
++                    )}
++                  </div>
++                  <div className="mt-2 flex gap-2">
++                    <Button size="sm" className="bg-emerald-600 hover:bg-emerald-500" onClick={() => openDecision(a.id, "APPROVE")}>Согласовать</Button>
++                    <Button size="sm" variant="outline" className="text-red-600" onClick={() => openDecision(a.id, "REJECT")}>Отклонить</Button>
++                  </div>
++                </div>
++              );
++            })}
++          </CardContent>
++        </Card>
++      )}
+       {approvals.length === 0 && (
+         <Card><CardContent className="space-y-1 p-6 text-sm text-zinc-500">
+           <div className="flex items-center gap-2">
+@@ -3425,15 +3509,15 @@
+                   s.status === "CURRENT" ? "border-sky-300 bg-sky-50" :
+                   s.status === "APPROVED" ? "border-emerald-200 bg-emerald-50" :
+                   s.status === "REJECTED" ? "border-red-200 bg-red-50" : "")}>
+-                  <div className="font-medium">Шаг {s.order}: {statusLabel(s.status)}</div>
++                  <div className="font-medium">Шаг {s.order}: {statusLabel(s.status)}{s.approver_role ? ` · роль ${s.approver_role}` : ""}</div>
+                   {s.decision && <div className="text-zinc-500">{s.decision}</div>}
+                 </div>
+               ))}
+             </div>
+             {a.status === "PENDING" && (
+               <div className="mt-3 flex gap-2">
+-                <Button size="sm" onClick={() => decide(a.id, "APPROVE")} className="bg-emerald-600 hover:bg-emerald-500">Согласовать</Button>
+-                <Button size="sm" variant="outline" onClick={() => decide(a.id, "REJECT")} className="text-red-600">Отклонить</Button>
++                <Button size="sm" onClick={() => openDecision(a.id, "APPROVE")} className="bg-emerald-600 hover:bg-emerald-500">Согласовать</Button>
++                <Button size="sm" variant="outline" onClick={() => openDecision(a.id, "REJECT")} className="text-red-600">Отклонить</Button>
+               </div>
+             )}
+           </CardContent>

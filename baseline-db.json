@@ -1,0 +1,48 @@
+{
+ "db_sha256": "91bf2557efec83e2e0c8a429e32ebf526ee91f77ad9209ffe781b0009e5b49cd",
+ "integrity_check": [
+  [
+   "ok"
+  ]
+ ],
+ "foreign_key_violations": 0,
+ "alembic_version": [
+  [
+   "d1e2f3a4b5c6"
+  ]
+ ],
+ "table_counts": {
+  "organizations": 8,
+  "users": 16,
+  "projects": 1397,
+  "quotes": 658,
+  "contracts": 80,
+  "purchase_orders": 1105,
+  "purchase_order_items": 1109,
+  "costs": 450,
+  "revenues": 6,
+  "acts": 1,
+  "documents": 227,
+  "document_versions": 227,
+  "document_links": 227,
+  "audit_logs": 32962,
+  "security_logs": 707,
+  "outbox_events": 19621
+ },
+ "financial_anchors": {
+  "PO-2025-0192": [
+   [
+    "PO-2025-0192",
+    "PARTIALLY_RECEIVED",
+    753340
+   ]
+  ],
+  "ACT-2025-0044": [
+   [
+    "АКТ-2025-0044",
+    "APPROVED",
+    502250
+   ]
+  ]
+ }
+}

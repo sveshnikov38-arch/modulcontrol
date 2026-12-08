@@ -1,0 +1,110 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+local-*
+.claude
+.z-ai-config
+*.log
+dev.log
+dev.out.log
+test
+prompt
+
+server.log
+# Skills directory
+/skills/
+# full-project archives must stay out of git (self-referential .git bloat; re-added after 2026-11-09 reset recovery)
+public/downloads/*.tar.gz
+
+# runtime DB/storage: not tracked (archive carries snapshot; re-added 2026-11-09)
+mini-services/modulcontrol-backend/data/
+
+__pycache__/
+*.pyc
+
+# W16: download manifests + temporary pre-restore git backup out of git
+public/downloads/*.tar.gz.manifest.txt
+public/downloads/*.manifest.txt
+/.git-backup-w14-3-20261111/
+
+# W16-PERSISTENT-SECURITY (2026-11-16): fail-closed publication policy —
+# confidential material must never re-enter the public tree (ref ea15465 lesson)
+public/downloads/
+public/**/*.tar
+public/**/*.tar.gz
+public/**/*.tgz
+public/**/*.gz
+public/**/*.zip
+public/**/*.7z
+public/**/*.rar
+public/**/*.bundle
+public/**/*.pack
+public/**/*.db
+public/**/*.sqlite
+public/**/*.sqlite3
+public/**/*.dump
+public/**/*.sql
+public/**/.env*
+public/**/*.pem
+public/**/*.key
+public/**/*.p12
+public/**/*.pfx
+public/**/*.pdf
+public/**/*.csv
+public/**/*.doc*
+public/**/*.xlsx
+public/**/*.pptx
+public/**/*.bak
+public/**/*.log
+public/**/storage/
+public/**/backup*/
+!public/modulcontrol-katalog.xlsx
+
+# W16-PERSISTENT-SECURITY (2026-11-16): sensitive runtime/recovery data out of git
+/db/
+/download/
+/log-archive/
+/mini-services/modulcontrol-backend/data-w12/
+/mini-services/modulcontrol-backend/data*/
+/.next/
+/offsite-backups/
+/upload/

@@ -1,0 +1,17 @@
+{
+  "_comment": "W14 Block D (R-11-043/044, ТЗ 11.47-11.48): golden dataset fixture. Сид выполняется в изолированном контуре теста w14_block_d_ai.py через POST /ai/evaluation/cases; entity_id подставляется фактическим id сущности организации (ТЗ: эталоны на реальных данных).",
+  "cases": [
+    {
+      "agent_code": "RFQ_ANALYZER",
+      "task_type": "RFQ_ANALYSIS",
+      "input_context": {"entity_id": null, "note": "RFQ без требований: анализ полноты, не выдумывает пробелы"},
+      "expected": [
+        {"path": "recommendation", "op": "eq", "value": "QUOTATION"},
+        {"path": "gaps", "op": "len_eq", "value": 0},
+        {"path": "questions", "op": "len_eq", "value": 0, "kind": "negative"},
+        {"path": "requirements_total", "op": "eq", "value": 0}
+      ],
+      "notes": "Пустой RFQ → анализ без пробелов, переход в QUOTATION; negative-проверка отсутствия вопросов"
+    }
+  ]
+}

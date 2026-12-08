@@ -1,0 +1,96 @@
+# W14 status delta: REQ_ID <TAB> new_status <TAB> note
+# Обновляется по завершении каждого блока; применяется к MODULCONTROL_MASTER_REQUIREMENTS_REGISTRY.csv в W14-F.
+R-10-008        VERIFIED        W14-3: оператор within_days исправлен (датная семантика ТЗ 10.8, «в пределах N дней от сегодня»); tests/w14_block_a_rules.py A1 (5 проверок)
+R-10-004        VERIFIED        W14-3: полный lifecycle правил — GET/PATCH/DELETE /rules/{id}, POST /rules/{id}/status с машиной DRAFT→TESTING→ACTIVE↔PAUSED→ARCHIVED, version_number инкремент; A2 (7 проверок)
+R-05-043        VERIFIED        W14-3: правила CRUD закрыты (см. R-10-004); simulate/test/log были, edit/status добавлены
+R-10-010        VERIFIED        W14-3: действия CHANGE_STATUS (легальный переход/честный отказ), ASSIGN_USER (issue.owner_user_id + аудит), REQUEST_CLARIFICATION (RFQ), RECALCULATE (DEMAND) — 4 из 11 действий ТЗ 10.10 добавлены; A3 (10 проверок)
+R-10-066        VERIFIED        W14-3: DLQ cancel — POST /admin/jobs/{id}/cancel (CANCELLED) и /outbox/events/{id}/cancel (DISCARDED), только для FAILED, аудит, 409/422 на некорректные; A4 (12 проверок)
+R-14-032        VERIFIED        W14-3: DLQ discard/resolve = cancel-эндпоинты (см. R-10-066)
+R-14-031        VERIFIED        W14-3: jitter ±20% на retry/backoff (core/jobs.py retry_delay_seconds), thundering herd устранён; A5 (5 проверок)
+# --- W14-3 Block B (API-платформа, изолированная верификация 2026-11-08 19:24: 44/44 + Block A PASS + W13-7 15/15) ---
+R-05-003        VERIFIED        envelope ok/paginated + meta.request_id; бизнес-списки (contacts/related, contract versions/deviations, document versions, equipment alternatives) переведены на paginated; тест B1
+R-05-005        PARTIAL 202+job для AI-операций, договор-анализа, аналогов и bulk>50 (envelope.accepted); импорт/экспорт остаются синхронными с жёстким лимитом (2000/10000 строк) — осознанно
+R-05-010        VERIFIED        PATCH/DELETE /clients/{id}/contacts/{cid} + paginated contacts/related; аудит; org-scope; тест B5
+R-05-014        VERIFIED        rfq-scoped requirements: list/PATCH/transition/traceability/extract/match/extract-links+review существуют (rfqs.py:237-819); regression_rfq_* PASSED
+R-05-016        VERIFIED        POST /equipment/{id}/suggest-alternatives → 202 job SUBSTITUTION_ANALYST; подтверждение человеком отдельным правом; тест B6.5-6
+R-05-021        VERIFIED        POST /contracts/{id}/analyze → 202 job CONTRACT_AUDITOR; версии/отклонения paginated; тест B6.4
+R-05-026        PARTIAL upload/process/status/versions/reprocess VERIFIED (master_spec_w5 PASSED); presigned upload-url отсутствует осознанно (локальное хранилище)
+R-05-028        VERIFIED        POST /jobs/{id}/cancel (создатель/admin; RUNNING cooperative 202) + прогресс по этапам pipeline; per-attempt логи не ведутся честно (structural logs)
+R-05-041        VERIFIED        ToolSpec.input_schema (JSON Schema) для всех 11 инструментов; тест B6.10
+R-05-045        VERIFIED        GET /analytics/finance через finance_canon (признанная выручка/ACTUAL-затраты) + methodology; тест B6.1
+R-05-046        VERIFIED        таксономия FACT/CALCULATED/FORECAST/AI_ESTIMATE + forecast_confidence (None без AI-модели); тест B6.2-3
+R-05-052        VERIFIED        bulk whitelist: issues/leads/rfqs/quotes/documents/jobs; per-item {succeeded,failed[{id,error_code,message}]}; >50 → 202+BULK_ACTION job; право на каждый ресурс; тест B2
+R-05-053        VERIFIED        GET /imports/{id}/preview (validation→VALIDATED) + confirm dry_run=true по умолчанию; real-import только после валидации (422 NEEDS_VALIDATION); тест B3
+R-05-063        PARTIAL CONTRACT_TESTING.md зафиксирован; контракт-тест дрейфа OpenAPI (B4); per-endpoint контракт-тесты отсутствуют (покрытие цепочками) — честно
+R-05-064        VERIFIED        контрактный тест B4: paths openapi.json == фактические APIRoute (оба направления, нормализация {k:path}); спека из кода
+R-05-065        VERIFIED        scripts/generate-api-types.ts (bun; openapi-typescript+fallback) → src/lib/api-types.generated.ts (namespace ApiTypes, additive)
+R-05-068        PARTIAL REPOSITORY_LAYER.md: repository-слоя нет, решения в domain/services; сырой SQL — только константные идентификаторы (0 нарушений по данным); конвертация осознанно не проводилась
+R-05-077        PARTIAL FEATURE_CONTRACT_12_QUESTIONS.md — чек-лист зафиксирован артефактом; CI-gate отсутствует
+R-05-078        PARTIAL запреты проверяемы кодом/тестами; дрейф OpenAPI закреплён тестом B4; deprecation/migration policy — процессные
+R-05-079        PARTIAL BACKEND_DOD.md зафиксирован (базовый + AI DoD); repository-слой/централизованные schemas/хранимый openapi.yaml отсутствуют осознанно
+# --- W14-3 Block C (UI-полнота; lint 0, tsc 0, agent-browser проверка 2026-11-08) ---
+R-06-005        VERIFIED        Палитра Ctrl/Cmd+K: создание/переходы/действия/поиск + секция горячих клавиш; команды ТЗ 6.5
+R-06-048        PARTIAL Основные списки (issues/leads): sort/filter/columns/pagination/search/CSV/bulk; остаток — ColumnPicker не на всех таблицах разделов
+R-06-049        PARTIAL Личные виды с дефолтом работают (RFQ/КП); TEAM/COMPANY нет в API saved_views (_own_view)
+R-06-050        VERIFIED        IssueDrawer (summary/evidence/owner/status/actions/комментарии) + «Открыть полностью» + deep link
+R-06-051        VERIFIED        Ctrl/Cmd+K, «/», «n», Esc, Enter; документация в палитре и learn FAQ
+R-06-058        PARTIAL Deep link #/<view>, #/projects/<id>?tab, #/control?issue; пообъектные URL RFQ/КП/PO/документов — переход на раздел
+R-06-062        PARTIAL 7/11 сущностей в меню (+Клиент, документ-переход); КП/PO/задача — контекстно (осознанно, без новых эндпоинтов)
+R-06-063        VERIFIED        Сайдбар группами OVERVIEW…ADMIN (11 групп), пункты по правам
+R-02-002        VERIFIED        Топбар: организация, пользователь, период (пресеты+произвольный), уведомления, AI, поиск, профиль
+R-02-014        VERIFIED        /equipment/search (артикул/название/модель/производитель) + semantic через /search
+R-02-053        VERIFIED        /search: 11 типов, фильтр типа, matched_by, клик → переход
+R-02-061        PARTIAL UI одной организации с честной пометкой; переключателя нет без API списка организаций
+R-06-044        PARTIAL In-app/Email/8 категорий/digest; Telegram/Webhook — org-level (backend)
+R-06-045        PARTIAL Мобильные карточки control/leads, бургер, сжатие топбара; остальные таблицы — overflow-x
+R-06-060        PARTIAL Комментарии + @mentions с автокомплитом; вложений нет (нет API)
+R-06-009        VERIFIED        Фильтры лидов статус(воронка)/менеджер/источник/период/поиск + bulk-архив; фикс page_size=100 (422)
+R-06-012        VERIFIED        [Сформировать письмо клиенту] — AI-draft через /assistant/chat
+R-06-015        PARTIAL 14 вкладок покрывают 17 областей ТЗ §6.16; отдельных Contract/Baseline/Tasks/As-Built/Handover вкладок нет
+R-06-017        VERIFIED        Truth-фильтр «Все|Оборудование|Документы|Деньги|Сроки»
+R-06-018        VERIFIED        Колонки At Risk/Unknown + Дефицит + UNMATCHED-блок
+R-06-019        VERIFIED        Drill-down lineage: клик чипа → Timeline/Документы/Проблемы/Финансы
+R-06-024        VERIFIED        ProcurementCounters: Open Requests/Waiting Quotes/Orders/Delayed/Critical
+R-06-033        VERIFIED        Счётчики Critical/High/Medium/Low-чипы + фильтры проект/возраст/влияние/поиск
+R-06-036        VERIFIED        Sources-цитаты + [Открыть Project Truth] из чата
+R-06-037        VERIFIED        context.project_id открытого проекта передаётся в /assistant/chat
+R-06-038        VERIFIED        AI Action UI [Создать]/[Отмена] + подтверждение результата в чате
+R-06-041        PARTIAL Выборка/методика/ограничения есть; previous period невозможен — /analytics/* без date-параметров
+R-06-042        VERIFIED        Формат выводов данные/период/выборка/методика/ограничения (FindingsMiniCard + analytics-блоки)
+# --- W14-3 Block D (AI-слой): tests/w14_block_d_ai.py 69/69; регрессии A/B/w13-7/c10/ai_budget/matching/w7 PASSED
+R-07-007        IMPLEMENTED     W14-3 Block D: Agent Registry полный контракт — AgentSpec+input_type/status/self_check, GET /admin/ai/agents (purpose/input/output/tools/permissions/status, runner_registered, unknown_tools=∅); D1.1-1.6
+R-07-054        IMPLEMENTED     W14-3 Block D: Tool Registry 23 tools, каждый с name/description/input_schema/output_schema/permission_level/risk_level/permissions; GET /admin/ai/tools; AgentSpec.tools ⊆ Tool Registry; D1.7-1.9
+R-07-008        IMPLEMENTED     W14-3 Block D: 25 агентов (18 базовых + 7 новых детерминированных Analyst), все с раннерами через единый Orchestrator run_agent, seed ai_agents пополнен; D1/D2
+R-11-006        IMPLEMENTED     W14-3 Block D: роль Procurement/Supplier Analysis закрыта (PROCUREMENT_ANALYST/SUPPLIER_ANALYST), 12 ролей ч.11 покрыты; D1.5/D2.6-2.7
+R-07-013        IMPLEMENTED     W14-3 Block D: полный pipeline ТЗ 7.13 — стадии semantic(mock-embedding косинус)/compatibility/history(прошлые подборы)/availability(SupplierOffer) в stage_hits + ranking tie-break, строгий score не изменён; D3.1-3.5
+R-07-018        IMPLEMENTED     W14-3 Block D: QUOTE_ANALYST детерминированный (ZERO_PRICE/MISSING_SUPPLIER/LOW_MARGIN/HIGH_DISCOUNT/PRICE_INCONSISTENCY + finding с evidence+confidence); D2.1-2.3
+R-07-019        IMPLEMENTED     W14-3 Block D: MARGIN_ANALYST — Revenue/Cost/Margin% из finance_canon + factors, цену не устанавливает, self-check чисел; D2.4
+R-07-020        PARTIAL W14-3 Block D: CONTRACT_AUDITOR усилен self-check (отклонения с source-refs); clauses-анализ (penalties/warranty) по-прежнему ограничен построчной сверкой — честно PARTIAL
+R-07-022        IMPLEMENTED     W14-3 Block D: CHANGE_ANALYST — impact через change_impact_service + finding CHANGE_IMPACT; утверждение остаётся за Workflow Engine; D2.5
+R-07-023        IMPLEMENTED     W14-3 Block D: PROCUREMENT_ANALYST — LATE_ORDER (просрочка) / PRICE_ANOMALY (>2× каталог) + finding; D2.6
+R-07-024        IMPLEMENTED     W14-3 Block D: SUPPLIER_ANALYST — профиль из статистики PO/Deliveries (late_share, on-time, avg order) + сигнал HIGH_LATE_SHARE/LOW_RISK; D2.7
+R-07-027        IMPLEMENTED     W14-3 Block D: EXECUTION_ANALYST — planned vs installed: NOT_INSTALLED/PARTIAL_INSTALLATION/UNPLANNED_INSTALLATION поверх спецификации и монтажа; D2.8
+R-07-034        IMPLEMENTED     W14-3 Block D: FORECAST всегда FORECAST — self-check верифицирует kind/is_forecast/disclaimer; задача маркируется degradation; D6.3-6.4
+R-07-036        IMPLEMENTED     W14-3 Block D: REPORTING_AGENT — отчёт из structured data (truth/financials/issues/forecast), каждая секция с source, evidence; job-тип REPORT_GENERATION; D2.9
+R-07-039        IMPLEMENTED     W14-3 Block D: AGENT_GRAPHS — декларативные графы с ветвлением/схождением и Final Analysis (PROJECT_HEALTH_GRAPH, PROCUREMENT_REVIEW_GRAPH); D4
+R-07-045        IMPLEMENTED     W14-3 Block D: evaluation run → метрики accuracy/precision/recall/F1/FP/FN/schema validity + trigger REGRESSION/PRE_DEPLOY; D7.3-7.5
+R-07-048        IMPLEMENTED     W14-3 Block D: Evidence Architecture — bounding_box/text_start/text_end пробрасываются в save_finding (модель уже содержала поля); drill-down /ai-findings/{id}/evidence работает; D2.10
+R-07-056        IMPLEMENTED     W14-3 Block D: разделение памяти — MEMORY_SCOPES Global/Company/Project/Client/Supplier/Equipment (фильтры KnowledgeEntry) + Conversation Memory из ai_tasks (без миграций); D5.4-5.5
+R-07-063        IMPLEMENTED     W14-3 Block D: Context Budget — org.settings.ai_context_budget, 6 слоёв, обрезка по приоритету SYSTEM>TASK>EVIDENCE>PROJECT>ENTITY>ORGANIZATION; W14-3-D retry: бюджет применяется Orchestrator'ом к каждой задаче (run_agent → build_context, сводка слоёв/обрезок в ai_tasks.input_context, layered_context раннеру); D5.1-5.3, D5.6-5.7
+R-07-072        IMPLEMENTED     W14-3 Block D: Self-Check — rules-верификаторы 6 критических агентов (FORECAST/CONTRACT/QUOTE/MARGIN/REPORTING/PROJECT_AUDITOR), repair-проход, fail-closed; reviewer=RULES_VALIDATION; D6.1-6.3
+R-07-080        IMPLEMENTED     W14-3 Block D: DoD агента 17 пунктов ТЗ 7.81 — docs/dev/AI_AGENT_DOD.md с привязкой к реализации
+R-07-081        IMPLEMENTED     W14-3 Block D: 10 вопросов перед добавлением агента + гейты системы — docs/dev/AI_AGENT_GOVERNANCE.md
+R-08-015        IMPLEMENTED     W14-3 Block D: реестр типов задач ТЗ 8.15 (app/core/task_types.py): 9 канонических типов → фактические job-типы/handlers; REPORT_GENERATION handler добавлен; EXPORT/EMBEDDING честно SYNC; D10.4-10.5
+R-08-018        IMPLEMENTED     W14-3 Block D: event-driven AI — подписчик SPECIFICATION_CHANGED/SPECIFICATION_APPROVED → AI_ANALYSIS job (очередь ai, HIGH, idempotency spec+версия); D11.1-11.2
+R-11-010        IMPLEMENTED     W14-3 Block D: параллелизм оркестрации — уровни Кана, узлы уровня запускаются параллельно (asyncio.gather, раздельные сессии), выводы → зависимым узлам; D4.1-4.3
+R-11-012        IMPLEMENTED     W14-3 Block D: явные слои контекста SYSTEM/ORGANIZATION/PROJECT/ENTITY/TASK/EVIDENCE (app/ai/context.build_context) с бюджетом; W14-3-D retry: слои собираются Orchestrator'ом для каждой AiTask (аудит контекста в input_context, ТЗ 11.62); D5.1, D5.6-5.7
+R-11-018        IMPLEMENTED     W14-3 Block D: Confidence Calibration — GET /admin/ai/calibration: бакеты уверенности × human decision (CONFIRMED/REJECTED), acceptance rate, brier_score; D12.4-12.5
+R-11-025        IMPLEMENTED     W14-3 Block D: Model Fallback каскад — settings.ai_fallback_providers → … → mock, fallback_chain/fallback_reason в meta, задача → LIMITED_AI; D8.1-8.3
+R-11-039        IMPLEMENTED     W14-3 Block D: AI Budget — ai_daily_budget_limit (WARN80_DAY/BLOCK), ai_user_daily_limit, ai_agent_daily_limit (BLOCK AI_USAGE_LIMIT_EXCEEDED, до создания задачи); D9.1-9.4
+R-11-040        IMPLEMENTED     W14-3 Block D: AI Priority — PRIORITY_LEVELS CRITICAL=10…BATCH=90 + priority_value (принимается run_agent/enqueue), claim_next выбирает CRITICAL раньше BATCH; D10.1-10.3
+R-11-043        IMPLEMENTED     W14-3 Block D: метрики ТЗ 11.47 в evaluation (accuracy/precision/recall/FP/FN/schema validity) + Task Completion/Human Acceptance — /admin/ai/governance и /admin/ai/calibration; D7.5/D12
+R-11-044        PARTIAL W14-3 Block D: golden dataset fixture (tests/w14_block_d_golden.json) + сид в изолированном контуре + trigger REGRESSION/PRE_DEPLOY; авторегрессия при смене промпта/модели остаётся ручной — честно PARTIAL
+R-11-045        IMPLEMENTED     W14-3 Block D: Regression Gate — пороги org (ai_regression_gate_threshold_percent) или в запросе, gate PASS/FAIL + причины, GET /ai/evaluation/gate-status (blocked по последнему прогону); D7.6-7.9
+R-11-048        VERIFIED        W14-3 Block D/C: backend приём context.project_id подтверждён (assistant → build_project_truth проекта экрана, вся БД не отдаётся); UI передаёт project_id (R-06-037 VERIFIED Block C)
+R-11-053        IMPLEMENTED     W14-3 Block D: GET /admin/ai/governance — success/failure rate, completion rate, cost, latency p50/p95, top agents, top errors (failure_type), human review stats; D12.1-12.2
+R-11-055        IMPLEMENTED     W14-3 Block D: Degradation Modes FULL_AI/LIMITED_AI/RULES_ONLY/MANUAL — GET/PATCH /admin/ai/mode (org settings), gateway учитывает режим, задачи маркируются degradation_mode; D13.1-13.2/D8.3
