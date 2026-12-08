@@ -1,0 +1,11 @@
+{
+  "name": "modulcontrol-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MODULCONTROL FastAPI backend (mini-service, port 3010)",
+  "scripts": {
+    "dev": "DATABASE_URL='sqlite+aiosqlite:////home/z/my-project/mini-services/modulcontrol-backend/data/modulcontrol.db' MODULCONTROL_ENVIRONMENT=development bash bootstrap.sh --host 127.0.0.1 --port 3010 --reload",
+    "db:migrate": "DATABASE_URL='sqlite+aiosqlite:////home/z/my-project/mini-services/modulcontrol-backend/data/modulcontrol.db' alembic upgrade head",
+    "db:revision": "DATABASE_URL='sqlite+aiosqlite:////home/z/my-project/mini-services/modulcontrol-backend/data/modulcontrol.db' alembic revision --autogenerate -m"
+  }
+}

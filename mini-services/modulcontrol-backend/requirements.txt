@@ -1,0 +1,33 @@
+# Backend dependencies — MODULCONTROL
+#
+# ВЕРСИИ ЗАКРЕПЛЕНЫ (==) на проверенном рабочем наборе стенда (pip freeze,
+# 11.10.2026, Python 3.12.14, /home/z/.venv). Зачем: bootstrap.sh восстанавливает
+# окружение после рестарта песочницы из этого файла — закрепление даёт
+# детерминированное восстановление ТОГО ЖЕ набора, на котором проверен
+# финансовый канон (без незапрошенных обновлений).
+# При намеренном обновлении зависимости: обновить pin здесь и прогнать
+# контрольные проверки (см. docs/PLATFORM_STARTUP_AND_BACKUP_RECOVERY.md).
+fastapi==0.128.0
+uvicorn[standard]==0.44.0
+sqlalchemy[asyncio]==2.1.4
+alembic==1.20.0
+pydantic==2.12.5
+pydantic-settings==2.13.1
+# Прямая зависимость app (pydantic EmailStr в схемах): раньше приходила
+# транзитивно случайно — чистое восстановление в новый venv падало
+# (поймано тестом tests/bootstrap_selftest.sh T2 11.10.2026).
+email-validator==2.3.0
+aiosqlite==0.22.1
+asyncpg==0.32.0; platform_python_implementation != "PyPy"
+python-multipart==0.0.24
+pyjwt==2.12.1
+pyotp==2.10.0
+httpx==0.28.1
+openpyxl==3.1.5
+python-docx==1.2.0
+pypdf==6.6.0
+email-parser; python_version < "3.10"
+pytest==9.0.2
+pytest-asyncio==1.3.0
+cryptography>=44.0.0
+redis==7.4.0
