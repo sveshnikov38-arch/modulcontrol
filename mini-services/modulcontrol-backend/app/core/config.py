@@ -277,7 +277,9 @@ class Settings(BaseSettings):
         - JWT secret изменён относительно дефолта;
         - отдельный Fernet key задан (MC_FERNET_KEY);
         - demo-seed выключен;
-        - CORS — явный allowlist (не «*»)."""
+        - CORS — явный allowlist (не «*»);
+        - W18-HARDENING (аудит 2026-12): антивирусный конвейер включён
+          (antivirus_enabled), сканер реальный (не «none») и fail-closed."""
         if self.environment != "production":
             return
         problems: list[str] = []
@@ -294,6 +296,17 @@ class Settings(BaseSettings):
             problems.append("MC_DEBUG=true запрещён в production")
         if self.allow_reload:
             problems.append("MC_ALLOW_RELOAD=true (uvicorn --reload) запрещён в production")
+        # W18-HARDENING (аудит 2026-12): обязательный AV-конвейер в production.
+        # antivirus_enabled=False — политика демо/локальной сборки; production
+        # без включённого конвейера, реального сканера и fail-closed не
+        # запускается (единый security pipeline на ВСЕХ путях загрузки,
+        # включая presigned — см. app/api/v1/documents.py upload_file_presigned).
+        if not self.antivirus_enabled:
+            problems.append("MODULCONTROL_ANTIVIRUS_ENABLED=false (в production антивирусный конвейер обязателен)")
+        if (self.antivirus_scanner or "").strip().lower() == "none":
+            problems.append("MODULCONTROL_ANTIVIRUS_SCANNER='none' (в production требуется clamd или ICAP)")
+        if not self.antivirus_fail_closed:
+            problems.append("MODULCONTROL_ANTIVIRUS_FAIL_CLOSED=false (fail-open при недоступности сканера недопустим в production)")
         if problems:
             raise RuntimeError("Production security check (P1-7/P1.6-3) провален: " + "; ".join(problems))
 
