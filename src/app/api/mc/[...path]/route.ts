@@ -141,7 +141,7 @@ function ensureTargetBackend(isDemo: boolean): Promise<boolean> {
  * запоминается здесь и следующий stream-запрос с этим тикетом маршрутизируется
  * в demo. Память процесса, TTL 15мин; после рестарта сервера тикет неизвестен →
  * governed → 401 → клиент перевыпускает тикет (self-healing). Opaque-тикет
- * не несёт права выбора контура: маршрут демон только для тикетов, ВЫДАННЫХ
+ * не несет права выбора контура: маршрут демон только для тикетов, ВЫДАННЫХ
  * demo-контуром (что проверяется сервером при выдаче).
  */
 const demoRealtimeTickets = new Map<string, number>();
@@ -180,6 +180,13 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path?: string[] 
     "accept-language",
     "idempotency-key", // повтор POST без дубля (ТЗ 5.48-5.51, backend IdempotencyMiddleware)
     "x-request-id", // сквозная трассировка (ТЗ 14.10)
+    // W18-HARDENING (аудит 2026-12): клиентский IP для per-IP rate limiting.
+    // Значение САНЦИОНИРОВАНО границей: платформенный gateway перезаписывает
+    // X-Forwarded-For адресом удалённого клиента (spoofing отсечён), поэтому
+    // проброс безопасен. Backend доверяет ему только при trusted_proxy_hops>0
+    // (правило rightmost-untrusted, W9): demo/pilot/production — 1, governed
+    // в песочнице сохраняет 0 (поведение замороженного контура не меняется).
+    "x-forwarded-for",
   ]) {
     const value = req.headers.get(name);
     if (value) headers.set(name, value);

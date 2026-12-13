@@ -4,20 +4,20 @@
  * Особенность песочницы: процессы, запущенные из shell-сессий инструмента,
  * убиваются reaper'ом между вызовами. Процессы-потомки сервера Next.js
  * (запущенного супервизором песочницы) живут. Поэтому backend запускается
- * как отсоединённый (detached) потомок процесса Next.js:
+ * как отсоединенный (detached) потомок процесса Next.js:
  *   - при старте сервера через instrumentation.ts (register);
  *   - лениво, при первом же запросе через прокси /api/mc/** (self-heal).
  *
- * Спавн идёт через ЕДИНЫЙ bootstrap.sh (mini-services/modulcontrol-backend),
+ * Спавн идет через ЕДИНЫЙ bootstrap.sh (mini-services/modulcontrol-backend),
  * который перед uvicorn проверяет/восстанавливает Python-окружение (инцидент
  * 11.10.2026: рестарт песочницы сбрасывал pip-пакеты /home/z/.venv, воркер
  * падал на import при «живом» reloader без порта → «Ошибка backend» в UI).
- * Неудачный bootstrap = отсутствующий порт = waitForHealth вернёт false —
+ * Неудачный bootstrap = отсутствующий порт = waitForHealth вернет false —
  * ложного статуса не возникает; guard сбрасывается и следующая попытка
- * повторяет запуск (повторный спавн не даёт второго сервера: flock в
+ * повторяет запуск (повторный спавн не дает второго сервера: flock в
  * bootstrap + bind-конфликт uvicorn на занятом порту).
  *
- * Глобальный guard не даёт запустить дубликаты из параллельных запросов.
+ * Глобальный guard не дает запустить дубликаты из параллельных запросов.
  */
 
 import { spawn } from "child_process";
@@ -64,13 +64,13 @@ const DEMO_SPAWN_TIMEOUT_MS = 240_000;
  * из frontend-supervisor'а (задание §5).
  *
  * Флаг MC_BACKEND_AUTOSTART:
- *   - автозапуск ВКЛЮЧЁН по умолчанию (отсутствие переменной, "1", мусор) —
+ *   - автозапуск ВКЛЮЧЕН по умолчанию (отсутствие переменной, "1", мусор) —
  *     штатное поведение сохраняется (обратная совместимость, сценарий 9);
- *   - автозапуск ОТКЛЮЧЁН только строгим значением "0" (после strip) — это
+ *   - автозапуск ОТКЛЮЧЕН только строгим значением "0" (после strip) — это
  *     отдельное явное решение владельца: supervisor не спавнит backend НИ
  *     ОДНИМ из триггеров (instrumentation.register, self-heal при 502 proxy,
  *     SSE reconnect — все они проходят через ensureBackend()), ошибка соединения
- *     возвращается вызывающему коду без spawn, штатный запуск остаётся
+ *     возвращается вызывающему коду без spawn, штатный запуск остается
  *     отдельной операцией.
  */
 export const BACKEND_AUTOSTART_ENV = "MC_BACKEND_AUTOSTART";
@@ -142,7 +142,13 @@ function spawnBackend(): void {
     DATABASE_URL:
       process.env.MC_BACKEND_DATABASE_URL ??
       `sqlite+aiosqlite:////home/z/my-project/mini-services/modulcontrol-backend/data/modulcontrol.db`,
-    MODULCONTROL_ENVIRONMENT: "development",
+    // W18-HARDENING (аудит 2026-12): среда контура больше не «прошита»
+    // литералом. Песочница/preview по умолчанию — development (поведение
+    // governed-контура не меняется), но развертывание задает
+    // MC_BACKEND_ENVIRONMENT=production явно — backend стартует с полными
+    // production-гейтами validate_production_security (P1-7, W18).
+    // Профили контуров: deploy/README.md (Preview/Demo/Pilot/Production).
+    MODULCONTROL_ENVIRONMENT: process.env.MC_BACKEND_ENVIRONMENT ?? "development",
   };
   // Отсутствие --reload осознанно: стабильность важнее в рантайме песочницы,
   // файлы backend в ходе сессии не меняются.
@@ -177,7 +183,7 @@ async function waitForHealth(deadlineMs: number, url: string = HEALTH_URL): Prom
 }
 
 async function ensureBackendInternal(): Promise<boolean> {
-  // Автозапуск отключён владельцем: ни health-check-спавна, ни bootstrap —
+  // Автозапуск отключен владельцем: ни health-check-спавна, ни bootstrap —
   // вызывающий код (proxy/SSE/instrumentation) получает false и возвращает
   // ошибку соединения клиенту без spawn (задание §5).
   if (!isBackendAutostartEnabled()) {
@@ -220,7 +226,7 @@ function spawnDemoBackend(): void {
   }
   try {
     // demo.env читает сам launcher (секреты не проходят через supervisor);
-    // окружение ребёнка — чистое окружение сервера без MC_* наследования.
+    // окружение ребенка — чистое окружение сервера без MC_* наследования.
     const child = spawn(spec.cmd, spec.args, {
       cwd: spec.cwd,
       detached: true,
